@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snowflake</title>
+  <meta name="description" content="Tüm uygulamalarım tek yerde.">
+  <meta name="theme-color" content="#070f1f">
+  <script>
+    (function () {
+      var t = localStorage.getItem('snowflake.theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#070f1f' : '#eaf4fd';
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <span>SNOWFLAKE</span>
+    </a>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="store">Mağaza</button>
+      <button class="tab" data-view="library">Kütüphane</button>
+    </nav>
+    <button id="installBtn" class="btn ghost" hidden>Yükle</button>
+    <button id="themeBtn" class="theme-toggle" aria-label="Temayı değiştir"></button>
+  </header>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+    <section id="store">
+      <div class="hero" id="hero"></div>
+      <div class="hero-dots" id="heroDots"></div>
+
+      <div id="freshWrap" hidden>
+        <h2 class="section-title">Yeni ve Güncellenenler</h2>
+        <div class="fresh" id="fresh"></div>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Uygulama ara…" autocomplete="off">
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <h2 class="section-title">Tüm Uygulamalar <span id="count"></span></h2>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Eşleşen uygulama yok.</p>
+    </section>
+
+    <section id="library" hidden>
+      <h2 class="section-title">Favoriler</h2>
+      <div class="list" id="favs"></div>
+      <p class="empty" id="favsEmpty">Kartlardaki ☆ ile favori ekle.</p>
+
+      <h2 class="section-title">Son Açılanlar</h2>
+      <div class="list" id="recent"></div>
+      <p class="empty" id="recentEmpty">Henüz bir uygulama açmadın.</p>
+    </section>
+  </main>
+
+  <dialog id="detail">
+    <div class="detail-banner" id="dBanner">
+      <button class="close" id="dClose" aria-label="Kapat">✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-head">
+        <div class="icon big" id="dIcon"></div>
+        <div>
+          <h3 id="dName"></h3>
+          <p class="muted" id="dTagline"></p>
+          <p class="status-line" id="dStatus"></p>
+        </div>
+      </div>
+      <p id="dDesc"></p>
+      <div class="gallery" id="dGallery"></div>
+      <div class="tags" id="dTags"></div>
+      <p class="muted small" id="dDates"></p>
+      <div class="detail-actions">
+        <button class="btn primary" id="dOpen">▶ Aç</button>
+        <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
+        <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
+        <button class="btn ghost" id="dShare">Paylaş</button>
+      </div>
+      <p class="muted small" id="dUrl"></p>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox">
+    <img id="lbImg" alt="">
+    <button class="lb-nav prev" id="lbPrev" aria-label="Önceki">‹</button>
+    <button class="lb-nav next" id="lbNext" aria-label="Sonraki">›</button>
+    <button class="close" id="lbClose" aria-label="Kapat">✕</button>
+  </dialog>
+
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-bar">
+      <button class="btn ghost" id="vBack">← Snowflake</button>
+      <div class="viewer-title" id="vTitle"></div>
+      <button class="btn ghost" id="vReload" title="Yenile">⟳</button>
+      <a class="btn ghost" id="vTab" target="_blank" rel="noopener" title="Yeni sekmede aç">↗</a>
+    </div>
+    <iframe id="vFrame" title="Uygulama" allow="clipboard-write; fullscreen; web-share; camera; microphone; geolocation; autoplay"></iframe>
+  </div>
+
+  <footer>❄ Snowflake · <span id="appCount"></span> uygulama</footer>
+
+  <script src="apps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

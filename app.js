@@ -1,0 +1,535 @@
+const $ = s => document.querySelector(s);
+const RECENT_KEY = 'snowflake.recent';
+const FAV_KEY = 'snowflake.favs';
+const REPO_KEY = 'snowflake.repos';
+const THEME_KEY = 'snowflake.theme';
+const DAY = 86400000;
+const NEW_DAYS = 14;
+const UPDATED_DAYS = 7;
+
+const gradient = app => `linear-gradient(135deg, ${app.colors[0]}, ${app.colors[1]})`;
+const byId = id => APPS.find(a => a.id === id);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+const save = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+
+/* ---------- Status (is the app reachable?) ---------- */
+const status = {}; // id -> 'checking' | 'up' | 'down'
+const STATUS_TEXT = { checking: 'Kontrol ediliyor…', up: 'Çalışıyor', down: 'Ulaşılamıyor', offline: 'Çevrimdışısın' };
+
+async function checkApp(app) {
+  status[app.id] = 'checking';
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(app.url, { cache: 'no-store', signal: ctrl.signal });
+    status[app.id] = res.ok ? 'up' : 'down';
+  } catch {
+    try {
+      await fetch(app.url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      status[app.id] = 'up';
+    } catch {
+      status[app.id] = 'down';
+    }
+  }
+  clearTimeout(timer);
+  paintStatus(app.id);
+}
+function checkAll() {
+  if (navigator.onLine) return APPS.forEach(checkApp);
+  APPS.forEach(a => { status[a.id] = 'offline'; paintStatus(a.id); });
+}
+function paintStatus(id) {
+  const s = status[id] || 'checking';
+  document.querySelectorAll(`[data-status="${id}"]`).forEach(el => {
+    el.className = el.classList.contains('status-line') ? `status-line ${s}` : `dot ${s}`;
+    el.title = STATUS_TEXT[s];
+    if (el.classList.contains('status-line')) el.textContent = STATUS_TEXT[s];
+  });
+}
+
+/* ---------- Dates (new / updated) from GitHub ---------- */
+const dates = {}; // id -> { added: ms, updated: ms }
+
+function repoOf(app) {
+  const u = new URL(app.url);
+  return { owner: u.hostname.split('.')[0], repo: u.pathname.split('/')[1] };
+}
+function applyDates(repos) {
+  for (const app of APPS) {
+    const r = repos[repoOf(app).repo] || {};
+    const added = app.added || r.created;
+    const updated = app.updated || r.pushed;
+    dates[app.id] = { added: added ? Date.parse(added) : 0, updated: updated ? Date.parse(updated) : 0 };
+  }
+}
+async function loadDates() {
+  const cached = load(REPO_KEY, null);
+  if (cached) applyDates(cached.data);
+  if (cached && Date.now() - cached.at < 3600000) return;
+  const owners = [...new Set(APPS.map(a => repoOf(a).owner))];
+  try {
+    const data = {};
+    for (const owner of owners) {
+      const res = await fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=pushed`);
+      if (!res.ok) throw new Error(res.status);
+      for (const r of await res.json()) data[r.name] = { created: r.created_at, pushed: r.pushed_at };
+    }
+    save(REPO_KEY, { at: Date.now(), data });
+    applyDates(data);
+    renderFresh();
+    renderGrid();
+  } catch { /* offline or rate-limited: keep cached dates */ }
+}
+function badgeOf(app) {
+  const d = dates[app.id];
+  if (!d) return null;
+  if (d.added && Date.now() - d.added < NEW_DAYS * DAY) return { cls: 'new', text: 'YENİ' };
+  if (d.updated && Date.now() - d.updated < UPDATED_DAYS * DAY) return { cls: 'upd', text: 'GÜNCELLENDİ' };
+  return null;
+}
+const fmtDate = ms => new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/* ---------- Favorites & recent ---------- */
+const getFavs = () => load(FAV_KEY, []);
+const isFav = id => getFavs().includes(id);
+function toggleFav(id) {
+  const favs = getFavs();
+  save(FAV_KEY, favs.includes(id) ? favs.filter(f => f !== id) : [id, ...favs]);
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(paintFav);
+  renderLibrary();
+}
+function paintFav(el) {
+  const on = isFav(el.dataset.fav);
+  el.classList.toggle('on', on);
+  el.textContent = el.classList.contains('fav-btn') ? (on ? '★ Favoride' : '☆ Favori') : (on ? '★' : '☆');
+  el.title = on ? 'Favorilerden çıkar' : 'Favorilere ekle';
+}
+function favEl(app, cls = 'star') {
+  const b = document.createElement('button');
+  b.className = cls;
+  b.dataset.fav = app.id;
+  b.onclick = e => { e.stopPropagation(); toggleFav(app.id); };
+  paintFav(b);
+  return b;
+}
+
+const getRecent = () => load(RECENT_KEY, []);
+function markOpened(app) {
+  const list = getRecent().filter(r => r.id !== app.id);
+  list.unshift({ id: app.id, at: Date.now() });
+  save(RECENT_KEY, list.slice(0, 30));
+  renderLibrary();
+}
+
+/* ---------- Building blocks ---------- */
+// Icon with emoji fallback if the image is missing or fails to load
+function iconEl(app, cls = '', withStatus = false) {
+  const el = document.createElement('div');
+  el.className = `icon ${cls}`;
+  el.style.background = gradient(app);
+  el.textContent = app.emoji || app.name[0];
+  if (app.icon) {
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    img.src = app.icon;
+    el.appendChild(img);
+  }
+  if (!withStatus) return el;
+  const wrap = document.createElement('div');
+  wrap.className = 'icon-wrap';
+  const dot = document.createElement('span');
+  dot.dataset.status = app.id;
+  wrap.append(el, dot);
+  queueMicrotask(() => paintStatus(app.id));
+  return wrap;
+}
+
+// Fills a banner with a screenshot (falls back to the app gradient)
+function fillBanner(el, app, src = app.shots?.[0]) {
+  el.style.background = gradient(app);
+  el.querySelectorAll('.shot').forEach(n => n.remove());
+  if (!src) return;
+  const img = new Image();
+  img.className = 'shot';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.onerror = () => img.remove();
+  img.src = src;
+  el.prepend(img);
+}
+
+function badgesHtml(app) {
+  const b = badgeOf(app);
+  return `<div class="badges">${b ? `<span class="badge ${b.cls}">${b.text}</span>` : ''}${app.adult ? '<span class="badge adult">18+</span>' : ''}</div>`;
+}
+
+/* ---------- In-app viewer ---------- */
+const viewer = $('#viewer');
+const frame = $('#vFrame');
+
+function openApp(app) {
+  markOpened(app);
+  $('#vTitle').replaceChildren(iconEl(app, 'tiny'), document.createTextNode(app.name));
+  $('#vTab').href = app.url;
+  frame.src = app.url;
+  viewer.hidden = false;
+  document.body.classList.add('viewing');
+  if ($('#detail').open) $('#detail').close();
+  if (history.state?.viewer !== app.id) history.pushState({ viewer: app.id }, '', `?app=${encodeURIComponent(app.id)}`);
+}
+function closeViewer() {
+  viewer.hidden = true;
+  document.body.classList.remove('viewing');
+  frame.src = 'about:blank';
+}
+$('#vBack').onclick = () => (history.state?.viewer ? history.back() : (closeViewer(), history.replaceState(null, '', './')));
+$('#vReload').onclick = () => { frame.src = frame.src; };
+$('#vTab').onclick = () => closeViewer();
+addEventListener('popstate', e => {
+  if (e.state?.viewer && byId(e.state.viewer)) openApp(byId(e.state.viewer));
+  else if (!viewer.hidden) closeViewer();
+});
+
+/* ---------- Hero carousel ---------- */
+const featured = (APPS.filter(a => a.featured).length ? APPS.filter(a => a.featured) : APPS.slice(0, 4))
+  .sort((a, b) => !!b.shots?.length - !!a.shots?.length);
+let heroIndex = 0;
+let heroTimer;
+
+function renderHero() {
+  const app = featured[heroIndex];
+  const hero = $('#hero');
+  hero.innerHTML = `
+    <div class="hero-art">
+      <div class="hero-bg"></div>
+      <div class="phone"></div>
+    </div>
+    <div class="hero-info">
+      <span class="label">Öne Çıkan · ${escapeHtml(app.category)}${app.adult ? ' · 18+' : ''}</span>
+      <h1>${escapeHtml(app.name)}</h1>
+      <p>${escapeHtml(app.tagline)}</p>
+      <div class="tags">${app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+      <div class="actions">
+        <button class="btn primary" data-act="open">▶ Aç</button>
+        <button class="btn ghost" data-act="info">Detaylar</button>
+      </div>
+    </div>`;
+  fillBanner(hero.querySelector('.hero-bg'), app);
+  if (app.shots?.length) fillBanner(hero.querySelector('.phone'), app);
+  else hero.querySelector('.phone').remove();
+  hero.querySelector('.hero-art').appendChild(iconEl(app, app.shots?.length ? 'badge' : 'solo'));
+  hero.querySelector('.actions').appendChild(favEl(app, 'btn ghost fav-btn'));
+  hero.querySelector('[data-act=open]').onclick = () => openApp(app);
+  hero.querySelector('[data-act=info]').onclick = () => showDetail(app);
+
+  $('#heroDots').innerHTML = featured.map((_, i) => `<button class="${i === heroIndex ? 'on' : ''}" aria-label="${i + 1}"></button>`).join('');
+  $('#heroDots').querySelectorAll('button').forEach((b, i) => b.onclick = () => { heroIndex = i; renderHero(); restartHero(); });
+}
+function restartHero() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => { heroIndex = (heroIndex + 1) % featured.length; renderHero(); }, 6000);
+}
+
+/* ---------- New & updated row ---------- */
+function renderFresh() {
+  const list = APPS.filter(badgeOf)
+    .sort((a, b) => Math.max(dates[b.id].added, dates[b.id].updated) - Math.max(dates[a.id].added, dates[a.id].updated));
+  $('#freshWrap').hidden = list.length === 0;
+  $('#fresh').replaceChildren(...list.map(app => {
+    const b = badgeOf(app);
+    const d = dates[app.id];
+    const el = document.createElement('article');
+    el.className = 'fresh-card';
+    el.innerHTML = `
+      <div class="fresh-banner">${badgesHtml(app)}</div>
+      <div class="fresh-info">
+        <div>
+          <h3>${escapeHtml(app.name)}</h3>
+          <span class="muted small">${b.cls === 'new' ? 'Eklendi' : 'Güncellendi'}: ${fmtDate(b.cls === 'new' ? d.added : d.updated)}</span>
+        </div>
+      </div>`;
+    fillBanner(el.querySelector('.fresh-banner'), app);
+    el.querySelector('.fresh-info').prepend(iconEl(app, 'small'));
+    el.onclick = () => showDetail(app);
+    return el;
+  }));
+}
+
+/* ---------- Grid ---------- */
+let activeCat = 'Tümü';
+
+function renderChips() {
+  const cats = ['Tümü', ...new Set(APPS.map(a => a.category))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}">${escapeHtml(c)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { activeCat = cats[i]; renderChips(); renderGrid(); });
+}
+
+function cardEl(app) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-banner">${badgesHtml(app)}</div>
+    <div class="card-body">
+      <h3>${escapeHtml(app.name)}</h3>
+      <p>${escapeHtml(app.tagline)}</p>
+      <div class="card-foot">
+        <span class="tag cat">${escapeHtml(app.category)}</span>
+        <button class="btn primary">Aç</button>
+      </div>
+    </div>`;
+  const banner = card.querySelector('.card-banner');
+  fillBanner(banner, app);
+  banner.append(favEl(app), iconEl(app, '', true));
+  card.onclick = () => showDetail(app);
+  card.querySelector('.btn.primary').onclick = e => { e.stopPropagation(); openApp(app); };
+  return card;
+}
+
+function renderGrid() {
+  const q = $('#search').value.trim().toLocaleLowerCase('tr');
+  const list = APPS.filter(a =>
+    (activeCat === 'Tümü' || a.category === activeCat) &&
+    (!q || [a.name, a.tagline, a.description, a.category, ...a.tags].join(' ').toLocaleLowerCase('tr').includes(q))
+  );
+  $('#grid').replaceChildren(...list.map(cardEl));
+  $('#count').textContent = `(${list.length})`;
+  $('#empty').hidden = list.length > 0;
+}
+
+/* ---------- Library ---------- */
+function timeAgo(ts) {
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return 'az önce';
+  if (m < 60) return `${m} dk önce`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} sa önce`;
+  return `${Math.round(h / 24)} gün önce`;
+}
+
+function rowEl(app, sub) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <div class="info">
+      <h3>${escapeHtml(app.name)}</h3>
+      <span class="muted small">${escapeHtml(sub)}</span>
+    </div>
+    <button class="btn primary">▶ Aç</button>`;
+  row.prepend(iconEl(app, '', true));
+  row.querySelector('.btn').before(favEl(app, 'star inline'));
+  row.onclick = () => showDetail(app);
+  row.querySelector('.btn.primary').onclick = e => { e.stopPropagation(); openApp(app); };
+  return row;
+}
+
+function renderLibrary() {
+  const favs = getFavs().map(byId).filter(Boolean);
+  $('#favs').replaceChildren(...favs.map(app => rowEl(app, app.tagline)));
+  $('#favsEmpty').hidden = favs.length > 0;
+
+  const recent = getRecent().filter(r => byId(r.id));
+  $('#recent').replaceChildren(...recent.map(r => rowEl(byId(r.id), `Son açılış: ${timeAgo(r.at)}`)));
+  $('#recentEmpty').hidden = recent.length > 0;
+}
+
+/* ---------- Detail dialog ---------- */
+const dialog = $('#detail');
+let current;
+
+function showDetail(app) {
+  current = app;
+  fillBanner($('#dBanner'), app);
+  $('#dIcon').replaceWith(Object.assign(iconEl(app, 'big'), { id: 'dIcon' }));
+  $('#dName').textContent = app.name;
+  $('#dTagline').textContent = app.tagline;
+  $('#dStatus').dataset.status = app.id;
+  $('#dStatus').classList.add('status-line');
+  paintStatus(app.id);
+  $('#dDesc').textContent = app.description;
+  $('#dTags').innerHTML = [`<span class="tag cat">${escapeHtml(app.category)}</span>`, ...app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`)].join('');
+
+  const d = dates[app.id];
+  $('#dDates').textContent = d ? [d.added && `Yayın: ${fmtDate(d.added)}`, d.updated && `Son güncelleme: ${fmtDate(d.updated)}`].filter(Boolean).join(' · ') : '';
+
+  const shots = app.shots || [];
+  $('#dGallery').hidden = shots.length === 0;
+  $('#dGallery').replaceChildren(...shots.map((src, i) => {
+    const img = new Image();
+    img.src = src;
+    img.alt = `${app.name} ekran görüntüsü ${i + 1}`;
+    img.loading = 'lazy';
+    img.onclick = () => openLightbox(shots, i);
+    return img;
+  }));
+
+  $('#dFav').dataset.fav = app.id;
+  paintFav($('#dFav'));
+  $('#dTab').href = app.url;
+  $('#dUrl').textContent = app.url;
+  dialog.showModal();
+}
+$('#dOpen').onclick = () => current && openApp(current);
+$('#dTab').onclick = () => current && markOpened(current);
+$('#dFav').onclick = () => current && toggleFav(current.id);
+$('#dClose').onclick = () => dialog.close();
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+$('#dShare').onclick = async () => {
+  if (!current) return;
+  if (navigator.share) {
+    navigator.share({ title: current.name, text: current.tagline, url: current.url }).catch(() => {});
+  } else {
+    await navigator.clipboard.writeText(current.url);
+    $('#dShare').textContent = 'Kopyalandı ✓';
+    setTimeout(() => $('#dShare').textContent = 'Paylaş', 1500);
+  }
+};
+
+/* ---------- Lightbox ---------- */
+const lightbox = $('#lightbox');
+let lbList = [], lbIndex = 0;
+
+function openLightbox(list, i) {
+  lbList = list;
+  lbIndex = i;
+  paintLightbox();
+  lightbox.showModal();
+}
+function paintLightbox() {
+  $('#lbImg').src = lbList[lbIndex];
+  $('#lbPrev').hidden = $('#lbNext').hidden = lbList.length < 2;
+}
+function stepLightbox(d) {
+  lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+  paintLightbox();
+}
+$('#lbPrev').onclick = () => stepLightbox(-1);
+$('#lbNext').onclick = () => stepLightbox(1);
+$('#lbClose').onclick = () => lightbox.close();
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+lightbox.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
+  if (e.key === 'ArrowRight') stepLightbox(1);
+});
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+  $('#store').hidden = tab.dataset.view !== 'store';
+  $('#library').hidden = tab.dataset.view !== 'library';
+});
+
+/* ---------- Install (PWA) ---------- */
+let deferredPrompt;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $('#installBtn').hidden = false;
+});
+$('#installBtn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('#installBtn').hidden = true;
+};
+
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#070f1f' : '#eaf4fd';
+  $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+  $('#themeBtn').title = t === 'dark' ? 'Açık mod' : 'Koyu mod';
+}
+$('#themeBtn').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light');
+});
+applyTheme(document.documentElement.dataset.theme || 'light');
+
+/* ---------- Falling snow ---------- */
+(function snow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = $('#snow');
+  const ctx = canvas.getContext('2d');
+  let w, h, flakes = [], raf;
+
+  function resize() {
+    const dpr = devicePixelRatio || 1;
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(120, Math.round(w * h / 14000));
+    flakes = Array.from({ length: count }, () => newFlake(true));
+  }
+  function newFlake(anywhere) {
+    return {
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : -10,
+      r: Math.random() * 2.2 + 0.8,
+      vy: Math.random() * 0.6 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      a: Math.random() * 0.5 + 0.4
+    };
+  }
+  function frame(t) {
+    const rgb = getComputedStyle(document.documentElement).getPropertyValue('--snow').trim();
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.vy * (1 + f.r * 0.3);
+      f.x += Math.sin(t / 1500 + f.phase) * 0.35;
+      if (f.y > h + 10) Object.assign(f, newFlake(false));
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb}, ${f.a})`;
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  const running = () => !document.hidden && document.body.classList.contains('viewing') === false;
+  addEventListener('resize', resize);
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', sync);
+  function sync() {
+    cancelAnimationFrame(raf);
+    if (running()) raf = requestAnimationFrame(frame);
+  }
+  resize();
+  sync();
+})();
+
+/* ---------- Init ---------- */
+$('#search').addEventListener('input', renderGrid);
+$('#appCount').textContent = APPS.length;
+addEventListener('online', checkAll);
+addEventListener('offline', checkAll);
+loadDates();
+renderHero();
+restartHero();
+renderFresh();
+renderChips();
+renderGrid();
+renderLibrary();
+checkAll();
+
+// Launched from a home-screen shortcut or a shared link: ?app=<id>
+const startApp = byId(new URLSearchParams(location.search).get('app'));
+if (startApp) {
+  history.replaceState(null, '', './');
+  openApp(startApp);
+}
