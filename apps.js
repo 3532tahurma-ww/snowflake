@@ -114,5 +114,17 @@ const APPS = [
     emoji: '🎮',
     colors: ['#f28c38', '#fff7ee'],
     featured: true
+  },
+  {
+    id: 'bouquet',
+    name: 'Bouquet',
+    url: `${BASE}/bouquet/`,
+    tagline: 'Tanış, sohbet et.',
+    description: 'Tanışma ve sohbet uygulaması. Ana sayfa, akış ve mesajlar bölümleriyle yeni insanlarla tanış, paylaşımları keşfet ve sohbet et.',
+    category: 'Sosyal',
+    tags: ['Tanışma', 'Sohbet', 'Akış'],
+    icon: `${BASE}/bouquet/icons/icon.svg`,
+    emoji: '💐',
+    colors: ['#7b5cff', '#ffffff']
   }
 ];
