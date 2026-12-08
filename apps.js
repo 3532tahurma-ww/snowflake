@@ -126,5 +126,18 @@ const APPS = [
     icon: `${BASE}/bouquet/icons/icon.svg`,
     emoji: '💐',
     colors: ['#7b5cff', '#ffffff']
+  },
+  {
+    id: 'carmerine',
+    name: 'Carmerine',
+    url: `${BASE}/carmerine/`,
+    tagline: 'Sıcak bir banyo, yumuşak eller, sakin bir gün.',
+    description: 'Seans odaklı, sakin bir deneyim. Dükkânı aç, kitapçıklara göz at, seansına dön ve geçmişini takip et. Müzik eşliğinde, yalnızca yetişkinler için; tüm karakterler kurgusaldır.',
+    category: 'Oyun',
+    tags: ['Seans', 'Rahatlatıcı', '18+'],
+    icon: `${BASE}/carmerine/icon.svg`,
+    emoji: '🛁',
+    colors: ['#f6ecdf', '#c2410c'],
+    adult: true
   }
 ];
