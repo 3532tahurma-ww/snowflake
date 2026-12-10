@@ -14,7 +14,8 @@ const CATEGORIES = [
   { name: 'Hikâye', emoji: '📖', desc: 'Karakterlerle hikâye yaz, hikâye oku.' },
   { name: 'Sosyal', emoji: '💬', desc: 'Tanışma, sohbet ve eşleşme.' },
   { name: 'Edina', emoji: '🏛️', desc: 'Edina evreninin ansiklopedisi ve akademileri.' },
-  { name: 'Müzik', emoji: '🎵', desc: 'Şarkıların ve çalma listelerin.' },
+  { name: 'Müzik', emoji: '🎵', desc: 'Dinle, çal ve kendi müziğini üret.' },
+  { name: 'Sağlık', emoji: '🌿', desc: 'Beslenme, su ve ilaç takibi.' },
   { name: 'Yaratıcı', emoji: '🎨', desc: 'Fotoğraflar, sahneler ve tasarım.' },
   { name: 'Araçlar', emoji: '🧰', desc: 'Günlük işler için küçük yardımcılar.' }
 ];
@@ -364,5 +365,31 @@ const APPS = [
     shots: ['shots/lavanta.jpg'],
     emoji: '🪻',
     colors: ['#f6f0fc', '#8b5cf6']
+  },
+  {
+    id: 'ashstudio',
+    name: 'Ash Studio',
+    url: `${BASE}/ashstudio/`,
+    tagline: 'Tarayıcıda müzik üretim stüdyosu.',
+    description: 'Kanallar, piano roll, playlist ve mixer ile tarayıcıda müzik üret. "Rastgele şarkı" davul, bas, akor ve melodiyi seçtiğin tarza göre baştan yazar; pattern\'leri şarkıya yerleştir, vokal ve ses klipleri ekle.',
+    category: 'Müzik',
+    tags: ['Müzik üretimi', 'Beat', 'Piano roll'],
+    icon: `${BASE}/ashstudio/icons/icon.svg`,
+    shots: ['shots/ashstudio.jpg'],
+    emoji: '🎹',
+    colors: ['#8b5cf6', '#f3eefe']
+  },
+  {
+    id: 'sucira',
+    name: 'Sucira',
+    url: `${BASE}/sucira/`,
+    tagline: 'Öğün, vitamin, su ve ilaç takibi.',
+    description: 'Günlük kalori ve protein, karbonhidrat, yağ, lif hedeflerini takip et; kahvaltı, öğle, akşam ve ara öğünlerine besin ekle. Su ve ilaç takibi, raporlar ve rehber bölümüyle.',
+    category: 'Sağlık',
+    tags: ['Beslenme', 'Su', 'İlaç'],
+    icon: `${BASE}/sucira/icons/icon.svg`,
+    shots: ['shots/sucira.jpg'],
+    emoji: '🥗',
+    colors: ['#f4faf6', '#16a34a']
   }
 ];
