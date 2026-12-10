@@ -90,6 +90,19 @@ const APPS = [
     adult: true
   },
   {
+    id: 'carmenhub',
+    name: 'CarmenHub',
+    url: `${BASE}/carmenhub/`,
+    tagline: 'Carmen hikâyeleri.',
+    description: 'Carmen hikâyelerini oku. Favorilerine ekle, okuma geçmişini takip et ve hikâyeleri içe aktar. Açık ve koyu tema desteği; yalnızca yetişkinler için, tüm karakterler kurgusaldır.',
+    category: 'Hikâye',
+    tags: ['Okuma', 'Carmen', '18+'],
+    icon: `${BASE}/carmenhub/icons/icon-512.png`,
+    emoji: '🌹',
+    colors: ['#000000', '#a65ebb'],
+    adult: true
+  },
+  {
     id: 'valeria',
     name: 'Valeria',
     url: `${BASE}/valeria/`,
