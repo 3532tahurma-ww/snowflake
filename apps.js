@@ -3,6 +3,21 @@
 //         emoji (fallback), colors [from, to], featured, adult, added / updated (optional, YYYY-MM-DD —
 //         otherwise read live from the GitHub repo)
 const BASE = 'https://3532tahurma-ww.github.io';
+const CANVO = 'https://canvorqi.github.io';
+
+// Category order, emoji and short description (apps use the `category` name)
+const CATEGORIES = [
+  { name: 'Eğitim', emoji: '🎓', desc: 'Dersleri en basit hâliyle, etkileşimli araçlarla öğren.' },
+  { name: 'Dil', emoji: '🌍', desc: 'Kelime havuzları, metinler ve sınavlarla yeni bir dil.' },
+  { name: 'Bulmaca', emoji: '🧩', desc: 'Sudoku ve beyin jimnastiği.' },
+  { name: 'Oyun', emoji: '🎮', desc: 'Rahatlatıcı mini oyunlar ve rol yapma.' },
+  { name: 'Hikâye', emoji: '📖', desc: 'Karakterlerle hikâye yaz, hikâye oku.' },
+  { name: 'Sosyal', emoji: '💬', desc: 'Tanışma, sohbet ve eşleşme.' },
+  { name: 'Edina', emoji: '🏛️', desc: 'Edina evreninin ansiklopedisi ve akademileri.' },
+  { name: 'Müzik', emoji: '🎵', desc: 'Şarkıların ve çalma listelerin.' },
+  { name: 'Yaratıcı', emoji: '🎨', desc: 'Fotoğraflar, sahneler ve tasarım.' },
+  { name: 'Araçlar', emoji: '🧰', desc: 'Günlük işler için küçük yardımcılar.' }
+];
 
 const APPS = [
   {
@@ -11,7 +26,7 @@ const APPS = [
     url: `${BASE}/lara-gallery/`,
     tagline: 'Küçük anılar için sıcak bir galeri.',
     description: 'Kişisel fotoğraf galerisi. Albümler, temalar, etiketler ve favorilerle anılarını düzenle; "Keşfet" görünümüyle fotoğraflarını karışık sırayla yeniden keşfet. Fotoğraflar GitHub deposunda saklanır, telefonundan doğrudan paylaşarak ekleyebilirsin.',
-    category: 'Fotoğraf',
+    category: 'Yaratıcı',
     tags: ['Galeri', 'Albüm', 'Anılar'],
     icon: `${BASE}/lara-gallery/icons/icon-512.png`,
     emoji: '📸',
@@ -139,5 +154,215 @@ const APPS = [
     emoji: '🛁',
     colors: ['#f6ecdf', '#c2410c'],
     adult: true
+  },
+  {
+    id: 'amor-director',
+    name: 'Amor Director',
+    url: `${BASE}/amor-director/`,
+    tagline: 'Basit figürlerle sahne tasarla ve canlandır.',
+    description: 'Basit figürlerle sahneler kur, karakterlerini yerleştir ve sahneyi canlandır. Hikâyelerin için küçük bir yönetmen masası.',
+    category: 'Yaratıcı',
+    tags: ['Sahne', 'Animasyon', 'Tasarım'],
+    icon: `${BASE}/amor-director/icons/icon-192.png`,
+    shots: ['shots/amor-director.jpg'],
+    emoji: '🎬',
+    colors: ['#7b5cff', '#ec4899']
+  },
+  {
+    id: 'avasudoku',
+    name: 'Ava Sudoku',
+    url: `${BASE}/avasudoku/`,
+    tagline: 'Ava ve arkadaşlarıyla sıcacık bir Sudoku macerası.',
+    description: 'Zorluk seç, bulmacayı çöz, yıldız topla. Yıldız topladıkça Ava\'nın arkadaşları seni desteklemeye gelir. Not alma, ipucu, geri alma, kahve molası, ses ve müzik ayarları.',
+    category: 'Bulmaca',
+    tags: ['Sudoku', 'Karakter', 'Cozy'],
+    icon: `${BASE}/avasudoku/icon-192.png`,
+    shots: ['shots/avasudoku.jpg'],
+    emoji: '☕',
+    colors: ['#1f1712', '#c08457'],
+    featured: true
+  },
+  {
+    id: 'sudoku',
+    name: 'Sudoku',
+    url: `${CANVO}/sudoku/`,
+    tagline: 'Çevrimdışı çalışan sade Sudoku.',
+    description: 'Başlangıç, Orta, İleri ve Uzman seviyeleri; farklı mod, boyut ve sembol seçenekleri. Not, ipucu, geri alma ve en iyi süre takibi. İnternet olmadan da çalışır.',
+    category: 'Bulmaca',
+    tags: ['Sudoku', 'Çevrimdışı', 'Seviyeler'],
+    icon: `${CANVO}/sudoku/icon.svg`,
+    shots: ['shots/sudoku.jpg'],
+    emoji: '🔢',
+    colors: ['#4f46e5', '#818cf8']
+  },
+  {
+    id: 'madam',
+    name: 'Madam Matematik',
+    url: `${CANVO}/madam/`,
+    tagline: 'Matematiği en basit hâliyle.',
+    description: 'Matematiği en basit hâliyle anlatan ders uygulaması. Konular, testler ve etkileşimli grafik & hesap araçları.',
+    category: 'Eğitim',
+    tags: ['Matematik', 'Ders', 'Grafik'],
+    icon: `${CANVO}/madam/icons/icon.svg`,
+    shots: ['shots/madam.jpg'],
+    emoji: '📐',
+    colors: ['#00aff0', '#2563eb'],
+    featured: true
+  },
+  {
+    id: 'madam-physics',
+    name: 'Madam Fizik',
+    url: `${CANVO}/madam-physics/`,
+    tagline: 'Fiziği en basit hâliyle.',
+    description: 'Fiziği en basit hâliyle anlatan ders uygulaması. Konular, testler, vektör aracı ve grafik & hesap araçları.',
+    category: 'Eğitim',
+    tags: ['Fizik', 'Ders', 'Vektör'],
+    icon: `${CANVO}/madam-physics/icons/icon.svg`,
+    shots: ['shots/madam-physics.jpg'],
+    emoji: '🧲',
+    colors: ['#00aff0', '#0ea5e9']
+  },
+  {
+    id: 'madam-computer',
+    name: 'Madam Bilgisayar',
+    url: `${CANVO}/madam-computer/`,
+    tagline: 'Bilgisayar biliminin temelleri.',
+    description: 'Bilgisayar biliminin temellerini en basit hâliyle anlatan ders uygulaması. Konular, testler ve etkileşimli Mantık Lab.',
+    category: 'Eğitim',
+    tags: ['Bilgisayar', 'Ders', 'Mantık'],
+    icon: `${CANVO}/madam-computer/icons/icon.svg`,
+    shots: ['shots/madam-computer.jpg'],
+    emoji: '💻',
+    colors: ['#00aff0', '#6366f1']
+  },
+  {
+    id: 'madam-electric',
+    name: 'Madam Elektrik',
+    url: `${CANVO}/madam-electric/`,
+    tagline: 'Temel elektrik devreleri.',
+    description: 'Temel elektrik devrelerini en basit hâliyle anlatan ders uygulaması. Konular, testler ve etkileşimli Devre Lab.',
+    category: 'Eğitim',
+    tags: ['Elektrik', 'Ders', 'Devre'],
+    icon: `${CANVO}/madam-electric/icons/icon.svg`,
+    shots: ['shots/madam-electric.jpg'],
+    emoji: '⚡',
+    colors: ['#00aff0', '#facc15']
+  },
+  {
+    id: 'mymini',
+    name: 'MyMini',
+    url: `${CANVO}/mymini/`,
+    tagline: 'Mantık kapılarıyla kendi bilgisayarını tasarla.',
+    description: 'Mantık kapılarından kendi bilgisayarını tasarladığın devre atölyesi: kapılar, toplayıcılar, flip-floplar, yongalar ve çalışan bir bilgisayar. Örnekler, tasarımların ve rehber.',
+    category: 'Eğitim',
+    tags: ['Devre', 'Mantık kapıları', 'Atölye'],
+    icon: `${CANVO}/mymini/icons/icon.svg`,
+    shots: ['shots/mymini.jpg'],
+    emoji: '🔌',
+    colors: ['#00aff0', '#14b8a6']
+  },
+  {
+    id: 'wicofia',
+    name: 'Wicofia',
+    url: `${CANVO}/wicofia/`,
+    tagline: 'Yapay zekânın nasıl öğrendiğini kendi elinle gör.',
+    description: 'Yapay zekânın nasıl öğrendiğini dört küçük karakterle anlatır: Phyou dört işlemi senden öğrenir (sinir ağı, gradyan, geri yayılım), Serino metin okuyarak yazmayı öğrenir (küçük dil modeli) ve daha fazlası.',
+    category: 'Eğitim',
+    tags: ['Yapay zekâ', 'Sinir ağı', 'Etkileşimli'],
+    icon: `${CANVO}/wicofia/icon.svg`,
+    shots: ['shots/wicofia.jpg'],
+    emoji: '🤖',
+    colors: ['#f9f9f7', '#6366f1'],
+    featured: true
+  },
+  {
+    id: 'madame-francaise',
+    name: 'Madame Française',
+    url: `${CANVO}/madame-fran-ais/`,
+    tagline: 'A1–B1 Fransızca.',
+    description: 'A1, A2 ve B1 seviyesinde tematik kelime havuzları, kelimelere bağlı cümle ve paragraflar, diyalog & sohbet, günlük tekrar ve sınavlarla Fransızca öğren.',
+    category: 'Dil',
+    tags: ['Fransızca', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/madame-fran-ais/icons/icon.svg`,
+    shots: ['shots/madame-francaise.jpg'],
+    emoji: '🇫🇷',
+    colors: ['#14307a', '#ef4444']
+  },
+  {
+    id: 'madam-english',
+    name: 'Madam English',
+    url: `${CANVO}/madam-english/`,
+    tagline: 'British English.',
+    description: 'Kelime havuzları, kelimelere bağlı cümle ve paragraflar ve sınavlarla Britanya İngilizcesi öğren.',
+    category: 'Dil',
+    tags: ['İngilizce', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/madam-english/icons/icon.svg`,
+    shots: ['shots/madam-english.jpg'],
+    emoji: '🇬🇧',
+    colors: ['#012169', '#c8102e']
+  },
+  {
+    id: 'madame-arabia',
+    name: 'Madame Arabia',
+    url: `${CANVO}/madame-arabia/`,
+    tagline: 'A1–B1 Arapça, harekeli.',
+    description: 'A1, A2 ve B1 seviyesinde harekeli kelime havuzları, kelimelere bağlı cümle ve paragraflar ve sınavlarla Arapça öğren.',
+    category: 'Dil',
+    tags: ['Arapça', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/madame-arabia/icons/icon.svg`,
+    shots: ['shots/madame-arabia.jpg'],
+    emoji: '🌙',
+    colors: ['#3d2384', '#a78bfa']
+  },
+  {
+    id: 'leiden',
+    name: 'Leiden',
+    url: `${BASE}/leiden/`,
+    tagline: 'Edina evreninin rehberi.',
+    description: 'La Merite, Thistle, Nivose, Parlamento ve Edina siyaseti, Edina haritası, akademi ve notlar: Edina dünyasını tek yerde düzenle ve keşfet.',
+    category: 'Edina',
+    tags: ['Dünya', 'Harita', 'Notlar'],
+    icon: `${BASE}/leiden/icons/icon-192.png`,
+    shots: ['shots/leiden.jpg'],
+    emoji: '🗺️',
+    colors: ['#1d1458', '#6d5dfc']
+  },
+  {
+    id: 'cabinetdedina',
+    name: 'Cabinet d\'Edina',
+    url: `${BASE}/cabinetdedina/`,
+    tagline: 'Akademiler Kıraathanesi.',
+    description: 'Busena, Cattleya, Claire, Lumiera ve Ophelia akademilerinin makaleleri, The Daily ve Edina gazeteleri: oku, tartış, yaz. Kütüphane, kavramlar, kronoloji, soru atölyesi ve gramofon.',
+    category: 'Edina',
+    tags: ['Akademi', 'Makale', 'Gazete'],
+    icon: `${BASE}/cabinetdedina/icons/icon.svg`,
+    shots: ['shots/cabinetdedina.jpg'],
+    emoji: '❦',
+    colors: ['#3a2418', '#c9a66b']
+  },
+  {
+    id: 'emogies',
+    name: 'Emoji Çekmecesi',
+    url: `${CANVO}/emogies/`,
+    tagline: 'Tıkla, emoji panoya kopyalansın.',
+    description: 'Emojileri ara, tıklayarak panoya kopyala. Shift+tık ile dizi oluştur, sağ tık ile favorilere ekle.',
+    category: 'Araçlar',
+    tags: ['Emoji', 'Kopyala', 'Pano'],
+    shots: ['shots/emogies.jpg'],
+    emoji: '😀',
+    colors: ['#facc15', '#f97316']
+  },
+  {
+    id: 'lavanta',
+    name: 'Lavanta',
+    url: `${BASE}/lavanta/`,
+    tagline: 'Kişisel müzik çalar.',
+    description: 'Şarkılarını dinle, ara, favorilere ekle ve kendi çalma listelerini oluştur. Karıştırma, tekrar ve indirme seçenekleriyle sade bir müzik çalar.',
+    category: 'Müzik',
+    tags: ['Müzik', 'Çalma listesi', 'Favoriler'],
+    icon: `${BASE}/lavanta/icon.svg`,
+    shots: ['shots/lavanta.jpg'],
+    emoji: '🪻',
+    colors: ['#f6f0fc', '#8b5cf6']
   }
 ];

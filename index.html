@@ -28,7 +28,8 @@
       <span>SNOWFLAKE</span>
     </a>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-view="store">Mağaza</button>
+      <button class="tab active" data-view="home">Ana Sayfa</button>
+      <button class="tab" data-view="store">Uygulamalar</button>
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
     <button id="installBtn" class="btn ghost" hidden>Yükle</button>
@@ -37,22 +38,33 @@
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <main>
-    <section id="store">
+    <section id="home">
       <div class="hero" id="hero"></div>
       <div class="hero-dots" id="heroDots"></div>
+
+      <div id="continueWrap" hidden>
+        <h2 class="section-title">Kaldığın Yerden Devam Et</h2>
+        <div class="mini-row" id="continue"></div>
+      </div>
 
       <div id="freshWrap" hidden>
         <h2 class="section-title">Yeni ve Güncellenenler</h2>
         <div class="fresh" id="fresh"></div>
       </div>
 
+      <h2 class="section-title">Kategoriler</h2>
+      <div class="cat-tiles" id="catTiles"></div>
+
+      <div id="shelves"></div>
+    </section>
+
+    <section id="store" hidden>
       <div class="toolbar">
         <input id="search" type="search" placeholder="Uygulama ara…" autocomplete="off">
         <div class="chips" id="chips"></div>
       </div>
 
-      <h2 class="section-title">Tüm Uygulamalar <span id="count"></span></h2>
-      <div class="grid" id="grid"></div>
+      <div id="grid"></div>
       <p class="empty" id="empty" hidden>Eşleşen uygulama yok.</p>
     </section>
 

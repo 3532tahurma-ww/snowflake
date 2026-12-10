@@ -83,6 +83,7 @@ async function loadDates() {
     save(REPO_KEY, { at: Date.now(), data });
     applyDates(data);
     renderFresh();
+    renderShelves();
     renderGrid();
   } catch { /* offline or rate-limited: keep cached dates */ }
 }
@@ -263,12 +264,95 @@ function renderFresh() {
   }));
 }
 
+/* ---------- Categories ---------- */
+const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '' };
+const usedCats = (() => {
+  const used = new Set(APPS.map(a => a.category));
+  return [...CATEGORIES.map(c => c.name).filter(n => used.has(n)), ...[...used].filter(n => !CATEGORIES.some(c => c.name === n))];
+})();
+const appsIn = cat => APPS.filter(a => a.category === cat);
+
+function goStore(cat = 'Tümü') {
+  activeCat = cat;
+  $('#search').value = '';
+  renderChips();
+  renderGrid();
+  showView('store');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCatTiles() {
+  $('#catTiles').replaceChildren(...usedCats.map(name => {
+    const c = catOf(name);
+    const apps = appsIn(name);
+    const el = document.createElement('button');
+    el.className = 'cat-tile';
+    el.innerHTML = `
+      <span class="cat-emoji">${c.emoji}</span>
+      <span class="cat-name">${escapeHtml(name)}</span>
+      <span class="muted small">${apps.length} uygulama</span>
+      <span class="cat-icons"></span>`;
+    el.querySelector('.cat-icons').append(...apps.slice(0, 4).map(a => iconEl(a, 'tiny')));
+    el.onclick = () => goStore(name);
+    return el;
+  }));
+}
+
+function shelfCardEl(app) {
+  const el = document.createElement('article');
+  el.className = 'fresh-card';
+  el.innerHTML = `
+    <div class="fresh-banner">${badgesHtml(app)}</div>
+    <div class="fresh-info">
+      <div>
+        <h3>${escapeHtml(app.name)}</h3>
+        <span class="muted small clamp">${escapeHtml(app.tagline)}</span>
+      </div>
+    </div>`;
+  fillBanner(el.querySelector('.fresh-banner'), app);
+  el.querySelector('.fresh-info').prepend(iconEl(app, 'small', true));
+  el.onclick = () => showDetail(app);
+  return el;
+}
+
+function renderShelves() {
+  $('#shelves').replaceChildren(...usedCats.map(name => {
+    const c = catOf(name);
+    const sec = document.createElement('div');
+    sec.className = 'shelf';
+    sec.innerHTML = `
+      <div class="shelf-head">
+        <div>
+          <h2 class="section-title cat-title">${c.emoji} ${escapeHtml(name)}</h2>
+          ${c.desc ? `<p class="muted shelf-desc">${escapeHtml(c.desc)}</p>` : ''}
+        </div>
+        <button class="btn ghost">Tümü →</button>
+      </div>
+      <div class="fresh"></div>`;
+    sec.querySelector('.btn').onclick = () => goStore(name);
+    sec.querySelector('.fresh').append(...appsIn(name).map(shelfCardEl));
+    return sec;
+  }));
+}
+
+function renderContinue() {
+  const recent = getRecent().map(r => byId(r.id)).filter(Boolean).slice(0, 8);
+  $('#continueWrap').hidden = recent.length === 0;
+  $('#continue').replaceChildren(...recent.map(app => {
+    const b = document.createElement('button');
+    b.className = 'mini';
+    b.append(iconEl(app, 'small'), Object.assign(document.createElement('span'), { textContent: app.name }));
+    b.onclick = () => openApp(app);
+    return b;
+  }));
+}
+
 /* ---------- Grid ---------- */
 let activeCat = 'Tümü';
 
 function renderChips() {
-  const cats = ['Tümü', ...new Set(APPS.map(a => a.category))];
-  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}">${escapeHtml(c)}</button>`).join('');
+  const cats = ['Tümü', ...usedCats];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}">${c === 'Tümü' ? '' : catOf(c).emoji + ' '}${escapeHtml(c)}</button>`).join('');
   $('#chips').querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { activeCat = cats[i]; renderChips(); renderGrid(); });
 }
 
@@ -299,8 +383,16 @@ function renderGrid() {
     (activeCat === 'Tümü' || a.category === activeCat) &&
     (!q || [a.name, a.tagline, a.description, a.category, ...a.tags].join(' ').toLocaleLowerCase('tr').includes(q))
   );
-  $('#grid').replaceChildren(...list.map(cardEl));
-  $('#count').textContent = `(${list.length})`;
+  const groups = activeCat === 'Tümü' ? usedCats : [activeCat];
+  $('#grid').replaceChildren(...groups.map(cat => {
+    const apps = list.filter(a => a.category === cat);
+    if (!apps.length) return null;
+    const sec = document.createElement('div');
+    sec.className = 'cat-section';
+    sec.innerHTML = `<h2 class="section-title cat-title">${catOf(cat).emoji} ${escapeHtml(cat)} <span>(${apps.length})</span></h2><div class="grid"></div>`;
+    sec.querySelector('.grid').append(...apps.map(cardEl));
+    return sec;
+  }).filter(Boolean));
   $('#empty').hidden = list.length > 0;
 }
 
@@ -338,6 +430,7 @@ function renderLibrary() {
   const recent = getRecent().filter(r => byId(r.id));
   $('#recent').replaceChildren(...recent.map(r => rowEl(byId(r.id), `Son açılış: ${timeAgo(r.at)}`)));
   $('#recentEmpty').hidden = recent.length > 0;
+  renderContinue();
 }
 
 /* ---------- Detail dialog ---------- */
@@ -420,11 +513,11 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
-  $('#store').hidden = tab.dataset.view !== 'store';
-  $('#library').hidden = tab.dataset.view !== 'library';
-});
+function showView(view) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  ['home', 'store', 'library'].forEach(v => { $(`#${v}`).hidden = v !== view; });
+}
+document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
 
 /* ---------- Install (PWA) ---------- */
 let deferredPrompt;
@@ -522,6 +615,8 @@ loadDates();
 renderHero();
 restartHero();
 renderFresh();
+renderCatTiles();
+renderShelves();
 renderChips();
 renderGrid();
 renderLibrary();

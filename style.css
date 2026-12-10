@@ -247,6 +247,37 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
   transition: transform .18s, border-color .18s;
 }
 .fresh-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: normal; }
+
+/* Home: continue row */
+.mini-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 28px; }
+.mini {
+  display: flex; align-items: center; gap: 10px; flex: none; cursor: pointer;
+  padding: 8px 16px 8px 8px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--card); backdrop-filter: blur(10px); font-weight: 600; transition: border-color .18s;
+}
+.mini:hover { border-color: var(--accent); }
+
+/* Home: category tiles */
+.cat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 36px; }
+.cat-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer;
+  padding: 16px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--card); backdrop-filter: blur(10px); transition: transform .18s, border-color .18s;
+}
+.cat-tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+.cat-emoji { font-size: 28px; }
+.cat-name { font-weight: 800; font-size: 16px; }
+.cat-icons { display: flex; gap: 4px; margin-top: 8px; }
+
+/* Home: category shelves & grouped grid */
+.shelf-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.shelf-head .section-title { margin-bottom: 4px; }
+.shelf-head .btn { flex: none; padding: 6px 12px; font-size: 14px; }
+.shelf-desc { margin: 0; font-size: 14px; }
+.cat-title::before { content: none; }
+.cat-section { margin-bottom: 32px; }
+.fresh-info .dot { border-color: var(--card); }
 .fresh-banner { height: 120px; position: relative; }
 .fresh-info { display: flex; align-items: center; gap: 10px; padding: 12px; }
 .fresh-info h3 { margin: 0 0 2px; font-size: 15px; }
