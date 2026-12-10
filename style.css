@@ -54,7 +54,7 @@ main, footer { position: relative; z-index: 1; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: clip; }
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -300,7 +300,10 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 }
 .lb-nav.prev { left: 16px; }
 .lb-nav.next { right: 16px; }
-#lightbox .close { position: fixed; top: 16px; right: 16px; }
+#lightbox .close {
+  position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right));
+  width: 44px; height: 44px; font-size: 18px;
+}
 
 /* In-app viewer */
 body.viewing { overflow: hidden; }
@@ -369,8 +372,11 @@ footer { text-align: center; color: var(--muted); padding: 40px 0 30px; font-siz
 @media (max-width: 720px) {
   .topbar { padding-left: 14px; padding-right: 14px; gap: 10px; }
   .brand span { display: none; }
+  .tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 8px 9px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
   main { padding: 16px; }
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-art { min-height: 180px; }
   .hero-art .icon.solo { width: 110px; height: 110px; font-size: 58px; border-radius: 26px; }
   .phone { width: 150px; height: 250px; }
