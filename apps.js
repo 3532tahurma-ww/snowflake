@@ -355,6 +355,18 @@ const APPS = [
     colors: ['#3a2418', '#c9a66b']
   },
   {
+    id: 'busenaapp',
+    name: 'Busena',
+    url: `${BASE}/busenaapp/`,
+    tagline: 'Busena Movement kayıt defteri.',
+    description: 'Busena Movement\'in kayıt defteri: günlük, kişiler, kanallar, kitapçık, ölçütler ve arşiv bölümleriyle hareketin kayıtlarını tek yerde tut.',
+    category: 'Edina',
+    tags: ['Kayıt', 'Kanal', 'Kitapçık'],
+    icon: `${BASE}/busenaapp/icons/icon.svg`,
+    emoji: '📜',
+    colors: ['#7a2e3f', '#f5ece4']
+  },
+  {
     id: 'emogies',
     name: 'Emoji Çekmecesi',
     url: `${CANVO}/emogies/`,
