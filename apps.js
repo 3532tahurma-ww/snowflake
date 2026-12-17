@@ -329,6 +329,32 @@ const APPS = [
     colors: ['#3d2384', '#a78bfa']
   },
   {
+    id: 'can-azerbaycan',
+    name: 'Can Azərbaycan',
+    url: `${CANVO}/can-azerbaycan/`,
+    tagline: 'Türkçe bilenler için Azerbaycan Türkçesi.',
+    description: 'A1–B1 seviyesinde Azerbaycan Türkçesi: yalancı eşdeğerler, kelime havuzları, dilbilgisi, diyalog & sohbet, günlük tekrar ve sınavlar.',
+    category: 'Dil',
+    tags: ['Azerbaycanca', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/can-azerbaycan/icons/icon.svg`,
+    shots: ['shots/can-azerbaycan.jpg'],
+    emoji: '🇦🇿',
+    colors: ['#0d4f63', '#00b5e2']
+  },
+  {
+    id: 'can-kazakca',
+    name: 'Can Kazakistan',
+    url: `${CANVO}/can-kazakca/`,
+    tagline: 'Türkçe bilenler için Kazak Türkçesi.',
+    description: 'A1–B1 seviyesinde Kazak Türkçesi: Kiril alfabesi ve Latin okunuşu, yalancı eşdeğerler, kelime havuzları, dilbilgisi, diyalog & sohbet, günlük tekrar ve sınavlar.',
+    category: 'Dil',
+    tags: ['Kazakça', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/can-kazakca/icons/icon.svg`,
+    shots: ['shots/can-kazakca.jpg'],
+    emoji: '🇰🇿',
+    colors: ['#0b5d7a', '#facc15']
+  },
+  {
     id: 'leiden',
     name: 'Leiden',
     url: `${BASE}/leiden/`,
