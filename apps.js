@@ -405,6 +405,19 @@ const APPS = [
     colors: ['#facc15', '#f97316']
   },
   {
+    id: 'victoria',
+    name: 'Victoria',
+    url: `${BASE}/victoria/`,
+    tagline: 'Gelişim ve İlerleme.',
+    description: 'Uygulamalar, deneyler ve gelişim günlüğü. APK, Unity ve Godot çıkarıcıları, video indirici, internet ve token izleyicileri gibi Windows araçlarını indir; süren deneyleri ve son gelişmeleri takip et.',
+    category: 'Araçlar',
+    tags: ['Windows', 'İndirme', 'Günlük'],
+    icon: `${BASE}/victoria/icons/icon.svg`,
+    shots: ['shots/victoria.jpg', 'shots/victoria-2.jpg'],
+    emoji: '🌿',
+    colors: ['#12291f', '#dcb765']
+  },
+  {
     id: 'lavanta',
     name: 'Lavanta',
     url: `${BASE}/lavanta/`,
