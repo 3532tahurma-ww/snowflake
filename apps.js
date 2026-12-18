@@ -183,6 +183,19 @@ const APPS = [
     colors: ['#7b5cff', '#ec4899']
   },
   {
+    id: 'tarikhurmaportfolio',
+    name: 'Tarık Hurma',
+    url: 'https://tariksoftware.github.io/tarikhurmaportfolio/',
+    tagline: 'Bireysellik · Eğitim · Özgürlük',
+    description: 'Tarık Hurma\'nın yazılım ve yapay zekâ portföyü. Kurgusal dünyalar ve oyunlar, Gracie ekosistemi, yapay zekâ projeleri, uygulamalar, araştırmalar ve blog yazıları. İki dilli (TR/EN), açık ve koyu tema desteği.',
+    category: 'Yaratıcı',
+    tags: ['Portföy', 'Yazılım', 'Yapay zekâ'],
+    shots: ['shots/tarikhurmaportfolio.jpg'],
+    emoji: '🌸',
+    colors: ['#e36fa0', '#f0b429'],
+    featured: true
+  },
+  {
     id: 'avasudoku',
     name: 'Ava Sudoku',
     url: `${BASE}/avasudoku/`,
