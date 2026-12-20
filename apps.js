@@ -497,6 +497,19 @@ const APPS = [
     colors: ['#14141e', '#f26a21']
   },
   {
+    id: 'swalera-studio',
+    name: 'Swalera Studio',
+    url: `${CANVO}/swalera-studio/`,
+    tagline: 'Kendi piksel karakterini tasarla.',
+    description: 'Swalera için piksel karakter oluşturma stüdyosu. Yüz, saç, şapka, aksesuar ve kıyafetleri seç ya da "Rastgele" ile şansını dene; karakterini dört yönde yürüt, kaydet ve tüm kareleriyle PNG olarak indir.',
+    category: 'Yaratıcı',
+    tags: ['Karakter', 'Piksel', 'Tasarım'],
+    icon: `${CANVO}/swalera-studio/icons/icon-512.png`,
+    shots: ['shots/swalera-studio.jpg'],
+    emoji: '🧑‍🎨',
+    colors: ['#14141e', '#f26a21']
+  },
+  {
     id: 'bikofya',
     name: 'Bikofya',
     url: `${CANVO}/bikofya/`,
