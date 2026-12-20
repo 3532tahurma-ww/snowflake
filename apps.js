@@ -11,6 +11,7 @@ const CATEGORIES = [
   { name: 'Dil', emoji: '🌍', desc: 'Kelime havuzları, metinler ve sınavlarla yeni bir dil.' },
   { name: 'Bulmaca', emoji: '🧩', desc: 'Sudoku ve beyin jimnastiği.' },
   { name: 'Oyun', emoji: '🎮', desc: 'Rahatlatıcı mini oyunlar ve rol yapma.' },
+  { name: 'Sewilea Studio Games', emoji: '🕹️', desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları.' },
   { name: 'Hikâye', emoji: '📖', desc: 'Karakterlerle hikâye yaz, hikâye oku.' },
   { name: 'Sosyal', emoji: '💬', desc: 'Tanışma, sohbet ve eşleşme.' },
   { name: 'Edina', emoji: '🏛️', desc: 'Edina evreninin ansiklopedisi ve akademileri.' },
@@ -468,5 +469,44 @@ const APPS = [
     shots: ['shots/sucira.jpg'],
     emoji: '🥗',
     colors: ['#f4faf6', '#16a34a']
+  },
+  {
+    id: 'granbauty',
+    name: 'GranbauTy',
+    url: `${CANVO}/granbauty/`,
+    tagline: 'Topla, sat, çiftliğini büyüt.',
+    description: 'Piksel çiftlik oyunu. Ürünleri topla, çantan dolunca sat, kazancınla yeni tarlalar, bahçeler ve hayvanlar aç. Bilgisayarda ve telefonda oynanır, ilk açılıştan sonra internetsiz de çalışır.',
+    category: 'Sewilea Studio Games',
+    tags: ['Çiftlik', 'Piksel', 'Çevrimdışı'],
+    icon: `${CANVO}/granbauty/assets/icons/icon-512.png`,
+    shots: ['shots/granbauty.jpg'],
+    emoji: '🌾',
+    colors: ['#24502c', '#f5c542']
+  },
+  {
+    id: 'swalera',
+    name: 'Swalera',
+    url: `${CANVO}/swalera/`,
+    tagline: 'Ek, kaz, üret, keşfet.',
+    description: 'Piksel çiftlik ve maden oyunu. Buğday, patates ve mısır ek; madende kömür, demir ve altın çıkar; eşya üret, dükkânda sat ve mevsimleri yaşa. İki dilli (TR/EN); telefonda yatay ekranda oynanır.',
+    category: 'Sewilea Studio Games',
+    tags: ['Çiftlik', 'Maden', 'Piksel'],
+    icon: `${CANVO}/swalera/assets/img/kyoras.png`,
+    shots: ['shots/swalera.jpg'],
+    emoji: '⛏️',
+    colors: ['#14141e', '#f26a21']
+  },
+  {
+    id: 'bikofya',
+    name: 'Bikofya',
+    url: `${CANVO}/bikofya/`,
+    tagline: 'Keşfet, dene, öğren.',
+    description: 'Kyoranla birlikte bilimi, teknolojiyi ve uzayı keşfet. Bilgi odaları, görevler, görsel kodlama, dünya üretici ve fizik, kuvvet, madde deneyleri. Telefonda ve bilgisayarda, çevrimdışı da çalışır.',
+    category: 'Sewilea Studio Games',
+    tags: ['Bilim', 'Deney', 'Kodlama'],
+    icon: `${CANVO}/bikofya/assets/icon-512.png`,
+    shots: ['shots/bikofya.jpg'],
+    emoji: '🚀',
+    colors: ['#2f7fc9', '#35c3dc']
   }
 ];
