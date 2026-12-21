@@ -615,6 +615,19 @@ const APPS = [
     colors: ['#7b1e2e', '#ffffff']
   },
   {
+    id: 'medina-academy',
+    name: 'Medina Academy',
+    url: `${CANVO}/medina-academy/`,
+    tagline: 'Kur\'an, Elifbâ ve İslami ilimler akademisi.',
+    description: 'Kur\'an-ı Kerîm okuyucu, Elifbâ ve tecvid dersleri; akaid, fıkıh, tefsir, hadis ve siyer dersleriyle İslami ilimler akademisi. Günün âyeti, okuma ilerlemesi ve ayraçlar.',
+    category: 'Eğitim',
+    tags: ['Kur\'an', 'Elifbâ', 'Tecvid'],
+    icon: `${CANVO}/medina-academy/icons/icon-512.png`,
+    shots: ['shots/medina-academy.jpg'],
+    emoji: '🕌',
+    colors: ['#3b2470', '#fcfbff']
+  },
+  {
     id: 'non-stop',
     name: 'Non-Stop',
     url: `${BASE}/non-stop/`,
