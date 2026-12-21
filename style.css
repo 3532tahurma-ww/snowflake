@@ -103,6 +103,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .btn.ghost { background: transparent; border-color: var(--line); color: var(--text); }
 .btn.ghost:hover { background: var(--card); }
 
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.contact-links .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Hero */
 .hero {
   position: relative; display: grid; grid-template-columns: 1.4fr 1fr;

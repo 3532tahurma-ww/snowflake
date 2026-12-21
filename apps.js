@@ -184,6 +184,19 @@ const APPS = [
     colors: ['#7b5cff', '#ec4899']
   },
   {
+    id: 'yumis',
+    name: 'Yumis',
+    url: `${BASE}/yumis/`,
+    tagline: 'Rastgele kelimelerle fikir üret, not al.',
+    description: 'Sıfat, isim, zarf ve fiil kümelerinden rastgele kelimeler seçip fikir üret; dizilimi düzenle, kendi kelimelerini ekle ve fikirlerini not olarak kaydet. Hazır kümeler, JSON dışa/içe aktarma ve sevimli pastel tasarım.',
+    category: 'Yaratıcı',
+    tags: ['Fikir', 'Kelime', 'Not'],
+    icon: `${BASE}/yumis/icon.svg`,
+    shots: ['shots/yumis.jpg'],
+    emoji: '🌸',
+    colors: ['#f7c6d4', '#e4789a']
+  },
+  {
     id: 'tarikhurmaportfolio',
     name: 'Tarık Hurma',
     url: 'https://tariksoftware.github.io/tarikhurmaportfolio/',
@@ -563,6 +576,32 @@ const APPS = [
     colors: ['#fdf5f6', '#f7d6df']
   },
   {
+    id: 'chinese',
+    name: 'Lǎoshī 老师',
+    url: `${CANVO}/chinese/`,
+    tagline: 'Türkçe bilenler için Çince, HSK 1–3.',
+    description: 'HSK 1–3 seviyesinde tematik kelime havuzları, pinyinli cümle ve metinler, ton alıştırmaları, diyalog & sohbet, günlük tekrar ve sınavlarla Çince öğren.',
+    category: 'Dil',
+    tags: ['Çince', 'Pinyin', 'HSK'],
+    icon: `${CANVO}/chinese/icons/icon-512.png`,
+    shots: ['shots/chinese.jpg'],
+    emoji: '🏮',
+    colors: ['#9e1b17', '#f8f1e3']
+  },
+  {
+    id: 'hypatia-academy',
+    name: 'Hypatia Academy',
+    url: `${CANVO}/hypatia-academy/`,
+    tagline: 'İskenderiyeli Hypatia\'nın anısına.',
+    description: 'Etkileşimli laboratuvarlar ve sınavlarla matematik öğren: Sayı Teorisi, Cebir ve daha fazlası. Dersleri tamamla, XP kazan ve ilerlemeni takip et.',
+    category: 'Eğitim',
+    tags: ['Matematik', 'Laboratuvar', 'Sınav'],
+    icon: `${CANVO}/hypatia-academy/icons/icon-512.png`,
+    shots: ['shots/hypatia-academy.jpg'],
+    emoji: '🏺',
+    colors: ['#7b1e2e', '#ffffff']
+  },
+  {
     id: 'non-stop',
     name: 'Non-Stop',
     url: `${BASE}/non-stop/`,
@@ -584,6 +623,19 @@ const APPS = [
     shots: ['shots/gracie-ascendancy.jpg'],
     emoji: '☕',
     colors: ['#1c1830', '#7dd3b0']
+  },
+  {
+    id: 'wacriguna',
+    name: 'Wacriguna',
+    url: `${CANVO}/wacriguna/`,
+    tagline: 'Toprakları fethet, krallığını kur.',
+    description: 'İzometrik gerçek zamanlı strateji oyunu. Toprakları fethet, krallığını inşa et ve rakiplerini yen. Oyun hızını 1x, 2x ya da 4x olarak ayarla; tam ekran oynanır.',
+    category: 'Oyun',
+    tags: ['Strateji', 'Gerçek zamanlı', 'İzometrik'],
+    icon: `${CANVO}/wacriguna/assets/icons/icon-512.png`,
+    shots: ['shots/wacriguna.jpg'],
+    emoji: '⚔️',
+    colors: ['#1b1a26', '#c9a66b']
   },
   {
     id: 'emilys-subjects',
