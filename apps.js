@@ -551,6 +551,18 @@ const APPS = [
     colors: ['#14141e', '#f26a21']
   },
   {
+    id: 'annika',
+    name: 'Swalera Melodileri',
+    url: `${CANVO}/annika/`,
+    tagline: 'Flüt çal, ezgini kaydet.',
+    description: 'Swalera karakterleriyle flüt çalıp ezgi yaptığın piksel müzik oyunu. Klavyeyle üç oktavda çal, kayıtlarını sakla ve şarkı defterine ekle; Grup ekranında sana eşlik edecek arkadaşları seç ya da Swalera Studio karakterlerini içe aktar.',
+    category: 'Sewilea Studio Games',
+    tags: ['Müzik', 'Flüt', 'Piksel'],
+    icon: `${CANVO}/annika/icons/icon-512.png`,
+    emoji: '🪈',
+    colors: ['#14141e', '#f26a21']
+  },
+  {
     id: 'bikofya',
     name: 'Bikofya',
     url: `${CANVO}/bikofya/`,
