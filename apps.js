@@ -5,20 +5,20 @@
 const BASE = 'https://3532tahurma-ww.github.io';
 const CANVO = 'https://canvorqi.github.io';
 
-// Category order, emoji and short description (apps use the `category` name)
+// Category order, emoji, description and theme colors [from, to] (apps use the `category` name)
 const CATEGORIES = [
-  { name: 'Eğitim', emoji: '🎓', desc: 'Dersleri en basit hâliyle, etkileşimli araçlarla öğren.' },
-  { name: 'Dil', emoji: '🌍', desc: 'Kelime havuzları, metinler ve sınavlarla yeni bir dil.' },
-  { name: 'Bulmaca', emoji: '🧩', desc: 'Sudoku ve beyin jimnastiği.' },
-  { name: 'Oyun', emoji: '🎮', desc: 'Rahatlatıcı mini oyunlar ve rol yapma.' },
-  { name: 'Sewilea Studio Games', emoji: '🕹️', desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları.' },
-  { name: 'Hikâye', emoji: '📖', desc: 'Karakterlerle hikâye yaz, hikâye oku.' },
-  { name: 'Sosyal', emoji: '💬', desc: 'Tanışma, sohbet ve eşleşme.' },
-  { name: 'Edina', emoji: '🏛️', desc: 'Edina evreninin ansiklopedisi ve akademileri.' },
-  { name: 'Müzik', emoji: '🎵', desc: 'Dinle, çal ve kendi müziğini üret.' },
-  { name: 'Sağlık', emoji: '🌿', desc: 'Beslenme, su ve ilaç takibi.' },
-  { name: 'Yaratıcı', emoji: '🎨', desc: 'Fotoğraflar, sahneler ve tasarım.' },
-  { name: 'Araçlar', emoji: '🧰', desc: 'Günlük işler için küçük yardımcılar.' }
+  { name: 'Eğitim', emoji: '🎓', colors: ['#0369a1', '#6366f1'], desc: 'Matematik, fizik, bilgisayar, yapay zekâ ve tarih: dersleri en basit hâliyle, etkileşimli laboratuvarlar, testler ve birbirine bağlı makalelerle öğren.' },
+  { name: 'Dil', emoji: '🌍', colors: ['#14307a', '#e11d48'], desc: 'Fransızcadan Japoncaya, Arapçadan Osmanlı Türkçesine: kelime havuzları, dilbilgisi, okuma metinleri, günlük tekrar ve sınavlarla yeni bir dil.' },
+  { name: 'Bulmaca', emoji: '🧩', colors: ['#4f46e5', '#c08457'], desc: 'Sakin bir kahve eşliğinde Sudoku ve beyin jimnastiği; farklı zorluk seviyeleri, notlar ve ipuçları.' },
+  { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
+  { name: 'Sewilea Studio Games', emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
+  { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
+  { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
+  { name: 'Edina', emoji: '🏛️', colors: ['#1d1458', '#c9a66b'], desc: 'Edina evreninin rehberi, ansiklopedisi ve akademileri: haritalar, makaleler, gazeteler ve kayıt defterleri.' },
+  { name: 'Müzik', emoji: '🎵', colors: ['#7c3aed', '#f472b6'], desc: 'Şarkılarını dinle, çalma listeleri oluştur ya da tarayıcıda kendi müziğini üret.' },
+  { name: 'Sağlık', emoji: '🌿', colors: ['#15803d', '#84cc16'], desc: 'Öğün, kalori, su ve ilaç takibiyle günlük sağlık alışkanlıklarını düzenle.' },
+  { name: 'Yaratıcı', emoji: '🎨', colors: ['#be185d', '#f59e0b'], desc: 'Fotoğraf galerileri, sahne tasarımı, piksel karakterler ve portföyler.' },
+  { name: 'Araçlar', emoji: '🧰', colors: ['#0f766e', '#eab308'], desc: 'Günlük işler için küçük yardımcılar: emoji çekmecesi, Windows araçları ve daha fazlası.' }
 ];
 
 const APPS = [
@@ -304,6 +304,20 @@ const APPS = [
     featured: true
   },
   {
+    id: 'mona-academy',
+    name: 'Mona Academy',
+    url: `${CANVO}/mona-academy/`,
+    tagline: 'Bağlantılarla öğren, merakla ilerle.',
+    description: 'Birbirine bağlantılı bilgilendirici makalelerden oluşan Türkçe ansiklopedi: her makale bir kişiden bir olaya, bir olaydan bir kavrama açılır. İlk konu Fransız İhtilali; konu portalları, kronoloji, A–Z dizin, rastgele makale ve kitaplığın.',
+    category: 'Eğitim',
+    tags: ['Ansiklopedi', 'Tarih', 'Makale'],
+    icon: `${CANVO}/mona-academy/icons/icon.svg`,
+    shots: ['shots/mona-academy.jpg'],
+    emoji: '📚',
+    colors: ['#14307a', '#c8102e'],
+    featured: true
+  },
+  {
     id: 'madame-francaise',
     name: 'Madame Française',
     url: `${CANVO}/madame-fran-ais/`,
@@ -367,6 +381,19 @@ const APPS = [
     shots: ['shots/can-kazakca.jpg'],
     emoji: '🇰🇿',
     colors: ['#0b5d7a', '#facc15']
+  },
+  {
+    id: 'ottoman',
+    name: 'Elifbâ',
+    url: `${CANVO}/ottoman/`,
+    tagline: 'Osmanlı Türkçesini adım adım öğren.',
+    description: 'Elifbâdan okumaya: harfler ve şekilleri, kelime havuzları, imlâ kuralları, okuma metinleri, atasözleri ve beyitler. Akademi dersleri, günlük tekrar, günün kelimesi ve harfi, sınavlarla Osmanlı Türkçesi.',
+    category: 'Dil',
+    tags: ['Osmanlıca', 'Elifbâ', 'İmlâ'],
+    icon: `${CANVO}/ottoman/icons/icon.svg`,
+    shots: ['shots/ottoman.jpg'],
+    emoji: '🕌',
+    colors: ['#0f4c5c', '#b8860b']
   },
   {
     id: 'leiden',
@@ -531,6 +558,7 @@ const APPS = [
     category: 'Dil',
     tags: ['Japonca', 'Kana', 'Kanji'],
     icon: `${CANVO}/nihongo/icons/icon-512.png`,
+    shots: ['shots/nihongo.jpg'],
     emoji: '🌸',
     colors: ['#fdf5f6', '#f7d6df']
   },
@@ -553,18 +581,21 @@ const APPS = [
     description: 'Espartha kasabasında tozlu bir dükkânı devral, sabır, hijyen ve yönetimini geliştirerek dünyanın en prestijli kafesine dönüştür. Bilgisayarda WASD/oklar, telefonda dokunmatik kontrollerle oynanır; çevrimdışı da çalışır.',
     category: 'Sewilea Studio Games',
     tags: ['Kafe', 'İşletme', 'Çevrimdışı'],
+    shots: ['shots/gracie-ascendancy.jpg'],
     emoji: '☕',
-    colors: ['#3a2418', '#e8b86d']
+    colors: ['#1c1830', '#7dd3b0']
   },
   {
     id: 'emilys-subjects',
     name: 'Emily\'s Subjects',
     url: `${BASE}/emilys-subjects/`,
-    tagline: 'Emily\'nin dersleri.',
-    description: 'Emily\'nin ders konuları tek yerde.',
-    category: 'Eğitim',
-    tags: ['Ders', 'Konu'],
-    emoji: '📚',
-    colors: ['#1e3a8a', '#60a5fa']
+    tagline: 'Yetişkinlere yönelik bir oyun.',
+    description: 'Açık yetişkin içerikli bir oyun; tüm karakterler yetişkindir (19+). İngilizce ve İspanyolca dil seçeneği.',
+    category: 'Oyun',
+    tags: ['Yetişkin', 'İngilizce', 'İspanyolca'],
+    shots: ['shots/emilys-subjects.jpg'],
+    emoji: '💗',
+    colors: ['#1c0f22', '#ff5fa2'],
+    adult: true
   }
 ];

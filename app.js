@@ -85,6 +85,7 @@ async function loadDates() {
     renderFresh();
     renderShelves();
     renderGrid();
+    renderCategory();
   } catch { /* offline or rate-limited: keep cached dates */ }
 }
 function badgeOf(app) {
@@ -265,21 +266,40 @@ function renderFresh() {
 }
 
 /* ---------- Categories ---------- */
-const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '' };
+const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '', colors: ['#0284c7', '#6366f1'] };
+const catStyle = c => `--c1:${c.colors[0]};--c2:${c.colors[1]}`;
 const usedCats = (() => {
   const used = new Set(APPS.map(a => a.category));
   return [...CATEGORIES.map(c => c.name).filter(n => used.has(n)), ...[...used].filter(n => !CATEGORIES.some(c => c.name === n))];
 })();
 const appsIn = cat => APPS.filter(a => a.category === cat);
 
-function goStore(cat = 'Tümü') {
-  activeCat = cat;
-  $('#search').value = '';
-  renderChips();
-  renderGrid();
-  showView('store');
+/* ---------- Category panel ---------- */
+let openCat = null;
+let catReturn = 'home';
+
+function goCategory(name) {
+  const cur = document.querySelector('.tab.active')?.dataset.view;
+  if (cur) catReturn = cur;
+  openCat = name;
+  renderCategory();
+  showView('category');
   scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+function renderCategory() {
+  if (!openCat) return;
+  const c = catOf(openCat);
+  const apps = appsIn(openCat);
+  $('#category').style.cssText = catStyle(c);
+  $('#catEmoji').textContent = c.emoji;
+  $('#catName').textContent = c.name;
+  $('#catDesc').textContent = c.desc;
+  $('#catCount').textContent = apps.length;
+  $('#catIcons').replaceChildren(...apps.slice(0, 8).map(a => iconEl(a, 'small')));
+  $('#catGrid').replaceChildren(...apps.map(cardEl));
+}
+$('#catBack').onclick = () => { showView(catReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
 
 function renderCatTiles() {
   $('#catTiles').replaceChildren(...usedCats.map(name => {
@@ -287,13 +307,15 @@ function renderCatTiles() {
     const apps = appsIn(name);
     const el = document.createElement('button');
     el.className = 'cat-tile';
+    el.style.cssText = catStyle(c);
     el.innerHTML = `
       <span class="cat-emoji">${c.emoji}</span>
       <span class="cat-name">${escapeHtml(name)}</span>
-      <span class="muted small">${apps.length} uygulama</span>
+      <span class="cat-count">${apps.length} uygulama</span>
+      ${c.desc ? `<span class="cat-desc clamp">${escapeHtml(c.desc)}</span>` : ''}
       <span class="cat-icons"></span>`;
     el.querySelector('.cat-icons').append(...apps.slice(0, 4).map(a => iconEl(a, 'tiny')));
-    el.onclick = () => goStore(name);
+    el.onclick = () => goCategory(name);
     return el;
   }));
 }
@@ -319,17 +341,18 @@ function renderShelves() {
   $('#shelves').replaceChildren(...usedCats.map(name => {
     const c = catOf(name);
     const sec = document.createElement('div');
-    sec.className = 'shelf';
+    sec.className = 'shelf cat-panel';
+    sec.style.cssText = catStyle(c);
     sec.innerHTML = `
       <div class="shelf-head">
         <div>
-          <h2 class="section-title cat-title">${c.emoji} ${escapeHtml(name)}</h2>
+          <h2 class="section-title cat-title">${c.emoji} ${escapeHtml(name)} <span>(${appsIn(name).length})</span></h2>
           ${c.desc ? `<p class="muted shelf-desc">${escapeHtml(c.desc)}</p>` : ''}
         </div>
-        <button class="btn ghost">Tümü →</button>
+        <button class="btn ghost">Paneli aç →</button>
       </div>
       <div class="fresh"></div>`;
-    sec.querySelector('.btn').onclick = () => goStore(name);
+    sec.querySelector('.btn').onclick = () => goCategory(name);
     sec.querySelector('.fresh').append(...appsIn(name).map(shelfCardEl));
     return sec;
   }));
@@ -389,7 +412,9 @@ function renderGrid() {
     if (!apps.length) return null;
     const sec = document.createElement('div');
     sec.className = 'cat-section';
-    sec.innerHTML = `<h2 class="section-title cat-title">${catOf(cat).emoji} ${escapeHtml(cat)} <span>(${apps.length})</span></h2><div class="grid"></div>`;
+    sec.style.cssText = catStyle(catOf(cat));
+    sec.innerHTML = `<h2 class="section-title cat-title"><button class="cat-link">${catOf(cat).emoji} ${escapeHtml(cat)} <span>(${apps.length})</span></button></h2><div class="grid"></div>`;
+    sec.querySelector('.cat-link').onclick = () => goCategory(cat);
     sec.querySelector('.grid').append(...apps.map(cardEl));
     return sec;
   }).filter(Boolean));
@@ -515,7 +540,7 @@ lightbox.addEventListener('keydown', e => {
 /* ---------- Tabs ---------- */
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
-  ['home', 'store', 'library'].forEach(v => { $(`#${v}`).hidden = v !== view; });
+  ['home', 'store', 'category', 'library'].forEach(v => { $(`#${v}`).hidden = v !== view; });
 }
 document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
 
