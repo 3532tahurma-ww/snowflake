@@ -521,5 +521,50 @@ const APPS = [
     shots: ['shots/bikofya.jpg'],
     emoji: '🚀',
     colors: ['#2f7fc9', '#35c3dc']
+  },
+  {
+    id: 'nihongo',
+    name: 'Sakura Nihongo',
+    url: `${CANVO}/nihongo/`,
+    tagline: 'Türkçe bilenler için Japonca, N5–N4.',
+    description: 'Kana, JLPT N5–N4 kelime ve kanji, furiganalı cümleler, okuma, diyalog & sohbet, günlük tekrar ve sınavlarla Japonca öğren.',
+    category: 'Dil',
+    tags: ['Japonca', 'Kana', 'Kanji'],
+    icon: `${CANVO}/nihongo/icons/icon-512.png`,
+    emoji: '🌸',
+    colors: ['#fdf5f6', '#f7d6df']
+  },
+  {
+    id: 'non-stop',
+    name: 'Non-Stop',
+    url: `${BASE}/non-stop/`,
+    tagline: 'Hafıza ve refleks antrenmanı.',
+    description: 'Kısa süreli hafıza ve refleks oyunu. Sayılar, ters sayılar, kelimeler, dizi, kart eşleştirme, günlük görev, hızlı yazma ve tıklama yarışı modları; her modun kendi karakteri, yerel hesaplar, başarımlar ve tema seçimi.',
+    category: 'Oyun',
+    tags: ['Hafıza', 'Refleks', 'Beyin'],
+    emoji: '⚡',
+    colors: ['#14141e', '#d4af37']
+  },
+  {
+    id: 'gracie-ascendancy',
+    name: 'Gracie Ascendancy',
+    url: `${CANVO}/gracie-ascendancy/`,
+    tagline: 'Tozlu dükkânı dünyanın en prestijli kafesine dönüştür.',
+    description: 'Espartha kasabasında tozlu bir dükkânı devral, sabır, hijyen ve yönetimini geliştirerek dünyanın en prestijli kafesine dönüştür. Bilgisayarda WASD/oklar, telefonda dokunmatik kontrollerle oynanır; çevrimdışı da çalışır.',
+    category: 'Sewilea Studio Games',
+    tags: ['Kafe', 'İşletme', 'Çevrimdışı'],
+    emoji: '☕',
+    colors: ['#3a2418', '#e8b86d']
+  },
+  {
+    id: 'emilys-subjects',
+    name: 'Emily\'s Subjects',
+    url: `${BASE}/emilys-subjects/`,
+    tagline: 'Emily\'nin dersleri.',
+    description: 'Emily\'nin ders konuları tek yerde.',
+    category: 'Eğitim',
+    tags: ['Ders', 'Konu'],
+    emoji: '📚',
+    colors: ['#1e3a8a', '#60a5fa']
   }
 ];
