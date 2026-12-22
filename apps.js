@@ -105,6 +105,19 @@ const APPS = [
     adult: true
   },
   {
+    id: 'carmens-stream',
+    name: 'Carmen\'s Stream',
+    url: `${BASE}/carmens-stream/`,
+    tagline: 'Carmen ile canlı yayın oyunu.',
+    description: 'Canlı yayın temalı bir oyun. Canlı sohbet, hediyeler, elmaslar, seviye ve yükseltmelerle Carmen\'in yayınını büyüt. Yatay ekranda tam ekran oynanır; yalnızca yetişkinler için, tüm karakterler kurgusaldır.',
+    category: 'Oyun',
+    tags: ['Canlı yayın', 'Carmen', '18+'],
+    icon: `${BASE}/carmens-stream/icon.svg`,
+    emoji: '📺',
+    colors: ['#0d0f13', '#a65ebb'],
+    adult: true
+  },
+  {
     id: 'valeria',
     name: 'Valeria',
     url: `${BASE}/valeria/`,
