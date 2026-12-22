@@ -210,6 +210,54 @@ const APPS = [
     colors: ['#14211e', '#c2255c']
   },
   {
+    id: 'puki-art',
+    name: 'Puki Art',
+    url: `${BASE}/puki-art/pixel-art.html`,
+    tagline: 'Piksel sanat stüdyosu.',
+    description: 'Tarayıcıda piksel sanat editörü. Kalem, kova, seçim, degrade ve dithering araçları; katmanlar, DB32, PICO-8 ve Endesga 32 paletleri, simetri ve pixel-perfect modu. Portre ve 4 yönlü yürüme sprite şablonları, karakter stüdyosu ve PNG dışa aktarma.',
+    category: 'Yaratıcı',
+    tags: ['Piksel sanatı', 'Sprite', 'Katman'],
+    icon: `${BASE}/puki-art/icons/icon-192.png`,
+    emoji: '🎀',
+    colors: ['#ff6fa5', '#ffe4ef']
+  },
+  {
+    id: 'gracie-designer',
+    name: 'Gracie Designer',
+    url: `${BASE}/gracie-designer/`,
+    tagline: 'Logo, arayüz ve degrade tasarla.',
+    description: 'Kalp, kitap, büyüteç, mikrofon gibi temel şekillerden 7 farklı stilde logo tasarla; noktaları sürükleyerek şekli düzenle, PNG ya da SVG indir. Panel ve buton tasarımı için CSS/HTML çıktısı, degrade arka planlar ve şekil kitaplığı. İki dilli (TR/EN).',
+    category: 'Yaratıcı',
+    tags: ['Logo', 'Arayüz', 'Degrade'],
+    icon: `${BASE}/gracie-designer/icons/icon-192.png`,
+    emoji: '🎨',
+    colors: ['#00aff0', '#2563eb']
+  },
+  {
+    id: 'gracie-creator',
+    name: 'Gracie Creator',
+    url: `${BASE}/gracie-creator/`,
+    tagline: 'Karakter profilleri ve portre promptları üret.',
+    description: 'Kimlik, görünüm, kıyafet ve sahne adımlarıyla rastgele karakter profilleri oluştur, görsel üretim araçları için sinematik portre promptları hazırla. Toplu üretim, fotoğraf çekimi serisi, karakter kartı, hazır ayarlar, arşiv ve prompt kitaplığı. İki dilli (TR/EN).',
+    category: 'Yaratıcı',
+    tags: ['Karakter', 'Prompt', 'Portre'],
+    icon: `${BASE}/gracie-creator/icons/icon-192.png`,
+    emoji: '🎬',
+    colors: ['#00aff0', '#6366f1']
+  },
+  {
+    id: 'amor-searcher',
+    name: 'Amor Searcher',
+    url: `${BASE}/amor-searcher/`,
+    tagline: 'Kişi başına fotoğraf havuzları oluştur.',
+    description: 'Pinterest aramasından, panodan, sürükle-bırakla ya da klasörden fotoğraf topla; her kişi için bir havuz oluştur ve şifreleyerek kendi GitHub deposuna gönder. Toplu klasör aktarımı ve depodaki kişilerin listesi.',
+    category: 'Araçlar',
+    tags: ['Fotoğraf', 'Pinterest', 'GitHub'],
+    icon: `${BASE}/amor-searcher/icon.svg`,
+    emoji: '🔎',
+    colors: ['#16121a', '#7b5cff']
+  },
+  {
     id: 'tarikhurmaportfolio',
     name: 'Tarık Hurma',
     url: 'https://tariksoftware.github.io/tarikhurmaportfolio/',
