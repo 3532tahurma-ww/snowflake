@@ -711,5 +711,18 @@ const APPS = [
     emoji: '💗',
     colors: ['#1c0f22', '#ff5fa2'],
     adult: true
+  },
+  {
+    id: 'nataruhub',
+    name: 'NataruHub',
+    url: `${BASE}/nataruhub/`,
+    tagline: 'Haz ve duygular üzerine rehber.',
+    description: 'Cinsel sağlık ve haz üzerine eğitim içerikleri. Keşfet bölümünde içeriklere göz at, seanslara katıl ve beğendiklerini favorilerine ekle. Yalnızca yetişkinler için; bilgiler cihazında kalır.',
+    category: 'Sağlık',
+    tags: ['Cinsel sağlık', 'Seans', '18+'],
+    icon: `${BASE}/nataruhub/icons/icon-512.png`,
+    emoji: '🌙',
+    colors: ['#140c14', '#ec5f86'],
+    adult: true
   }
 ];
