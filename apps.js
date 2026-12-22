@@ -198,6 +198,18 @@ const APPS = [
     colors: ['#f7c6d4', '#e4789a']
   },
   {
+    id: 'aleina',
+    name: 'Aleina',
+    url: `${BASE}/aleina/`,
+    tagline: 'Fotoğrafı piksel sanatına çevir, piksel piksel düzenle.',
+    description: 'Fotoğrafını aç ya da sürükle, piksel boyutu ve titreşim (dithering) ayarlarıyla piksel sanatına dönüştür. Kırp, döndür, aynala; paleti düzenle, yükle ya da indir ve sonucu piksel piksel düzenleyip PNG olarak kaydet. Fotoğrafın cihazından çıkmaz.',
+    category: 'Yaratıcı',
+    tags: ['Piksel sanatı', 'Fotoğraf', 'Palet'],
+    icon: `${BASE}/aleina/icons/icon-512.png`,
+    emoji: '🎨',
+    colors: ['#14211e', '#c2255c']
+  },
+  {
     id: 'tarikhurmaportfolio',
     name: 'Tarık Hurma',
     url: 'https://tariksoftware.github.io/tarikhurmaportfolio/',
