@@ -258,6 +258,18 @@ const APPS = [
     colors: ['#16121a', '#7b5cff']
   },
   {
+    id: 'chat-simulator',
+    name: 'Chat Simulator',
+    url: `${BASE}/chat-simulator/`,
+    tagline: 'Twitch ve Kick tarzı canlı yayın sohbeti simülatörü.',
+    description: 'Yayın türüne göre akan sahte canlı yayın sohbeti. Twitch ya da Kick görünümü, izleyici sayısı, hız ve yazı boyutu ayarları; hype, raid, abonelik ve bağış gibi olaylar, kendi mesaj listen. OBS\'e tarayıcı kaynağı olarak eklenir, olayları özel tarayıcı panelinden yönet.',
+    category: 'Araçlar',
+    tags: ['Yayın', 'Sohbet', 'OBS'],
+    icon: `${BASE}/chat-simulator/icons/icon-192.png`,
+    emoji: '💬',
+    colors: ['#0e0e10', '#9146ff']
+  },
+  {
     id: 'tarikhurmaportfolio',
     name: 'Tarık Hurma',
     url: 'https://tariksoftware.github.io/tarikhurmaportfolio/',
