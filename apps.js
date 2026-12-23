@@ -463,6 +463,19 @@ const APPS = [
     colors: ['#012169', '#c8102e']
   },
   {
+    id: 'madam-alba',
+    name: 'Madam Alba',
+    url: `${CANVO}/madam-alba/`,
+    tagline: 'İskoç Galcesi.',
+    description: 'Dersler, kelimeler, hikâyeler, diyaloglar ve sınavlarla İngilizceden İskoç Galcesi öğren.',
+    category: 'Dil',
+    tags: ['İskoç Galcesi', 'Kelime', 'Sınav'],
+    icon: `${CANVO}/madam-alba/icons/icon.svg`,
+    shots: [],
+    emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    colors: ['#1d3a33', '#c98a24']
+  },
+  {
     id: 'madame-arabia',
     name: 'Madame Arabia',
     url: `${CANVO}/madame-arabia/`,
