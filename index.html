@@ -11,7 +11,8 @@
       var t = localStorage.getItem('snowflake.theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = t;
-      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#070f1f' : '#eaf4fd';
+      document.querySelector('meta[name=theme-color]').content =
+        t === 'dark' ? '#070f1f' : t === 'victorian' ? '#efe4cc' : '#eaf4fd';
     })();
   </script>
   <link rel="manifest" href="manifest.json">
@@ -33,7 +34,10 @@
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
     <button id="installBtn" class="btn ghost" hidden>Yükle</button>
+    <button id="paletteBtn" class="theme-toggle" aria-label="Ara" title="Ara (Ctrl+K)">🔍</button>
     <button id="themeBtn" class="theme-toggle" aria-label="Temayı değiştir"></button>
+    <button id="settingsBtn" class="theme-toggle" aria-label="Ayarlar" title="Ayarlar">⚙️</button>
+    <div class="offline-bar" id="offlineBar" role="status" hidden>Çevrimdışısın · Bazı uygulamalar açılmayabilir</div>
   </header>
   <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -75,6 +79,13 @@
     <section id="store" hidden>
       <div class="toolbar">
         <input id="search" type="search" placeholder="Uygulama ara…" autocomplete="off">
+        <select id="sort" aria-label="Sırala">
+          <option value="category">Kategoriye göre</option>
+          <option value="added">Yeni eklenen</option>
+          <option value="updated">Son güncellenen</option>
+          <option value="name">A–Z</option>
+          <option value="opens">En çok açtığım</option>
+        </select>
         <div class="chips" id="chips"></div>
       </div>
 
@@ -105,33 +116,53 @@
       <div class="list" id="recent"></div>
       <p class="empty" id="recentEmpty">Henüz bir uygulama açmadın.</p>
     </section>
+
+    <section id="detail" class="app-panel" hidden>
+      <div class="detail-banner" id="dBanner">
+        <button class="btn ghost panel-back" id="dClose">← Geri</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-head">
+          <div class="icon big" id="dIcon"></div>
+          <div>
+            <h3 id="dName"></h3>
+            <p class="muted" id="dTagline"></p>
+            <p class="status-line" id="dStatus"></p>
+          </div>
+        </div>
+        <p id="dDesc"></p>
+        <div class="gallery" id="dGallery"></div>
+        <div class="tags" id="dTags"></div>
+        <p class="muted small" id="dDates"></p>
+        <p class="whats-new" id="dCommit" hidden></p>
+        <div class="detail-actions">
+          <button class="btn primary" id="dOpen">▶ Aç</button>
+          <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
+          <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
+          <button class="btn ghost" id="dShare">Paylaş</button>
+        </div>
+        <p class="muted small" id="dUrl"></p>
+      </div>
+    </section>
   </main>
 
-  <dialog id="detail">
-    <div class="detail-banner" id="dBanner">
-      <button class="close" id="dClose" aria-label="Kapat">✕</button>
-    </div>
-    <div class="detail-body">
-      <div class="detail-head">
-        <div class="icon big" id="dIcon"></div>
-        <div>
-          <h3 id="dName"></h3>
-          <p class="muted" id="dTagline"></p>
-          <p class="status-line" id="dStatus"></p>
-        </div>
+  <dialog id="settings">
+    <form class="settings-body" id="sForm" method="dialog">
+      <button type="button" class="close" id="sClose" aria-label="Kapat">✕</button>
+      <h3>Ayarlar</h3>
+      <label class="setting">
+        <input type="checkbox" id="sAdult">
+        <span>
+          <strong>Yetişkinim (18+)</strong>
+          <span class="muted small">18+ içerikli uygulamaları göster. Açmak için şifre gerekir.</span>
+        </span>
+      </label>
+      <div class="pass-row" id="sPassRow" hidden>
+        <input type="password" id="sPass" placeholder="Şifre" autocomplete="current-password">
+        <button type="submit" class="btn primary">Giriş</button>
       </div>
-      <p id="dDesc"></p>
-      <div class="gallery" id="dGallery"></div>
-      <div class="tags" id="dTags"></div>
-      <p class="muted small" id="dDates"></p>
-      <div class="detail-actions">
-        <button class="btn primary" id="dOpen">▶ Aç</button>
-        <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
-        <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
-        <button class="btn ghost" id="dShare">Paylaş</button>
-      </div>
-      <p class="muted small" id="dUrl"></p>
-    </div>
+      <p class="muted small error" id="sError" hidden>Şifre yanlış.</p>
+    </form>
   </dialog>
 
   <dialog id="lightbox">
@@ -148,7 +179,32 @@
       <button class="btn ghost" id="vReload" title="Yenile">⟳</button>
       <a class="btn ghost" id="vTab" target="_blank" rel="noopener" title="Yeni sekmede aç">↗</a>
     </div>
-    <iframe id="vFrame" title="Uygulama" allow="clipboard-write; fullscreen; web-share; camera; microphone; geolocation; autoplay"></iframe>
+    <div class="viewer-stage">
+      <iframe id="vFrame" title="Uygulama" allow="clipboard-write; fullscreen; web-share; camera; microphone; geolocation; autoplay"></iframe>
+      <div class="viewer-state" id="vLoading">
+        <div class="spinner"></div>
+        <p>Yükleniyor…</p>
+      </div>
+      <div class="viewer-state" id="vError" hidden>
+        <p><strong>Uygulama yüklenemedi.</strong></p>
+        <p class="muted" id="vErrorText"></p>
+        <div class="detail-actions">
+          <button class="btn ghost" id="vRetry">⟳ Tekrar dene</button>
+          <a class="btn primary" id="vErrorTab" target="_blank" rel="noopener">↗ Yeni sekmede aç</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="palette" class="palette">
+    <input id="pInput" type="search" placeholder="Uygulama ara…" autocomplete="off" aria-label="Uygulama ara">
+    <div class="palette-list" id="pList" role="listbox"></div>
+    <p class="muted small palette-hint">↑↓ seç · Enter aç · Esc kapat</p>
+  </dialog>
+
+  <div class="toast" id="updateToast" role="status" hidden>
+    <span>Yeni sürüm var</span>
+    <button class="btn primary" id="updateBtn">Yenile</button>
   </div>
 
   <footer>❄ Snowflake · <span id="appCount"></span> uygulama</footer>

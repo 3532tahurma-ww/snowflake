@@ -32,9 +32,11 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Galeri', 'Albüm', 'Anılar'],
     icon: `${BASE}/lara-gallery/icons/icon-512.png`,
+    shots: ['shots/lara-gallery.jpg'],
     emoji: '📸',
     colors: ['#f6efe6', '#c2410c'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'amor-stories',
@@ -47,7 +49,8 @@ const APPS = [
     icon: `${BASE}/amor-stories/icons/icon-512.png`,
     shots: ['shots/amor-stories.jpg', 'shots/amor-stories-2.jpg'],
     emoji: '📖',
-    colors: ['#7b5cff', '#ec4899']
+    colors: ['#7b5cff', '#ec4899'],
+    adult: true
   },
   {
     id: 'amor',
@@ -61,7 +64,8 @@ const APPS = [
     shots: ['shots/amor.jpg', 'shots/amor-2.jpg'],
     emoji: '💘',
     colors: ['#7b5cff', '#d946ef'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'gracie',
@@ -75,7 +79,8 @@ const APPS = [
     shots: ['shots/gracie.jpg', 'shots/gracie-2.jpg'],
     emoji: '💙',
     colors: ['#00aff0', '#2563eb'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'carmen',
@@ -100,6 +105,7 @@ const APPS = [
     category: 'Hikâye',
     tags: ['Okuma', 'Carmen', '18+'],
     icon: `${BASE}/carmenhub/icons/icon-512.png`,
+    shots: ['shots/carmenhub.jpg'],
     emoji: '🌹',
     colors: ['#000000', '#a65ebb'],
     adult: true
@@ -113,6 +119,7 @@ const APPS = [
     category: 'Oyun',
     tags: ['Canlı yayın', 'Carmen', '18+'],
     icon: `${BASE}/carmens-stream/icon.svg`,
+    shots: ['shots/carmens-stream.jpg'],
     emoji: '📺',
     colors: ['#0d0f13', '#a65ebb'],
     adult: true
@@ -129,7 +136,8 @@ const APPS = [
     shots: ['shots/valeria.jpg', 'shots/valeria-2.jpg'],
     emoji: '🏰',
     colors: ['#7a1f2b', '#efe3c4'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'teyzem',
@@ -157,7 +165,8 @@ const APPS = [
     shots: ['shots/moderate.jpg', 'shots/moderate-2.jpg'],
     emoji: '🎮',
     colors: ['#f28c38', '#fff7ee'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'bouquet',
@@ -168,8 +177,10 @@ const APPS = [
     category: 'Sosyal',
     tags: ['Tanışma', 'Sohbet', 'Akış'],
     icon: `${BASE}/bouquet/icons/icon.svg`,
+    shots: ['shots/bouquet.jpg'],
     emoji: '💐',
-    colors: ['#7b5cff', '#ffffff']
+    colors: ['#7b5cff', '#ffffff'],
+    adult: true
   },
   {
     id: 'carmerine',
@@ -180,6 +191,7 @@ const APPS = [
     category: 'Oyun',
     tags: ['Seans', 'Rahatlatıcı', '18+'],
     icon: `${BASE}/carmerine/icon.svg`,
+    shots: ['shots/carmerine.jpg'],
     emoji: '🛁',
     colors: ['#f6ecdf', '#c2410c'],
     adult: true
@@ -208,7 +220,8 @@ const APPS = [
     icon: `${BASE}/yumis/icon.svg`,
     shots: ['shots/yumis.jpg'],
     emoji: '🌸',
-    colors: ['#f7c6d4', '#e4789a']
+    colors: ['#f7c6d4', '#e4789a'],
+    adult: true
   },
   {
     id: 'aleina',
@@ -219,6 +232,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Piksel sanatı', 'Fotoğraf', 'Palet'],
     icon: `${BASE}/aleina/icons/icon-512.png`,
+    shots: ['shots/aleina.jpg'],
     emoji: '🎨',
     colors: ['#14211e', '#c2255c']
   },
@@ -231,6 +245,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Piksel sanatı', 'Sprite', 'Katman'],
     icon: `${BASE}/puki-art/icons/icon-192.png`,
+    shots: ['shots/puki-art.jpg'],
     emoji: '🎀',
     colors: ['#ff6fa5', '#ffe4ef']
   },
@@ -243,6 +258,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Logo', 'Arayüz', 'Degrade'],
     icon: `${BASE}/gracie-designer/icons/icon-192.png`,
+    shots: ['shots/gracie-designer.jpg'],
     emoji: '🎨',
     colors: ['#00aff0', '#2563eb']
   },
@@ -255,6 +271,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Karakter', 'Prompt', 'Portre'],
     icon: `${BASE}/gracie-creator/icons/icon-192.png`,
+    shots: ['shots/gracie-creator.jpg'],
     emoji: '🎬',
     colors: ['#00aff0', '#6366f1']
   },
@@ -267,6 +284,7 @@ const APPS = [
     category: 'Araçlar',
     tags: ['Fotoğraf', 'Pinterest', 'GitHub'],
     icon: `${BASE}/amor-searcher/icon.svg`,
+    shots: ['shots/amor-searcher.jpg'],
     emoji: '🔎',
     colors: ['#16121a', '#7b5cff']
   },
@@ -279,6 +297,7 @@ const APPS = [
     category: 'Araçlar',
     tags: ['Yayın', 'Sohbet', 'OBS'],
     icon: `${BASE}/chat-simulator/icons/icon-192.png`,
+    shots: ['shots/chat-simulator.jpg'],
     emoji: '💬',
     colors: ['#0e0e10', '#9146ff']
   },
@@ -307,7 +326,8 @@ const APPS = [
     shots: ['shots/avasudoku.jpg'],
     emoji: '☕',
     colors: ['#1f1712', '#c08457'],
-    featured: true
+    featured: true,
+    adult: true
   },
   {
     id: 'sudoku',
@@ -529,6 +549,7 @@ const APPS = [
     category: 'Edina',
     tags: ['Kayıt', 'Kanal', 'Kitapçık'],
     icon: `${BASE}/busenaapp/icons/icon.svg`,
+    shots: ['shots/busenaapp.jpg'],
     emoji: '📜',
     colors: ['#7a2e3f', '#f5ece4']
   },
@@ -644,6 +665,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Müzik', 'Flüt', 'Piksel'],
     icon: `${CANVO}/annika/icons/icon-512.png`,
+    shots: ['shots/annika.jpg'],
     emoji: '🪈',
     colors: ['#14141e', '#f26a21']
   },
@@ -721,7 +743,8 @@ const APPS = [
     category: 'Oyun',
     tags: ['Hafıza', 'Refleks', 'Beyin'],
     emoji: '⚡',
-    colors: ['#14141e', '#d4af37']
+    colors: ['#14141e', '#d4af37'],
+    adult: true
   },
   {
     id: 'gracie-ascendancy',
@@ -757,8 +780,10 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Hikâye', 'Yazı', 'Mesajlaşma'],
     icon: `${BASE}/lara-stories/icons/icon-512.png`,
+    shots: ['shots/lara-stories.jpg'],
     emoji: '📝',
-    colors: ['#0e0c0d', '#ec4899']
+    colors: ['#0e0c0d', '#ec4899'],
+    adult: true
   },
   {
     id: 'lara-stalker',
@@ -769,8 +794,10 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Sosyal medya', 'Instagram', 'Çevrimdışı'],
     icon: `${BASE}/lara-stalker/icons/icon-512.png`,
+    shots: ['shots/lara-stalker.jpg'],
     emoji: '👁️',
-    colors: ['#14121c', '#a78bfa']
+    colors: ['#14121c', '#a78bfa'],
+    adult: true
   },
   {
     id: 'emilys-subjects',
@@ -794,6 +821,7 @@ const APPS = [
     category: 'Sağlık',
     tags: ['Cinsel sağlık', 'Seans', '18+'],
     icon: `${BASE}/nataruhub/icons/icon-512.png`,
+    shots: ['shots/nataruhub.jpg'],
     emoji: '🌙',
     colors: ['#140c14', '#ec5f86'],
     adult: true

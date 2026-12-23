@@ -3,6 +3,12 @@ const RECENT_KEY = 'snowflake.recent';
 const FAV_KEY = 'snowflake.favs';
 const REPO_KEY = 'snowflake.repos';
 const THEME_KEY = 'snowflake.theme';
+const OPENS_KEY = 'snowflake.opens';
+const SORT_KEY = 'snowflake.sort';
+const COMMIT_KEY = 'snowflake.commits';
+const ADULT_KEY = 'snowflake.adult';
+// SHA-256 of the 18+ password
+const ADULT_PASS_HASH = 'f30d3ce7a92a398fc5c489d0e45dc48ead467fdc0fd00a04c6485cb25cdef284';
 const DAY = 86400000;
 const NEW_DAYS = 14;
 const UPDATED_DAYS = 7;
@@ -17,6 +23,10 @@ function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 const save = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+
+// 18+ apps stay out of the catalog until unlocked in settings
+const adultOn = load(ADULT_KEY, false) === true;
+if (!adultOn) for (let i = APPS.length - 1; i >= 0; i--) if (APPS[i].adult) APPS.splice(i, 1);
 
 /* ---------- Status (is the app reachable?) ---------- */
 const status = {}; // id -> 'checking' | 'up' | 'down'
@@ -126,8 +136,13 @@ function markOpened(app) {
   const list = getRecent().filter(r => r.id !== app.id);
   list.unshift({ id: app.id, at: Date.now() });
   save(RECENT_KEY, list.slice(0, 30));
+  const opens = getOpens();
+  opens[app.id] = (opens[app.id] || 0) + 1;
+  save(OPENS_KEY, opens);
   renderLibrary();
+  if (sortBy === 'opens') renderGrid();
 }
+const getOpens = () => load(OPENS_KEY, {});
 
 /* ---------- Building blocks ---------- */
 // Icon with emoji fallback if the image is missing or fails to load
@@ -176,25 +191,48 @@ function badgesHtml(app) {
 /* ---------- In-app viewer ---------- */
 const viewer = $('#viewer');
 const frame = $('#vFrame');
+const FRAME_TIMEOUT = 12000;
+let frameTimer;
+
+// Cross-origin frames can't be inspected, so a missing load event within the timeout counts as a failure
+function showFrameError(text) {
+  clearTimeout(frameTimer);
+  $('#vLoading').hidden = true;
+  $('#vErrorText').textContent = text;
+  $('#vError').hidden = false;
+}
+function loadFrame(url) {
+  clearTimeout(frameTimer);
+  $('#vError').hidden = true;
+  $('#vLoading').hidden = false;
+  frame.src = url;
+  if (!navigator.onLine) return showFrameError('Çevrimdışısın. Bağlantın gelince tekrar dene.');
+  frameTimer = setTimeout(() => showFrameError('Uygulama yanıt vermiyor ya da içeride açılmayı engelliyor olabilir. Yeni sekmede açmayı dene.'), FRAME_TIMEOUT);
+}
+frame.addEventListener('load', () => {
+  if (frame.src === 'about:blank' || !navigator.onLine) return;
+  clearTimeout(frameTimer);
+  $('#vLoading').hidden = $('#vError').hidden = true;
+});
 
 function openApp(app) {
   markOpened(app);
   $('#vTitle').replaceChildren(iconEl(app, 'tiny'), document.createTextNode(app.name));
-  $('#vTab').href = app.url;
-  frame.src = app.url;
+  $('#vTab').href = $('#vErrorTab').href = app.url;
+  loadFrame(app.url);
   viewer.hidden = false;
   document.body.classList.add('viewing');
-  if ($('#detail').open) $('#detail').close();
   if (history.state?.viewer !== app.id) history.pushState({ viewer: app.id }, '', `?app=${encodeURIComponent(app.id)}`);
 }
 function closeViewer() {
   viewer.hidden = true;
   document.body.classList.remove('viewing');
+  clearTimeout(frameTimer);
   frame.src = 'about:blank';
 }
 $('#vBack').onclick = () => (history.state?.viewer ? history.back() : (closeViewer(), history.replaceState(null, '', './')));
-$('#vReload').onclick = () => { frame.src = frame.src; };
-$('#vTab').onclick = () => closeViewer();
+$('#vReload').onclick = $('#vRetry').onclick = () => loadFrame($('#vTab').href);
+$('#vTab').onclick = $('#vErrorTab').onclick = () => closeViewer();
 addEventListener('popstate', e => {
   if (e.state?.viewer && byId(e.state.viewer)) openApp(byId(e.state.viewer));
   else if (!viewer.hidden) closeViewer();
@@ -400,12 +438,31 @@ function cardEl(app) {
   return card;
 }
 
+const normalize = s => s.trim().toLocaleLowerCase('tr');
+const matches = (a, q) => !q || normalize([a.name, a.tagline, a.description, a.category, ...a.tags].join(' ')).includes(q);
+
+let sortBy = load(SORT_KEY, 'category');
+const SORTERS = {
+  added: (a, b) => (dates[b.id]?.added || 0) - (dates[a.id]?.added || 0),
+  updated: (a, b) => (dates[b.id]?.updated || 0) - (dates[a.id]?.updated || 0),
+  name: (a, b) => a.name.localeCompare(b.name, 'tr'),
+  opens: (a, b) => {
+    const opens = getOpens();
+    return (opens[b.id] || 0) - (opens[a.id] || 0) || a.name.localeCompare(b.name, 'tr');
+  }
+};
+
 function renderGrid() {
-  const q = $('#search').value.trim().toLocaleLowerCase('tr');
-  const list = APPS.filter(a =>
-    (activeCat === 'Tümü' || a.category === activeCat) &&
-    (!q || [a.name, a.tagline, a.description, a.category, ...a.tags].join(' ').toLocaleLowerCase('tr').includes(q))
-  );
+  const q = normalize($('#search').value);
+  const list = APPS.filter(a => (activeCat === 'Tümü' || a.category === activeCat) && matches(a, q));
+  $('#empty').hidden = list.length > 0;
+  if (SORTERS[sortBy]) {
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.append(...list.sort(SORTERS[sortBy]).map(cardEl));
+    $('#grid').replaceChildren(list.length ? grid : '');
+    return;
+  }
   const groups = activeCat === 'Tümü' ? usedCats : [activeCat];
   $('#grid').replaceChildren(...groups.map(cat => {
     const apps = list.filter(a => a.category === cat);
@@ -418,7 +475,6 @@ function renderGrid() {
     sec.querySelector('.grid').append(...apps.map(cardEl));
     return sec;
   }).filter(Boolean));
-  $('#empty').hidden = list.length > 0;
 }
 
 /* ---------- Library ---------- */
@@ -458,12 +514,14 @@ function renderLibrary() {
   renderContinue();
 }
 
-/* ---------- Detail dialog ---------- */
-const dialog = $('#detail');
+/* ---------- Detail panel ---------- */
 let current;
+let detailReturn = 'home';
 
 function showDetail(app) {
   current = app;
+  const cur = VIEWS.find(v => v !== 'detail' && !$(`#${v}`).hidden);
+  if (cur) detailReturn = cur;
   fillBanner($('#dBanner'), app);
   $('#dIcon').replaceWith(Object.assign(iconEl(app, 'big'), { id: 'dIcon' }));
   $('#dName').textContent = app.name;
@@ -476,6 +534,7 @@ function showDetail(app) {
 
   const d = dates[app.id];
   $('#dDates').textContent = d ? [d.added && `Yayın: ${fmtDate(d.added)}`, d.updated && `Son güncelleme: ${fmtDate(d.updated)}`].filter(Boolean).join(' · ') : '';
+  showCommit(app);
 
   const shots = app.shots || [];
   $('#dGallery').hidden = shots.length === 0;
@@ -492,13 +551,38 @@ function showDetail(app) {
   paintFav($('#dFav'));
   $('#dTab').href = app.url;
   $('#dUrl').textContent = app.url;
-  dialog.showModal();
+  showView('detail');
+  scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// "What's new": latest commit message of the app's repo, fetched lazily and cached for an hour
+function paintCommit(c) {
+  const el = $('#dCommit');
+  el.hidden = !c?.msg;
+  if (!c?.msg) return;
+  el.innerHTML = `<strong>Ne yenilendi?</strong> ${escapeHtml(c.msg)} <span class="muted">· ${timeAgo(Date.parse(c.date))}</span>`;
+}
+async function showCommit(app) {
+  const { owner, repo } = repoOf(app);
+  const key = `${owner}/${repo}`;
+  const cache = load(COMMIT_KEY, {});
+  paintCommit(cache[key]);
+  if (!repo || (cache[key] && Date.now() - cache[key].at < 3600000)) return;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${key}/commits?per_page=1`);
+    if (!res.ok) return;
+    const [c] = await res.json();
+    if (!c) return;
+    const entry = { at: Date.now(), msg: c.commit.message.split('\n')[0], date: c.commit.committer?.date || c.commit.author?.date };
+    save(COMMIT_KEY, { ...load(COMMIT_KEY, {}), [key]: entry });
+    if (current === app) paintCommit(entry);
+  } catch { /* offline or rate-limited */ }
+}
+
 $('#dOpen').onclick = () => current && openApp(current);
 $('#dTab').onclick = () => current && markOpened(current);
 $('#dFav').onclick = () => current && toggleFav(current.id);
-$('#dClose').onclick = () => dialog.close();
-dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+$('#dClose').onclick = () => { showView(detailReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('#dShare').onclick = async () => {
   if (!current) return;
   if (navigator.share) {
@@ -538,9 +622,10 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
+const VIEWS = ['home', 'store', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
-  ['home', 'store', 'category', 'library'].forEach(v => { $(`#${v}`).hidden = v !== view; });
+  VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
 }
 document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
 
@@ -559,19 +644,110 @@ $('#installBtn').onclick = async () => {
   $('#installBtn').hidden = true;
 };
 
+// The new worker activates itself (skipWaiting), so once it takes over the page offer a reload
 if ('serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  addEventListener('load', async () => {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    reg.addEventListener('updatefound', () => {
+      const sw = reg.installing;
+      if (!sw || !navigator.serviceWorker.controller) return; // first install, nothing to update
+      sw.addEventListener('statechange', () => {
+        if (sw.state === 'activated') $('#updateToast').hidden = false;
+      });
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  });
 }
+$('#updateBtn').onclick = () => location.reload();
+
+/* ---------- Command palette (Ctrl+K or /) ---------- */
+const palette = $('#palette');
+let pItems = [], pIndex = 0;
+
+function renderPalette() {
+  const q = normalize($('#pInput').value);
+  pItems = APPS.filter(a => matches(a, q))
+    .sort((a, b) => !q ? 0 : normalize(b.name).startsWith(q) - normalize(a.name).startsWith(q))
+    .slice(0, 30);
+  pIndex = 0;
+  if (!pItems.length) {
+    $('#pList').innerHTML = '<p class="empty">Eşleşen uygulama yok.</p>';
+    return;
+  }
+  $('#pList').replaceChildren(...pItems.map((app, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'palette-item';
+    b.setAttribute('role', 'option');
+    b.innerHTML = `<span><strong>${escapeHtml(app.name)}</strong><small>${escapeHtml(app.tagline)}</small></span>`;
+    b.prepend(iconEl(app));
+    b.onclick = () => launchPalette(i);
+    b.onmousemove = () => { if (pIndex !== i) { pIndex = i; paintPalette(); } };
+    return b;
+  }));
+  paintPalette();
+}
+function paintPalette() {
+  $('#pList').querySelectorAll('.palette-item').forEach((b, i) => {
+    b.classList.toggle('on', i === pIndex);
+    b.setAttribute('aria-selected', i === pIndex);
+    if (i === pIndex) b.scrollIntoView({ block: 'nearest' });
+  });
+}
+function launchPalette(i) {
+  const app = pItems[i];
+  if (!app) return;
+  palette.close();
+  openApp(app);
+}
+function openPalette() {
+  if (palette.open) return;
+  [settings, lightbox].forEach(d => d.open && d.close());
+  $('#pInput').value = '';
+  renderPalette();
+  palette.showModal();
+  $('#pInput').focus();
+}
+$('#paletteBtn').onclick = openPalette;
+$('#pInput').addEventListener('input', renderPalette);
+$('#pInput').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!pItems.length) return;
+    pIndex = (pIndex + (e.key === 'ArrowDown' ? 1 : -1) + pItems.length) % pItems.length;
+    paintPalette();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    launchPalette(pIndex);
+  }
+});
+palette.addEventListener('click', e => { if (e.target === palette) palette.close(); });
+addEventListener('keydown', e => {
+  const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openPalette();
+  } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    openPalette();
+  }
+});
 
 /* ---------- Theme ---------- */
+const THEMES = {
+  light:     { color: '#eaf4fd', next: 'dark',      icon: '🌙', title: 'Koyu mod' },
+  dark:      { color: '#070f1f', next: 'victorian', icon: '🎩', title: 'Viktoryen mod' },
+  victorian: { color: '#efe4cc', next: 'light',     icon: '☀️', title: 'Açık mod' },
+};
 function applyTheme(t) {
+  if (!THEMES[t]) t = 'light';
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#070f1f' : '#eaf4fd';
-  $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
-  $('#themeBtn').title = t === 'dark' ? 'Açık mod' : 'Koyu mod';
+  document.querySelector('meta[name=theme-color]').content = THEMES[t].color;
+  $('#themeBtn').textContent = THEMES[t].icon;
+  $('#themeBtn').title = THEMES[t].title;
 }
 $('#themeBtn').onclick = () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const next = (THEMES[document.documentElement.dataset.theme] || THEMES.light).next;
   localStorage.setItem(THEME_KEY, next);
   applyTheme(next);
 };
@@ -579,6 +755,42 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
   if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light');
 });
 applyTheme(document.documentElement.dataset.theme || 'light');
+
+/* ---------- Settings (18+) ---------- */
+const settings = $('#settings');
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function resetSettings() {
+  $('#sAdult').checked = adultOn;
+  $('#sPassRow').hidden = $('#sError').hidden = true;
+  $('#sPass').value = '';
+}
+$('#settingsBtn').onclick = () => { resetSettings(); settings.showModal(); };
+$('#sClose').onclick = () => settings.close();
+settings.addEventListener('click', e => { if (e.target === settings) settings.close(); });
+$('#sAdult').onchange = () => {
+  if (!$('#sAdult').checked) {
+    $('#sPassRow').hidden = $('#sError').hidden = true;
+    save(ADULT_KEY, false);
+    if (adultOn) location.reload();
+    return;
+  }
+  if (adultOn) return;
+  $('#sPassRow').hidden = false;
+  $('#sPass').focus();
+};
+$('#sForm').onsubmit = async e => {
+  e.preventDefault();
+  if (await sha256($('#sPass').value) !== ADULT_PASS_HASH) {
+    $('#sError').hidden = false;
+    $('#sPass').select();
+    return;
+  }
+  save(ADULT_KEY, true);
+  location.reload();
+};
 
 /* ---------- Falling snow ---------- */
 (function snow() {
@@ -633,9 +845,14 @@ applyTheme(document.documentElement.dataset.theme || 'light');
 
 /* ---------- Init ---------- */
 $('#search').addEventListener('input', renderGrid);
+if (!SORTERS[sortBy]) sortBy = 'category';
+$('#sort').value = sortBy;
+$('#sort').onchange = () => { sortBy = $('#sort').value; save(SORT_KEY, sortBy); renderGrid(); };
 $('#appCount').textContent = APPS.length;
-addEventListener('online', checkAll);
-addEventListener('offline', checkAll);
+const paintOffline = () => { $('#offlineBar').hidden = navigator.onLine; };
+addEventListener('online', () => { paintOffline(); checkAll(); });
+addEventListener('offline', () => { paintOffline(); checkAll(); });
+paintOffline();
 loadDates();
 renderHero();
 restartHero();
