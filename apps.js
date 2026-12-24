@@ -838,5 +838,16 @@ const APPS = [
     emoji: '🌙',
     colors: ['#140c14', '#ec5f86'],
     adult: true
+  },
+  {
+    id: 'pacifica-studio',
+    name: 'Pacifica Studio',
+    url: `${BASE}/pacifica-studio/`,
+    tagline: 'Tarayıcıda 3D model görüntüleyici.',
+    description: 'GLB, FBX ve OBJ modellerini sürükleyip bırakarak aç, tel kafes ve ızgara görünümüyle incele, düzenlemelerini geri al/yinele ve GLB olarak kaydet. Modeller listesiyle birden fazla dosya arasında geçiş yap.',
+    category: 'Yaratıcı',
+    tags: ['3D', 'GLB', 'Model'],
+    emoji: '🧊',
+    colors: ['#0c4a6e', '#22d3ee']
   }
 ];
