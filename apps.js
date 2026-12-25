@@ -125,6 +125,19 @@ const APPS = [
     adult: true
   },
   {
+    id: 'carmen-articles',
+    name: 'Carmen Articles',
+    url: `${BASE}/carmen-articles/`,
+    tagline: 'Oynanabilir sosyal deneyler ve makaleler.',
+    description: 'Carmen evreninden makaleler oku ve oynanabilir sosyal deneyleri dene. Açık ve koyu tema desteği; uygulama olarak yüklenebilir.',
+    category: 'Hikâye',
+    tags: ['Makale', 'Deney', 'Carmen'],
+    icon: `${BASE}/carmen-articles/icons/icon-512.png`,
+    emoji: '📰',
+    colors: ['#f6edf9', '#a65ebb'],
+    adult: true
+  },
+  {
     id: 'valeria',
     name: 'Valeria',
     url: `${BASE}/valeria/`,
