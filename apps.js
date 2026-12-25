@@ -567,6 +567,19 @@ const APPS = [
     colors: ['#7a2e3f', '#f5ece4']
   },
   {
+    id: 'katerina',
+    name: 'Katerina',
+    url: `${BASE}/katerina/`,
+    tagline: 'Edina bayrak atölyesi.',
+    description: 'République populaire d\'Edina için bayrak tasarla. Şablonlarla başla, geri al ve yinele ile düzenle, tasarımlarını kaydet. PNG (6000 px\'e kadar) ya da vektör SVG olarak indir, tasarım dosyasını JSON olarak dışa aktar ve yeniden aç.',
+    category: 'Edina',
+    tags: ['Bayrak', 'Tasarım', 'SVG'],
+    icon: `${BASE}/katerina/icons/icon-512.png`,
+    shots: ['shots/katerina.jpg'],
+    emoji: '🚩',
+    colors: ['#1d1458', '#c9a66b']
+  },
+  {
     id: 'emogies',
     name: 'Emoji Çekmecesi',
     url: `${CANVO}/emogies/`,
