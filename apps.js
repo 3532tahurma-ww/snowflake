@@ -2,6 +2,8 @@
 // Fields: id, name, url, tagline, description, category, tags, icon, shots (screenshots, first is the cover),
 //         emoji (fallback), colors [from, to], featured, adult, added / updated (optional, YYYY-MM-DD —
 //         otherwise read live from the GitHub repo)
+// Optional detail fields: features (["…", …] shown as a checklist), lang ('Türkçe', 'English', …),
+//         offline (true / false)
 const BASE = 'https://3532tahurma-ww.github.io';
 const CANVO = 'https://canvorqi.github.io';
 

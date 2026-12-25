@@ -215,14 +215,23 @@ frame.addEventListener('load', () => {
   $('#vLoading').hidden = $('#vError').hidden = true;
 });
 
+let viewing;
 function openApp(app) {
+  viewing = app;
   markOpened(app);
-  $('#vTitle').replaceChildren(iconEl(app, 'tiny'), document.createTextNode(app.name));
+  $('#vTitle').replaceChildren(iconEl(app, 'tiny'), Object.assign(document.createElement('span'), { textContent: app.name }));
   $('#vTab').href = $('#vErrorTab').href = app.url;
+  pill.style.cssText = `--a1:${app.colors[0]};--a2:${app.colors[1]}`;
+  $('#vFav').dataset.fav = app.id;
+  paintFav($('#vFav'));
+  toggleMenu(false);
   loadFrame(app.url);
   viewer.hidden = false;
   document.body.classList.add('viewing');
-  if (history.state?.viewer !== app.id) history.pushState({ viewer: app.id }, '', `?app=${encodeURIComponent(app.id)}`);
+  // Switching apps inside the viewer replaces the entry, so "back" always returns to Snowflake
+  const url = `?app=${encodeURIComponent(app.id)}`;
+  if (!history.state?.viewer) history.pushState({ viewer: app.id }, '', url);
+  else if (history.state.viewer !== app.id) history.replaceState({ viewer: app.id }, '', url);
 }
 function closeViewer() {
   viewer.hidden = true;
@@ -230,9 +239,68 @@ function closeViewer() {
   clearTimeout(frameTimer);
   frame.src = 'about:blank';
 }
-$('#vBack').onclick = () => (history.state?.viewer ? history.back() : (closeViewer(), history.replaceState(null, '', './')));
+function leaveViewer() {
+  if (history.state?.viewer) history.back();
+  else { closeViewer(); history.replaceState(null, '', './'); }
+}
+$('#vBack').onclick = leaveViewer;
 $('#vReload').onclick = $('#vRetry').onclick = () => loadFrame($('#vTab').href);
 $('#vTab').onclick = $('#vErrorTab').onclick = () => closeViewer();
+$('#vSwitch').onclick = () => openPalette();
+$('#vFav').onclick = () => viewing && toggleFav(viewing.id);
+$('#vInfo').onclick = () => { const app = viewing; leaveViewer(); showDetail(app); };
+$('#vShare').onclick = () => viewing && shareApp(viewing, $('#vShare'));
+
+/* ---------- Viewer pill: floating menu, draggable to any corner, fades when idle ---------- */
+const PILL_KEY = 'snowflake.pill';
+const pill = $('#vPill');
+const vMenu = $('#vMenu');
+const pillBtn = $('#vMenuBtn');
+let pillIdle, drag;
+pill.dataset.corner = load(PILL_KEY, 'tl');
+
+function wakePill() {
+  pill.classList.remove('idle');
+  clearTimeout(pillIdle);
+  pillIdle = setTimeout(() => { if (vMenu.hidden) pill.classList.add('idle'); }, 3000);
+}
+function toggleMenu(open = vMenu.hidden) {
+  vMenu.hidden = !open;
+  pillBtn.setAttribute('aria-expanded', open);
+  wakePill();
+}
+pill.addEventListener('pointerenter', wakePill);
+vMenu.addEventListener('click', e => { if (e.target.closest('button, a')) toggleMenu(false); });
+document.addEventListener('click', e => { if (!vMenu.hidden && !pill.contains(e.target)) toggleMenu(false); });
+addEventListener('blur', () => { if (!vMenu.hidden) toggleMenu(false); }); // focus moved into the app frame
+
+pillBtn.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, y: e.clientY, moved: false };
+  pillBtn.setPointerCapture(e.pointerId);
+});
+pillBtn.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  drag.moved = true;
+  pill.classList.add('dragging');
+  pill.style.translate = `${dx}px ${dy}px`;
+});
+function endDrag(e, cancelled) {
+  if (!drag) return;
+  const moved = drag.moved;
+  drag = null;
+  pill.classList.remove('dragging');
+  pill.style.translate = '';
+  if (cancelled) return;
+  if (!moved) return toggleMenu();
+  pill.dataset.corner = (e.clientY < innerHeight / 2 ? 't' : 'b') + (e.clientX < innerWidth / 2 ? 'l' : 'r');
+  save(PILL_KEY, pill.dataset.corner);
+  toggleMenu(false);
+}
+pillBtn.addEventListener('pointerup', e => endDrag(e, false));
+pillBtn.addEventListener('pointercancel', e => endDrag(e, true));
+pillBtn.addEventListener('click', e => { if (e.detail === 0) toggleMenu(); }); // keyboard activation
 addEventListener('popstate', e => {
   if (e.state?.viewer && byId(e.state.viewer)) openApp(byId(e.state.viewer));
   else if (!viewer.hidden) closeViewer();
@@ -396,16 +464,21 @@ function renderShelves() {
   }));
 }
 
+function miniEl(app) {
+  const b = document.createElement('button');
+  b.className = 'mini';
+  b.append(iconEl(app, 'small'), Object.assign(document.createElement('span'), { textContent: app.name }));
+  b.onclick = () => openApp(app);
+  return b;
+}
 function renderContinue() {
+  const favs = getFavs().map(byId).filter(Boolean);
+  $('#favRowWrap').hidden = favs.length === 0;
+  $('#favRow').replaceChildren(...favs.map(miniEl));
+
   const recent = getRecent().map(r => byId(r.id)).filter(Boolean).slice(0, 8);
   $('#continueWrap').hidden = recent.length === 0;
-  $('#continue').replaceChildren(...recent.map(app => {
-    const b = document.createElement('button');
-    b.className = 'mini';
-    b.append(iconEl(app, 'small'), Object.assign(document.createElement('span'), { textContent: app.name }));
-    b.onclick = () => openApp(app);
-    return b;
-  }));
+  $('#continue').replaceChildren(...recent.map(miniEl));
 }
 
 /* ---------- Grid ---------- */
@@ -439,7 +512,7 @@ function cardEl(app) {
 }
 
 const normalize = s => s.trim().toLocaleLowerCase('tr');
-const matches = (a, q) => !q || normalize([a.name, a.tagline, a.description, a.category, ...a.tags].join(' ')).includes(q);
+const matches = (a, q) => !q || normalize([a.name, a.tagline, a.description, a.category, ...a.tags, ...(a.features || [])].join(' ')).includes(q);
 
 let sortBy = load(SORT_KEY, 'category');
 const SORTERS = {
@@ -530,11 +603,20 @@ function showDetail(app) {
   $('#dStatus').classList.add('status-line');
   paintStatus(app.id);
   $('#dDesc').textContent = app.description;
+  $('#dFeatures').hidden = !app.features?.length;
+  $('#dFeatures').innerHTML = (app.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+  $('#dFacts').innerHTML = factsHtml(app);
   $('#dTags').innerHTML = [`<span class="tag cat">${escapeHtml(app.category)}</span>`, ...app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`)].join('');
-
-  const d = dates[app.id];
-  $('#dDates').textContent = d ? [d.added && `Yayın: ${fmtDate(d.added)}`, d.updated && `Son güncelleme: ${fmtDate(d.updated)}`].filter(Boolean).join(' · ') : '';
   showCommit(app);
+
+  const { owner, repo } = repoOf(app);
+  const onGitHub = new URL(app.url).hostname.endsWith('.github.io') && repo;
+  $('#dSource').hidden = !onGitHub;
+  if (onGitHub) $('#dSource').href = `https://github.com/${owner}/${repo}`;
+
+  const related = appsIn(app.category).filter(a => a !== app).slice(0, 12);
+  $('#dRelatedWrap').hidden = related.length === 0;
+  $('#dRelated').replaceChildren(...related.map(shelfCardEl));
 
   const shots = app.shots || [];
   $('#dGallery').hidden = shots.length === 0;
@@ -555,25 +637,46 @@ function showDetail(app) {
   scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// "What's new": latest commit message of the app's repo, fetched lazily and cached for an hour
+function factsHtml(app) {
+  const d = dates[app.id] || {};
+  const opens = getOpens()[app.id] || 0;
+  const last = getRecent().find(r => r.id === app.id);
+  return [
+    ['Kategori', `${catOf(app.category).emoji} ${app.category}`],
+    app.lang && ['Dil', app.lang],
+    app.offline != null && ['Çevrimdışı', app.offline ? 'Çalışır' : 'İnternet gerekir'],
+    d.added && ['Yayın', fmtDate(d.added)],
+    d.updated && ['Son güncelleme', fmtDate(d.updated)],
+    ['Açılış', opens ? `${opens} kez` : 'Henüz açmadın'],
+    last && ['Son açılış', timeAgo(last.at)]
+  ].filter(Boolean).map(([k, v]) => `<div class="fact"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('');
+}
+
+// Changelog: the repo's last 5 commit messages, fetched lazily and cached for an hour
 function paintCommit(c) {
   const el = $('#dCommit');
-  el.hidden = !c?.msg;
-  if (!c?.msg) return;
-  el.innerHTML = `<strong>Ne yenilendi?</strong> ${escapeHtml(c.msg)} <span class="muted">· ${timeAgo(Date.parse(c.date))}</span>`;
+  const list = c?.list || [];
+  el.hidden = list.length === 0;
+  if (!list.length) return;
+  const line = x => `${escapeHtml(x.msg)} <span class="muted">· ${timeAgo(Date.parse(x.date))}</span>`;
+  const [first, ...rest] = list;
+  el.innerHTML = `<p><strong>Ne yenilendi?</strong> ${line(first)}</p>` + (rest.length
+    ? `<details><summary>Önceki değişiklikler (${rest.length})</summary><ul>${rest.map(x => `<li>${line(x)}</li>`).join('')}</ul></details>`
+    : '');
 }
 async function showCommit(app) {
   const { owner, repo } = repoOf(app);
   const key = `${owner}/${repo}`;
   const cache = load(COMMIT_KEY, {});
   paintCommit(cache[key]);
-  if (!repo || (cache[key] && Date.now() - cache[key].at < 3600000)) return;
+  if (!repo || (cache[key]?.list && Date.now() - cache[key].at < 3600000)) return;
   try {
-    const res = await fetch(`https://api.github.com/repos/${key}/commits?per_page=1`);
+    const res = await fetch(`https://api.github.com/repos/${key}/commits?per_page=5`);
     if (!res.ok) return;
-    const [c] = await res.json();
-    if (!c) return;
-    const entry = { at: Date.now(), msg: c.commit.message.split('\n')[0], date: c.commit.committer?.date || c.commit.author?.date };
+    const commits = await res.json();
+    if (!commits.length) return;
+    const list = commits.map(c => ({ msg: c.commit.message.split('\n')[0], date: c.commit.committer?.date || c.commit.author?.date }));
+    const entry = { at: Date.now(), list };
     save(COMMIT_KEY, { ...load(COMMIT_KEY, {}), [key]: entry });
     if (current === app) paintCommit(entry);
   } catch { /* offline or rate-limited */ }
@@ -583,16 +686,17 @@ $('#dOpen').onclick = () => current && openApp(current);
 $('#dTab').onclick = () => current && markOpened(current);
 $('#dFav').onclick = () => current && toggleFav(current.id);
 $('#dClose').onclick = () => { showView(detailReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
-$('#dShare').onclick = async () => {
-  if (!current) return;
+async function shareApp(app, btn) {
   if (navigator.share) {
-    navigator.share({ title: current.name, text: current.tagline, url: current.url }).catch(() => {});
+    navigator.share({ title: app.name, text: app.tagline, url: app.url }).catch(() => {});
   } else {
-    await navigator.clipboard.writeText(current.url);
-    $('#dShare').textContent = 'Kopyalandı ✓';
-    setTimeout(() => $('#dShare').textContent = 'Paylaş', 1500);
+    await navigator.clipboard.writeText(app.url);
+    const label = btn.textContent;
+    btn.textContent = 'Kopyalandı ✓';
+    setTimeout(() => btn.textContent = label, 1500);
   }
-};
+}
+$('#dShare').onclick = () => current && shareApp(current, $('#dShare'));
 
 /* ---------- Lightbox ---------- */
 const lightbox = $('#lightbox');
@@ -664,28 +768,51 @@ $('#updateBtn').onclick = () => location.reload();
 const palette = $('#palette');
 let pItems = [], pIndex = 0;
 
+// Empty query: favorites and recent apps first, then the rest
+function paletteGroups(q) {
+  if (q) {
+    return [[null, APPS.filter(a => matches(a, q))
+      .sort((a, b) => normalize(b.name).startsWith(q) - normalize(a.name).startsWith(q))
+      .slice(0, 30)]];
+  }
+  const favs = getFavs().map(byId).filter(Boolean);
+  const recent = getRecent().map(r => byId(r.id)).filter(a => a && !favs.includes(a)).slice(0, 6);
+  const rest = APPS.filter(a => !favs.includes(a) && !recent.includes(a));
+  return [['Favoriler', favs], ['Son açılanlar', recent], ['Tüm uygulamalar', rest]].filter(g => g[1].length);
+}
+function paletteItemEl(app, i) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'palette-item';
+  b.setAttribute('role', 'option');
+  b.innerHTML = `<span><strong>${escapeHtml(app.name)}</strong><small>${escapeHtml(app.tagline)}</small></span><em>${escapeHtml(app.category)}</em>`;
+  b.prepend(iconEl(app));
+  b.onclick = e => (e.shiftKey ? detailPalette : launchPalette)(i);
+  b.onmousemove = () => { if (pIndex !== i) { pIndex = i; paintPalette(); } };
+  return b;
+}
 function renderPalette() {
-  const q = normalize($('#pInput').value);
-  pItems = APPS.filter(a => matches(a, q))
-    .sort((a, b) => !q ? 0 : normalize(b.name).startsWith(q) - normalize(a.name).startsWith(q))
-    .slice(0, 30);
+  const groups = paletteGroups(normalize($('#pInput').value));
+  pItems = groups.flatMap(g => g[1]);
   pIndex = 0;
   if (!pItems.length) {
     $('#pList').innerHTML = '<p class="empty">Eşleşen uygulama yok.</p>';
     return;
   }
-  $('#pList').replaceChildren(...pItems.map((app, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'palette-item';
-    b.setAttribute('role', 'option');
-    b.innerHTML = `<span><strong>${escapeHtml(app.name)}</strong><small>${escapeHtml(app.tagline)}</small></span>`;
-    b.prepend(iconEl(app));
-    b.onclick = () => launchPalette(i);
-    b.onmousemove = () => { if (pIndex !== i) { pIndex = i; paintPalette(); } };
-    return b;
-  }));
+  let i = 0;
+  const titled = groups.length > 1;
+  $('#pList').replaceChildren(...groups.flatMap(([title, apps]) => [
+    ...(titled ? [Object.assign(document.createElement('p'), { className: 'palette-group', textContent: title })] : []),
+    ...apps.map(app => paletteItemEl(app, i++))
+  ]));
   paintPalette();
+}
+function detailPalette(i) {
+  const app = pItems[i];
+  if (!app) return;
+  palette.close();
+  if (!viewer.hidden) leaveViewer();
+  showDetail(app);
 }
 function paintPalette() {
   $('#pList').querySelectorAll('.palette-item').forEach((b, i) => {
@@ -718,13 +845,14 @@ $('#pInput').addEventListener('keydown', e => {
     paintPalette();
   } else if (e.key === 'Enter') {
     e.preventDefault();
-    launchPalette(pIndex);
+    (e.shiftKey ? detailPalette : launchPalette)(pIndex);
   }
 });
 palette.addEventListener('click', e => { if (e.target === palette) palette.close(); });
 addEventListener('keydown', e => {
   const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+  if (e.key === 'Escape' && !vMenu.hidden) toggleMenu(false);
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     openPalette();
   } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
