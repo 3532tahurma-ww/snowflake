@@ -877,5 +877,16 @@ const APPS = [
     tags: ['3D', 'GLB', 'Model'],
     emoji: '🧊',
     colors: ['#0c4a6e', '#22d3ee']
+  },
+  {
+    id: 'tareque-embedded-systems',
+    name: 'Tareque Embedded Systems',
+    url: `${BASE}/tareque-embedded-systems/`,
+    tagline: 'Gömülü sistemleri Arduino ile öğren.',
+    description: 'Arduino Uno\'yu USB ile bağla, çipi tanı, karttaki firmware\'i oku ve .hex/.bin olarak indir. Seri monitör, I2C tarayıcı, hex görünümü ve kesme tablosu tahmini içerir; dersler çevrimdışı çalışır. USB özellikleri için masaüstü Chrome veya Edge gerekir.',
+    category: 'Eğitim',
+    tags: ['Arduino', 'Gömülü sistem', 'Seri monitör'],
+    emoji: '🔌',
+    colors: ['#064e3b', '#10b981']
   }
 ];
