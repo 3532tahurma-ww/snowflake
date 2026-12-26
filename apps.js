@@ -841,6 +841,19 @@ const APPS = [
     colors: ['#100c14', '#f97316']
   },
   {
+    id: 'corvane-2',
+    name: 'Corvane 2',
+    url: `${CANVO}/corvane-2/`,
+    tagline: 'Paris sokaklarında retro 3D kaçış sürüşü.',
+    description: 'Tarayıcıda oynanan retro 3D kaçış sürüşü oyununun devamı, bu kez Paris\'te. Gaz, fren, drift ve manuel vites ile yolları aş; telefonda dokunmatik kontrollerle oynanır, çevrimdışı da çalışır. WebGL2 gerektirir.',
+    category: 'Bihune Games',
+    tags: ['Sürüş', 'Retro 3D', 'Paris'],
+    icon: `${CANVO}/corvane-2/icon-512.png`,
+    shots: [],
+    emoji: '🗼',
+    colors: ['#0c1226', '#f97316']
+  },
+  {
     id: 'emily',
     name: 'Emily: Nine to Five',
     url: `${CANVO}/emily/`,
