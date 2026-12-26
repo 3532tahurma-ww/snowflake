@@ -14,6 +14,7 @@ const CATEGORIES = [
   { name: 'Bulmaca', emoji: '🧩', colors: ['#4f46e5', '#c08457'], desc: 'Sakin bir kahve eşliğinde Sudoku ve beyin jimnastiği; farklı zorluk seviyeleri, notlar ve ipuçları.' },
   { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
   { name: 'Sewilea Studio Games', emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
+  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
@@ -223,6 +224,20 @@ const APPS = [
     shots: ['shots/amor-director.jpg'],
     emoji: '🎬',
     colors: ['#7b5cff', '#ec4899']
+  },
+  {
+    id: 'carmen-3d-studio',
+    name: 'Carmen 3D Studio',
+    url: `${BASE}/carmen-3d-studio/`,
+    tagline: 'Kendi 3D karakterini yont, giydir, dışa aktar.',
+    description: 'Tarayıcıda 3D karakter stüdyosu. Karakterini yont ve giydir, isim, yaş ve kısa tanım ekle; "Rastgele" ile yeni bir karakter dene. Duruş, yürüme, koşma ve el sallama animasyonlarıyla izle; resim al, GLB olarak indir, karakterlerini dosyaya aktar ve yeniden içe aktar.',
+    category: 'Yaratıcı',
+    tags: ['3D', 'Karakter', 'GLB'],
+    icon: `${BASE}/carmen-3d-studio/icons/icon-512.png`,
+    shots: ['shots/carmen-3d-studio.jpg'],
+    emoji: '🗿',
+    colors: ['#1c161b', '#a65ebb'],
+    adult: true
   },
   {
     id: 'yumis',
@@ -811,6 +826,45 @@ const APPS = [
     shots: ['shots/wacriguna.jpg'],
     emoji: '⚔️',
     colors: ['#1b1a26', '#c9a66b']
+  },
+  {
+    id: 'corvane',
+    name: 'Corvane',
+    url: `${CANVO}/corvane/`,
+    tagline: 'Retro 3D kaçış sürüşü.',
+    description: 'Tarayıcıda oynanan retro 3D kaçış sürüşü oyunu. Gaz, fren ve drift ile yolları aş; telefonda dokunmatik kontrollerle oynanır, çevrimdışı da çalışır. WebGL2 gerektirir.',
+    category: 'Bihune Games',
+    tags: ['Sürüş', 'Retro 3D', 'Çevrimdışı'],
+    icon: `${CANVO}/corvane/icon-512.png`,
+    shots: ['shots/corvane.jpg'],
+    emoji: '🚗',
+    colors: ['#100c14', '#f97316']
+  },
+  {
+    id: 'emily',
+    name: 'Emily: Nine to Five',
+    url: `${CANVO}/emily/`,
+    tagline: 'Retro 3D bir ofis hikâyesi.',
+    description: 'Tarayıcıda oynanan retro 3D ofis hikâyesi: Emily\'nin dokuzdan beşe iş gününe eşlik et. Çevrimdışı da çalışır; WebGL2 gerektirir.',
+    category: 'Bihune Games',
+    tags: ['Hikâye', 'Ofis', 'Retro 3D'],
+    icon: `${CANVO}/emily/icon-512.png`,
+    shots: ['shots/emily.jpg'],
+    emoji: '💼',
+    colors: ['#1c1828', '#a78bfa']
+  },
+  {
+    id: 'fairy-passions',
+    name: 'Fairy Passions',
+    url: `${CANVO}/fairy-passions/`,
+    tagline: 'Peri büyüsüyle açık dünya macerası.',
+    description: 'Aurel Adası\'nda geçen, peri büyülü açık dünya macerası. On İki Işık\'ın peşinde zıpla, atıl, saldır ve adayı keşfet. Tarayıcıda oynanır, çevrimdışı da çalışır.',
+    category: 'Bihune Games',
+    tags: ['Açık dünya', 'Macera', 'Peri'],
+    icon: `${CANVO}/fairy-passions/icon-512.png`,
+    shots: ['shots/fairy-passions.jpg'],
+    emoji: '🧚',
+    colors: ['#0c2a2c', '#5eead4']
   },
   {
     id: 'lara-stories',
