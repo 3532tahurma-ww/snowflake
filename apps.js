@@ -14,7 +14,7 @@ const CATEGORIES = [
   { name: 'Bulmaca', emoji: '🧩', colors: ['#4f46e5', '#c08457'], desc: 'Sakin bir kahve eşliğinde Sudoku ve beyin jimnastiği; farklı zorluk seviyeleri, notlar ve ipuçları.' },
   { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
   { name: 'Sewilea Studio Games', emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
-  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
+  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Puki Games', emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
@@ -892,6 +892,21 @@ const APPS = [
     shots: [],
     emoji: '🛠️',
     colors: ['#14191f', '#d6a35c']
+  },
+  {
+    id: 'not-enough',
+    name: 'Not Enough !',
+    url: `${CANVO}/not-enough/`,
+    tagline: 'Smyrna\'da adın yok. Henüz.',
+    description: 'Tarayıcıda oynanan 3D açık dünya oyunu. Karakterini oluştur, Smyrna sokaklarında kas yap, koş, dövüş, araba sür ve flört et; takipçi toplayıp adını duyur. Telefonda dokunmatik kontrollerle de oynanır.',
+    category: 'Bihune Games',
+    tags: ['Açık dünya', 'Dövüş', 'Smyrna'],
+    icon: `${CANVO}/not-enough/icon.svg`,
+    shots: [],
+    emoji: '💪',
+    colors: ['#0e3a48', '#f2c230'],
+    lang: 'Türkçe',
+    offline: true
   },
   {
     id: 'last-lantern',
