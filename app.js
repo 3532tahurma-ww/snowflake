@@ -627,6 +627,71 @@ $('#gSearch').addEventListener('input', renderGames);
 $('#gSort').onchange = () => { gameSort = $('#gSort').value; renderGames(); };
 $('#gamesOpen').onclick = () => { showView('games'); scrollTo({ top: 0, behavior: 'smooth' }); };
 
+/* ---------- Snowflake Gece (18+) ---------- */
+// Covers stay veiled until hovered, or until the veil is lifted for all of them
+const VEIL_KEY = 'snowflake.unveiled';
+let activeMood = 'Tümü';
+// NIGHT order first, then 18+ apps that have no teaser yet
+const nightApps = () => [...Object.keys(NIGHT).map(byId).filter(a => a?.adult), ...APPS.filter(a => a.adult && !NIGHT[a.id])];
+const nightOf = app => NIGHT[app.id] || { mood: 'Atölye', tease: app.tagline };
+
+function nightCardEl(app) {
+  const el = document.createElement('article');
+  el.className = 'night-card';
+  el.innerHTML = `
+    <div class="night-cover"></div>
+    <div class="night-body">
+      <h3><button>${escapeHtml(app.name)}</button></h3>
+      <p>${escapeHtml(nightOf(app).tease)}</p>
+    </div>`;
+  const cover = el.querySelector('.night-cover');
+  fillBanner(cover, app);
+  cover.append(favEl(app));
+  el.onclick = () => showDetail(app);
+  return el;
+}
+
+function renderNight() {
+  const moods = Object.keys(NIGHT_MOODS).filter(m => m === 'Tümü' || nightApps().some(a => nightOf(a).mood === m));
+  $('#nChips').replaceChildren(...moods.map(m => {
+    const b = document.createElement('button');
+    b.className = `chip ${m === activeMood ? 'on' : ''}`;
+    b.textContent = m;
+    b.onclick = () => { activeMood = m; renderNight(); };
+    return b;
+  }));
+  $('#nMood').textContent = NIGHT_MOODS[activeMood];
+  $('#nGrid').replaceChildren(...nightApps().filter(a => activeMood === 'Tümü' || nightOf(a).mood === activeMood).map(nightCardEl));
+}
+
+function paintVeil() {
+  const open = load(VEIL_KEY, false);
+  $('#night').classList.toggle('unveiled', open);
+  $('#nVeil').textContent = open ? 'Perdeyi indir' : 'Perdeyi kaldır';
+  $('#nVeil').setAttribute('aria-pressed', open);
+}
+
+function initNight() {
+  $('#nightTab').hidden = false;
+  const app = byId('carmen') || nightApps()[0];
+  const lead = $('#nLead');
+  lead.innerHTML = `
+    <div class="night-cover"></div>
+    <div class="night-lead-info">
+      <h2>${escapeHtml(app.name)}</h2>
+      <blockquote>${escapeHtml(app.tagline)}</blockquote>
+      <p>${escapeHtml(nightOf(app).tease)}</p>
+      <div class="actions"><button class="btn primary">İçeri gir</button><button class="btn ghost">Önce tanışalım</button></div>
+    </div>`;
+  fillBanner(lead.querySelector('.night-cover'), app);
+  lead.querySelector('.btn.primary').onclick = () => openApp(app);
+  lead.querySelector('.btn.ghost').onclick = () => showDetail(app);
+  $('#nPick').onclick = () => { const list = nightApps(); showDetail(list[Math.floor(Math.random() * list.length)]); };
+  $('#nVeil').onclick = () => { save(VEIL_KEY, !load(VEIL_KEY, false)); paintVeil(); };
+  paintVeil();
+  renderNight();
+}
+
 /* ---------- Library ---------- */
 function timeAgo(ts) {
   const m = Math.round((Date.now() - ts) / 60000);
@@ -810,10 +875,12 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'games', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'games', 'night', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
+  // The night palette also covers a detail page opened from the night view
+  document.body.classList.toggle('night', view === 'night' || (view === 'detail' && detailReturn === 'night'));
   // On phones the tab row scrolls sideways: keep the active tab visible
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
@@ -1078,6 +1145,7 @@ renderChips();
 renderGrid();
 renderSpotlight();
 renderGames();
+if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;
 $('#gamesShelfCount').textContent = `(${games.length})`;
 $('#gamesRow').append(...[...games].sort(GAME_SORTERS.priceDesc).map(gameCardEl));

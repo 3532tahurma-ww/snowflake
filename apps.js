@@ -28,6 +28,40 @@ const CATEGORIES = [
   { name: 'Araçlar', emoji: '🧰', colors: ['#0f766e', '#eab308'], desc: 'Günlük işler için küçük yardımcılar: emoji çekmecesi, Windows araçları ve daha fazlası.' }
 ];
 
+// Snowflake Gece: moods (filter chips) and a teaser line for every 18+ app
+const NIGHT_MOODS = {
+  'Tümü': 'Acele etme. Gece uzun, seçenek çok.',
+  'Fısıltılar': 'Gece yarısından sonra okunan mesajlar, yarım bırakılan cümleler, utandırmayan itiraflar.',
+  'Yakınlaşma': 'Bir bakış, bir eşleşme, ardından gelen o ilk mesaj.',
+  'Oyunlar': 'Kuralları öğren, sonra kimin kimi oynattığını gör.',
+  'Dokunuş': 'Omuzların gevşesin. Burada hız değil, his önemli.',
+  'Atölye': 'Kapısı kilitli çekmeceler, yalnızca senin gördüğün işler.'
+};
+const NIGHT = {
+  'carmen': { mood: 'Fısıltılar', tease: 'Bir mesajla başlar, ikincide sesi alçalır. Üçüncüde saatin kaç olduğunu unutursun.' },
+  'carmenhub': { mood: 'Fısıltılar', tease: 'Carmen\'in hikâyeleri. Tek elinde kadeh, tek bölüm diye başlayıp sabaha kadar okuduğun türden.' },
+  'amor-stories': { mood: 'Fısıltılar', tease: 'İki karakter yaz, aralarına gerilim koy ve geri çekil. "Yazıyor…" beklerken nefesini tutacaksın.' },
+  'lara-stories': { mood: 'Fısıltılar', tease: 'Aklından geçip de kimseye söylemediğin sahneyi buraya yaz. Sayfa kızarmaz.' },
+  'teyzem': { mood: 'Fısıltılar', tease: 'Yabancıların itirafları. Bazıları yanaklarını ısıtır, bazıları seninkine fazla benzer.' },
+  'carmen-articles': { mood: 'Fısıltılar', tease: 'Arzunun da bir mantığı var. Çekim, güç ve bakış üzerine oynanabilir deneyler.' },
+  'amor': { mood: 'Yakınlaşma', tease: 'Kaydır, dur, geri dön. Birinin bakışı sende kaldıysa ilk mesajı sen yaz.' },
+  'gracie': { mood: 'Yakınlaşma', tease: 'Bir gülümsemeyle başlar. Nerede biteceği, ne kadar cesur flört ettiğine bağlı.' },
+  'bouquet': { mood: 'Yakınlaşma', tease: 'Önce çiçek, sonra sohbet, sonra gece. Sırayı bozmak da serbest.' },
+  'valeria': { mood: 'Yakınlaşma', tease: 'Mühürlü mektuplar, iki taç ve sarayda yasak bir özlem. Mumu söndürmeden cevap yaz.' },
+  'carmens-stream': { mood: 'Oyunlar', tease: 'Işıklar kısık, yayın açık, sohbet alev almış. Carmen kameraya bakınca herkes susar.' },
+  'emilys-subjects': { mood: 'Oyunlar', tease: 'İçlerinde en açık sözlüsü. Örtük anlatım arıyorsan başka kapıyı çal; tüm karakterler yetişkin.' },
+  'non-stop': { mood: 'Oyunlar', tease: 'Nabzın yükselsin, parmakların hızlansın. Durursan kaybedersin.' },
+  'moderate': { mood: 'Oyunlar', tease: 'Ateşi biraz kısmak için küçük, sıcak oyunlar. Aralar da geceye dahil.' },
+  'avasudoku': { mood: 'Oyunlar', tease: 'Uyku tutmayan gecelere sakin bir bulmaca ve bir fincan kahve.' },
+  'carmerine': { mood: 'Dokunuş', tease: 'Buharı tüten bir banyo, ılık yağ, acelesi olmayan eller. Gözlerini kapat, gerisini ona bırak.' },
+  'nataruhub': { mood: 'Dokunuş', tease: 'Haz öğrenilen bir şeydir. Bedenini utanmadan, kendi hızında tanı.' },
+  'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.' },
+  'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.' },
+  'lara-gallery-2': { mood: 'Atölye', tease: 'Aynı mahremiyet, bu kez sakura pembesi. Anıların burada uyur.' },
+  'lara-stalker': { mood: 'Atölye', tease: 'Takip listeni düzenle, notlarını kendine sakla.' },
+  'yumis': { mood: 'Atölye', tease: 'Üç rastgele kelime, bir kıvılcım. Fikrin nereye gideceğine sen karar ver.' }
+};
+
 const APPS = [
   {
     id: 'lara-gallery',

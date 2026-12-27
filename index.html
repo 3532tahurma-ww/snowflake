@@ -32,6 +32,7 @@
       <button class="tab active" data-view="home">Ana Sayfa</button>
       <button class="tab" data-view="store">Uygulamalar</button>
       <button class="tab" data-view="games">Oyunlar</button>
+      <button class="tab" data-view="night" id="nightTab" hidden>Gece</button>
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
     <button id="installBtn" class="btn ghost" hidden>Yükle</button>
@@ -130,6 +131,22 @@
       <p class="muted studio-desc" id="gStudio" hidden></p>
       <div class="game-grid" id="gGrid"></div>
       <p class="empty" id="gEmpty" hidden>Eşleşen oyun yok.</p>
+    </section>
+
+    <section id="night" hidden>
+      <header class="night-head">
+        <h1>Snowflake Gece</h1>
+        <p>Işığı kıs, kapıyı kapat. Buradan sonrası yavaş, yakın ve yalnızca yetişkinlere.</p>
+        <div class="actions">
+          <button class="btn primary" id="nPick">Bu gece beni şaşırt</button>
+          <button class="btn ghost" id="nVeil" aria-pressed="false"></button>
+        </div>
+      </header>
+      <div class="night-lead" id="nLead"></div>
+      <div class="chips" id="nChips"></div>
+      <p class="night-mood" id="nMood"></p>
+      <div class="night-grid" id="nGrid"></div>
+      <p class="muted night-foot">18+ · Hikâye ve oyunlardaki karakterler kurgusal yetişkinlerdir. Kapatmak için Ayarlar'dan 18+ seçeneğini kaldır.</p>
     </section>
 
     <section id="category" class="cat-panel" hidden>
