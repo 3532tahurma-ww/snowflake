@@ -565,6 +565,67 @@ footer { text-align: center; color: var(--muted); padding: 40px 0 30px; font-siz
 .fact strong { font-size: 14px; }
 .detail-related { margin-top: 28px; }
 
+/* Snowflake Games */
+.games-shelf {
+  padding: 18px 18px 4px; margin-bottom: 28px; border-radius: calc(var(--radius) + 4px);
+  background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(10px);
+}
+.games-shelf .fresh { margin-bottom: 14px; }
+.games-head { margin: 12px 0 24px; }
+.games-head h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: -.02em; }
+.games-head p { margin: 0; max-width: 62ch; line-height: 1.55; }
+.spotlight {
+  display: grid; grid-template-columns: 1.6fr 1fr; margin-bottom: 28px; overflow: hidden;
+  border-radius: var(--radius); background: var(--card-hi); border: 1px solid var(--line);
+}
+.spot-art { position: relative; min-height: 380px; }
+.spot-info { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 28px; }
+.spot-info h2 { margin: 0; font-size: 30px; }
+.spot-info p { margin: 0; line-height: 1.55; }
+.spot-info .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+.price { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.spot-info .price { font-size: 20px; margin-left: 4px; }
+#gSearch {
+  flex: 1 1 240px; padding: 11px 14px; border-radius: 10px; color: var(--text);
+  background: var(--bg2); border: 1px solid var(--line); outline: none;
+}
+#gSearch:focus, #gSort:focus { border-color: var(--accent); }
+#gSort {
+  padding: 10px 12px; border-radius: 10px; background: var(--bg2); color: var(--text);
+  border: 1px solid var(--line); outline: none; cursor: pointer;
+}
+.studio-desc { margin: 0 0 20px; max-width: 70ch; line-height: 1.55; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px 18px; }
+.game-card { cursor: pointer; scroll-snap-align: start; min-width: 0; }
+.game-cover {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center;
+  border-radius: 10px; border: 1px solid var(--line); transition: border-color .18s;
+}
+.game-card:hover .game-cover { border-color: var(--accent); }
+.game-body { padding: 10px 2px 0; }
+.game-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.game-title h3 { margin: 0; font-size: 17px; min-width: 0; }
+.game-title h3 button { all: unset; cursor: pointer; }
+.game-title h3 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.game-body p { margin: 4px 0 6px; font-size: 14px; line-height: 1.45; }
+.game-studio { font-size: 13px; }
+.price-line { margin: 0 0 18px; }
+.price-line strong { font-size: 22px; color: var(--accent); margin-right: 6px; }
+.about { max-width: 70ch; margin-bottom: 18px; }
+.about p { margin: 0 0 12px; line-height: 1.65; }
+.controls { margin: 0 0 20px; }
+.controls h4 { margin: 0 0 8px; font-size: 16px; }
+.controls dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
+.controls dt { font-weight: 700; }
+.controls dd { margin: 0; color: var(--muted); }
+@media (max-width: 720px) {
+  .games-head h1 { font-size: 30px; }
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  .spot-art { min-height: 0; aspect-ratio: 16 / 10; }
+  .spot-info { padding: 20px; }
+  .controls dl { grid-template-columns: minmax(90px, 38%) 1fr; }
+}
+
 /* Viewer loading / error */
 .viewer-stage { position: relative; flex: 1; display: flex; }
 .viewer-state {

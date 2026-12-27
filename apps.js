@@ -4,6 +4,8 @@
 //         otherwise read live from the GitHub repo)
 // Optional detail fields: features (["…", …] shown as a checklist), lang ('Türkçe', 'English', …),
 //         offline (true / false)
+// Snowflake Games fields (categories with games: true): price (display only, required), about (["paragraph", …]),
+//         controls ([["Aksiyon", "Tuş"], …])
 const BASE = 'https://3532tahurma-ww.github.io';
 const CANVO = 'https://canvorqi.github.io';
 
@@ -13,9 +15,9 @@ const CATEGORIES = [
   { name: 'Dil', emoji: '🌍', colors: ['#14307a', '#e11d48'], desc: 'Fransızcadan Japoncaya, Arapçadan Osmanlı Türkçesine: kelime havuzları, dilbilgisi, okuma metinleri, günlük tekrar ve sınavlarla yeni bir dil.' },
   { name: 'Bulmaca', emoji: '🧩', colors: ['#4f46e5', '#c08457'], desc: 'Sakin bir kahve eşliğinde Sudoku ve beyin jimnastiği; farklı zorluk seviyeleri, notlar ve ipuçları.' },
   { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
-  { name: 'Sewilea Studio Games', emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
-  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
-  { name: 'Puki Games', emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
+  { name: 'Sewilea Studio Games', games: true, emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
+  { name: 'Bihune Games', games: true, emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
+  { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
@@ -40,6 +42,21 @@ const APPS = [
     emoji: '📸',
     colors: ['#f6efe6', '#c2410c'],
     featured: true,
+    adult: true
+  },
+  {
+    id: 'lara-gallery-2',
+    name: 'Lara Gallery 2',
+    url: `${BASE}/lara-gallery-2/`,
+    tagline: 'Küçük anılar için pembe, sakuralı bir galeri.',
+    description: 'Lara Gallery\'nin sakura temalı ikinci galerisi. Fotoğraflarını albümlere, temalara ve etiketlere ayır, favorilerini işaretle; "Karıştır" ve "Bana bir anı göster" ile eski anılarına rastla. Fotoğraflar GitHub deposunda saklanır, uygulamayı yükleyince telefondan doğrudan paylaşarak ekleyebilirsin.',
+    category: 'Lara Application',
+    tags: ['Galeri', 'Albüm', 'Sakura'],
+    icon: `${BASE}/lara-gallery-2/icons/icon-512.png`,
+    shots: ['shots/lara-gallery-2.jpg'],
+    emoji: '🌸',
+    colors: ['#fff5f8', '#d6336c'],
+    lang: 'Türkçe',
     adult: true
   },
   {
@@ -137,6 +154,7 @@ const APPS = [
     category: 'Hikâye',
     tags: ['Makale', 'Deney', 'Carmen'],
     icon: `${BASE}/carmen-articles/icons/icon-512.png`,
+    shots: ['shots/carmen-articles.jpg'],
     emoji: '📰',
     colors: ['#f6edf9', '#a65ebb'],
     adult: true
@@ -502,7 +520,7 @@ const APPS = [
     category: 'Dil',
     tags: ['İskoç Galcesi', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madam-alba/icons/icon.svg`,
-    shots: [],
+    shots: ['shots/madam-alba.jpg'],
     emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
     colors: ['#1d3a33', '#c98a24']
   },
@@ -683,7 +701,17 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Çiftlik', 'Piksel', 'Çevrimdışı'],
     icon: `${CANVO}/granbauty/assets/icons/icon-512.png`,
-    shots: ['shots/granbauty.jpg'],
+    shots: ['shots/granbauty-2.jpg', 'shots/granbauty.jpg'],
+    price: 7.99,
+    about: [
+      'Elinde eski bir çapa ve on birimlik bir çanta var. Buğdayla başlarsın; çantan dolunca pazara gidip satar, kazandığını çiftliğe yatırırsın. Mısır, patates, ayçiçeği ve kavun tarlaları sırayla açılır, meyve bahçeleri ve hayvanlar da peşinden gelir.',
+      'Her ürünün büyüme süresi, çantada kapladığı yer ve fiyatı farklıdır. Neyi toplayacağına, çantanı mı yoksa satış fiyatını mı geliştireceğine sen karar verirsin. Kahve seni hızlandırır, bal tecrübeyi üçe katlar, mayonez hayvanlardan iki kat ürün aldırır.',
+      'Unity ile yapılmış GranbauTy 0.1.3\'ün tarayıcı için sıfırdan yazılmış yeniden yapımıdır.'
+    ],
+    features: ['5 ekin, 3 meyve ve 4 hayvan ürünü', 'Eski Çapa\'dan Mor Çapa\'ya 5 seviye alet', 'Çanta, mahsul, toplama ve zanaat yükseltmeleri', 'Kaydı dosyaya aktarıp başka cihazda devam etme'],
+    controls: [['Yürü', 'WASD veya oklar'], ['Topla, konuş, sat', 'Boşluk, E veya tıklama'], ['Kahve, bal, mayonez', 'Z, X, C'], ['Mola', 'Esc'], ['Telefon', 'Sürükle ve sağdaki büyük düğme']],
+    lang: 'Türkçe',
+    offline: true,
     emoji: '🌾',
     colors: ['#24502c', '#f5c542']
   },
@@ -696,7 +724,15 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Çiftlik', 'Maden', 'Piksel'],
     icon: `${CANVO}/swalera/assets/img/kyoras.png`,
-    shots: ['shots/swalera.jpg'],
+    shots: ['shots/swalera-2.jpg', 'shots/swalera.jpg'],
+    price: 9.99,
+    about: [
+      'İlkbaharın ilk pazartesisi, sabah altı. Evinin önünde taş, odun ve yabani otla kaplı bir arazi seni bekliyor. Araziyi temizle, toprağı çapala, buğday, patates ve mısır ek, sula ve hasadı bekle.',
+      'Tarla yetmezse madene in: kömür, demir ve altın cevheri çıkar, fırında erit, sandık, masa ve çit gibi eşyalar üret. Fazlasını dükkânda satabilirsin. Enerjin tükenince yatağına dön; gün, hafta ve mevsimler sen uyudukça ilerler.'
+    ],
+    features: ['Tarla, maden, üretim ve dükkân', 'Kılıç, balta, kazma, çapa, sulama kabı ve yay', 'Dört mevsimli takvim ve enerji sistemi', 'Eşyalarla döşenebilen ev'],
+    controls: [['Yürü / koş', 'WASD veya oklar / Z veya Shift'], ['Aleti kullan', 'Sol tık'], ['Kapı ve yatak', 'Sağ tık veya F'], ['Eşya seç', '1–8 veya tekerlek'], ['Çanta / bırak', 'E / Q'], ['Telefon', 'Solda sürükle, kareye dokun']],
+    lang: 'Türkçe, İngilizce',
     emoji: '⛏️',
     colors: ['#14141e', '#f26a21']
   },
@@ -722,7 +758,15 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Müzik', 'Flüt', 'Piksel'],
     icon: `${CANVO}/annika/icons/icon-512.png`,
-    shots: ['shots/annika.jpg'],
+    shots: ['shots/annika-2.jpg', 'shots/annika.jpg'],
+    price: 2.99,
+    about: [
+      'Swalera çayırında küçük bir flüt grubunun tam ortasındasın. İki yanındaki arkadaşların çaldığın ezgiye eşlik eder, gamı değiştirdikçe ezginin havası da değişir.',
+      'Bazı gizemli şarkılar çayırın kendisini değiştirir. Hepsini kitapçıktan öğrenebilir, kendi ezgini kaydedip şarkı defterine ekleyebilirsin.'
+    ],
+    features: ['Üç oktavlık klavye ve değişen gamlar', 'Ezgi kaydı ve şarkı defteri', 'Çayırı değiştiren gizemli şarkılar', 'Swalera Studio karakterlerini gruba alma'],
+    controls: [['Üst oktav', 'Q W E R T Y U'], ['Orta oktav', 'A S D F G H J'], ['Alt oktav', 'Z X C V B N M'], ['Telefon', 'Nota düğmelerine dokun']],
+    lang: 'Türkçe',
     emoji: '🪈',
     colors: ['#14141e', '#f26a21']
   },
@@ -735,7 +779,16 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Bilim', 'Deney', 'Kodlama'],
     icon: `${CANVO}/bikofya/assets/icon-512.png`,
-    shots: ['shots/bikofya.jpg'],
+    shots: ['shots/bikofya-2.jpg', 'shots/bikofya.jpg'],
+    price: 12.99,
+    about: [
+      'Bir portre ve isim seç, yanına da sana eşlik edecek Kyora\'nı al. Ana merkezden bilgi odalarına girer, Violet\'in görevlerini yapar, sandıkları açar ve öğrendiklerini deneylerde sınarsın.',
+      'Laboratuvarda fizik motoruyla çalışan deneyler var: kuvvet uygula, maddeleri karşılaştır, hâl değişimini izle, tartıda ölç, ses kütüphanesini dinle. Görsel kodlama bölümünde blokları dizerek program yazar, dünya üreticiyle kendi gezegenini kurarsın.',
+      '2022\'de Unity ile yapılan Bikofya\'nın tarayıcı için yeniden yapımıdır. Harita ve hikâye bölümü henüz hazırlanıyor.'
+    ],
+    features: ['Bilgi odaları, görevler ve sandıklar', 'Fizik, kuvvet, madde, hâl değişimi ve tartı deneyleri', 'Bloklarla görsel kodlama ve dünya üretici', '5 ayrı kayıt yuvası, veriler cihazında kalır'],
+    lang: 'Türkçe',
+    offline: true,
     emoji: '🚀',
     colors: ['#2f7fc9', '#35c3dc']
   },
@@ -799,6 +852,7 @@ const APPS = [
     description: 'Kısa süreli hafıza ve refleks oyunu. Sayılar, ters sayılar, kelimeler, dizi, kart eşleştirme, günlük görev, hızlı yazma ve tıklama yarışı modları; her modun kendi karakteri, yerel hesaplar, başarımlar ve tema seçimi.',
     category: 'Oyun',
     tags: ['Hafıza', 'Refleks', 'Beyin'],
+    shots: ['shots/non-stop.jpg'],
     emoji: '⚡',
     colors: ['#14141e', '#d4af37'],
     adult: true
@@ -811,7 +865,17 @@ const APPS = [
     description: 'Espartha kasabasında tozlu bir dükkânı devral, sabır, hijyen ve yönetimini geliştirerek dünyanın en prestijli kafesine dönüştür. Bilgisayarda WASD/oklar, telefonda dokunmatik kontrollerle oynanır; çevrimdışı da çalışır.',
     category: 'Sewilea Studio Games',
     tags: ['Kafe', 'İşletme', 'Çevrimdışı'],
-    shots: ['shots/gracie-ascendancy.jpg'],
+    shots: ['shots/gracie-ascendancy-2.jpg', 'shots/gracie-ascendancy-3.jpg', 'shots/gracie-ascendancy.jpg'],
+    price: 11.99,
+    about: [
+      'Gracie büyük şehrin koşturmacasından bıkıp bütün birikimiyle Espartha kasabasına gelir ve eski, tozlu bir dükkânı satın alır: Violet Cafe. Kalanı sana kalmış.',
+      'Sabah bahçeyi ekip sular, malzeme alır ve fiyatları belirlersin. Kapı açılınca sipariş alır, kahveyi, çayı ve kurabiyeyi mini oyunlarla hazırlayıp masaya götürürsün. Gece raporu ve GourmetMap yorumlarını okuyup ertesi günü planlarsın.',
+      'Kasabanın dört topluluğu farklı şeyler ister: Bohem Ruhlar, Kentsoylu Profesyoneller, Doğa Tutkunları ve Öğrenci Topluluğu. Menü, müzik ve hava durumu kimin mutlu ayrılacağını değiştirir. Sabır Taşı\'na da dikkat et, dolarsa Gracie kontrolü kaybeder.'
+    ],
+    features: ['Bahçede yetişen malzemelerle 8 tarif', 'Espresso, latte, demleme ve fırın mini oyunları', 'Ekipman, mobilya, bahçe, otomasyon ve teras yükseltmeleri', 'Müşterileri etkileyen 4 müzik türü'],
+    controls: [['Yürü', 'WASD veya oklar'], ['Etkileşim', 'E veya Boşluk'], ['Yönetim', 'M'], ['Telefon', 'Sol alttaki çubuk ve sağdaki düğme']],
+    lang: 'Türkçe',
+    offline: true,
     emoji: '☕',
     colors: ['#1c1830', '#7dd3b0']
   },
@@ -824,7 +888,17 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Strateji', 'Gerçek zamanlı', 'İzometrik'],
     icon: `${CANVO}/wacriguna/assets/icons/icon-512.png`,
-    shots: ['shots/wacriguna.jpg'],
+    shots: ['shots/wacriguna-2.jpg', 'shots/wacriguna.jpg'],
+    price: 10.99,
+    about: [
+      'Her oyunda ova, orman, dağ ve denizden oluşan yeni bir dünya üretilir. Tek bir başkentle başlar, komşu kareleri alarak yayılırsın. Her kare her gün odun, taş, demir, yiyecek ve altın verir; nüfus arttıkça üretim de artar, ama herkes yemek yer, askerler altın ister.',
+      'Ev, araştırma binası, kale ve kışla kurup onuncu seviyeye kadar yükselt. Kılıç saldırını, kalkan savunmanı güçlendirir, arazi de hesaba katılır. Başkentin düşerse üretimin on gün boyunca yüzde otuz azalır.',
+      'Rakiplerin Saldırgan, Kurucu ya da Yayılmacı olabilir ve seninle aynı kurallarla oynarlar. Orijinal Unity oyununun web için yeniden yapımıdır.'
+    ],
+    features: ['Her oyunda yeni üretilen harita', '10 seviyeli 4 bina ve araştırma ağacı', '3 farklı kişilikte yapay zekâ', 'Rakipleri yok ederek ya da başkentlerini alarak zafer'],
+    controls: [['Haritayı kaydır', 'WASD, oklar veya sürükle'], ['Yakınlaştır', 'Tekerlek, + ve − (telefonda iki parmak)'], ['Asker gönder', 'Askerli kareyi, sonra parlayan komşuyu seç'], ['Duraklat', 'Boşluk veya T'], ['Hız', '1, 2, 3']],
+    lang: 'Türkçe, İngilizce',
+    offline: true,
     emoji: '⚔️',
     colors: ['#1b1a26', '#c9a66b']
   },
@@ -837,7 +911,17 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sürüş', 'Retro 3D', 'Çevrimdışı'],
     icon: `${CANVO}/corvane/icon-512.png`,
-    shots: ['shots/corvane.jpg'],
+    shots: ['shots/corvane-3.jpg', 'shots/corvane.jpg'],
+    price: 9.99,
+    about: [
+      'Eski bir Avrupa nehir kasabası, kayan arabalar ve kin tutan bir polis teşkilatı. Corvane, 90\'ların sonundaki konsol sürüş oyunlarının düşük çözünürlüklü, titrek görüntüsünü bilerek geri getirir.',
+      'On iki iş seni bekler: kurye, kaçış, takip, yarış, süper araba çalma, polise yem olma ve yolcunu korkutman gereken test sürüşü. Tur başa döndükçe işler zorlaşır.',
+      'Hız yapmak, kırmızıda geçmek ve kaza yapmak arama seviyeni yalnızca bir polis seni görürse yükseltir. Görüş hattından çık, trafiğe kapalı ara sokaklara dal ve izini kaybettir.'
+    ],
+    features: ['8 iş türünde 12 görev', 'Garajda her biri farklı sürülen 18 ek araba', 'Seni son gördüğü yeri arayan polis', 'Şehirde serbest sürüş modu'],
+    controls: [['Gaz / fren ve geri', 'W / S'], ['Direksiyon', 'A / D'], ['El freni (drift)', 'Boşluk'], ['Kamera / geriye bak', 'C / V'], ['Şehir haritası', 'M'], ['Duraklat', 'Esc veya P']],
+    lang: 'İngilizce',
+    offline: true,
     emoji: '🚗',
     colors: ['#100c14', '#f97316']
   },
@@ -850,7 +934,17 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sürüş', 'Retro 3D', 'Paris'],
     icon: `${CANVO}/corvane-2/icon-512.png`,
-    shots: [],
+    shots: ['shots/corvane-2-drive.jpg', 'shots/corvane-2-title.jpg'],
+    price: 19.99,
+    about: [
+      'Kaçış bu kez Paris\'te. Harita, La Défense kulelerinden Nation\'a, Montmartre\'dan Place d\'Italie\'ye kadar gerçek şehri yarıya yakın ölçekte izler. Sacré-Coeur\'ün altındaki basamakları yürüyerek çıkabilir ya da arabayla inebilirsin.',
+      'Artık arabadan inebiliyorsun. Park etmiş bir arabanın camını kır, trafikte bekleyenin sürücüsünü indir, polis görmeden araç değiştirip aranma seviyeni yarıya düşür. Hırsızlığı gören bir tanık birkaç saniye sonra polisi arayabilir.',
+      'Sürüş modeli lastik tutuşunu, ağırlık aktarımını ve çekiş tipini hesaplar. Arabalar çarptıkları yerden ezilir, camlar çatlar, tamponlar ve kapılar kopup yolda kalır.'
+    ],
+    features: ['Montmartre\'dan La Défense\'a uzanan Paris haritası', 'Otomatik veya manuel vites, sürücü gözünden kamera', 'Yaya olarak gezme, konuşma ve araç çalma', 'Parça parça dağılan hasar modeli', 'Retro görünümden 1080 satırlık ULTRA moda 4 grafik ayarı'],
+    controls: [['Gaz / fren', 'W / S'], ['Direksiyon', 'A / D'], ['El freni', 'Boşluk'], ['Vites (manuel)', 'Q / E'], ['İn, bin, çal, konuş', 'F'], ['Kamera', 'C'], ['Harita', 'M']],
+    lang: 'İngilizce',
+    offline: true,
     emoji: '🗼',
     colors: ['#0c1226', '#f97316']
   },
@@ -863,7 +957,17 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Hikâye', 'Ofis', 'Retro 3D'],
     icon: `${CANVO}/emily/icon-512.png`,
-    shots: ['shots/emily.jpg'],
+    shots: ['shots/emily-2.jpg', 'shots/emily-3.jpg', 'shots/emily.jpg'],
+    price: 8.99,
+    about: [
+      'Emily, Marlowe Paper\'da yeni işine başlıyor. Burada kahve bir sınavdır, fotokopi makinesi ısırır ve 14. sayfa 3. sayfayı tutmaz.',
+      'Pazartesi gelen kutusunu ayıklar, kahve siparişlerini aklında tutar ve sıkışan kâğıdı yırtmadan çıkarırsın. Salı günü santralde on iki arayanı doğru kişiye bağlar, klasörleri sıraya dizer ve Naomi\'nin tablolarındaki yanlış toplamı bulursun.',
+      'Söylediklerin iş arkadaşlarının sana güvenini değiştirir, pazartesi 14. sayfayla ne yaptığın da salıyı. Bu sürüm beş günlük hikâyenin ilk iki gününü içerir.'
+    ],
+    features: ['Oynanabilir iki gün: pazartesi ve salı', '6 farklı ofis mini oyunu', 'Güven sistemi ve ertesi güne taşınan kararlar', 'Her görevden sonra otomatik kayıt'],
+    controls: [['Yürü', 'WASD, oklar veya zemine tıkla'], ['Kullan, konuş', 'Boşluk, Enter veya E'], ['Duraklat', 'Esc veya P'], ['Müzik / ses', 'B / N']],
+    lang: 'İngilizce',
+    offline: true,
     emoji: '💼',
     colors: ['#1c1828', '#a78bfa']
   },
@@ -876,7 +980,17 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Açık dünya', 'Macera', 'Peri'],
     icon: `${CANVO}/fairy-passions/icon-512.png`,
-    shots: ['shots/fairy-passions.jpg'],
+    shots: ['shots/fairy-passions-2.jpg', 'shots/fairy-passions-3.jpg', 'shots/fairy-passions.jpg'],
+    price: 29.99,
+    about: [
+      'Aurel Adası\'nda rüzgâr durdu. İlk Rüzgârın Muhafızı Liora, onu estiren on iki ışığı geri getirmek için yola çıkar. İz, boğazın karşısına, yazın kar yağan Caldmere kıyısına uzanır.',
+      'İki ülke arasında feribotla gidip gelir, uçurumlara tırmanır, göllerde yüzer, ışıktan kanatlarla süzülürsün. Weathervale ve Saltmere\'de insanlarla konuşur, ilan panolarından ödül avı alır, yemek pişirir ve silahlarını dokuz kademe boyunca güçlendirirsin.',
+      'On oynanabilir karakterden dördü seninle gezer. Her birinin kendi silahı, elementi, yeteneği ve özel saldırısı var. Altı element birbiriyle on bir farklı tepkime verir; üç boss\'un her biri üç aşamalıdır.'
+    ],
+    features: ['2 ülke, 8 bölümlük hikâye ve 10 yan görev', '10 karakter ve 6 yoldaş görevi', '6 element, 11 tepkime', '7 düşman türü, 20 kamp ve 3 boss', '40 sandık, 9 ışınlanma taşı ve toplanacak malzemeler', 'Gece gündüz döngüsü, kar ve fırtına'],
+    controls: [['Hareket / bakış', 'WASD / fare'], ['Saldırı', 'Sol tık, ağır vuruş için basılı tut'], ['Yetenek / özel saldırı', 'E / Q'], ['Kaçınma, koşu', 'Shift'], ['Zıpla, havada süzül', 'Boşluk'], ['Karakter değiştir', '1–4'], ['Konuş', 'F'], ['Harita / görevler / çanta', 'M / J / I']],
+    lang: 'İngilizce',
+    offline: true,
     emoji: '🧚',
     colors: ['#0c2a2c', '#5eead4']
   },
@@ -889,7 +1003,17 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sakin', 'Onarım', 'Retro 3D'],
     icon: `${CANVO}/the-mending-hour/icon-512.png`,
-    shots: [],
+    shots: ['shots/the-mending-hour.jpg', 'shots/the-mending-hour-2.jpg', 'shots/the-mending-hour-3.jpg'],
+    price: 4.99,
+    about: [
+      'Küçük bir liman kasabasında, hava kararınca insanlar kapına kırık eşyalar bırakır. Mektubu okur, parçayı tezgâha alır, tornavidayla sökersin. Kiri fırçalar, pası zımparalar, istersen boyar ve her şeyi yerine takarsın.',
+      'Kirin altında her eşya, sahibinin söylemediği bir şey saklar. O izi bırakmak ya da silmek sana kalmış; sahibi iki durumda da cevap yazar ve ikisi de yanlış değildir.',
+      'Süre yok, para yok, kaybetmek yok. Bu sürümde üç parça var: liman feneri, çalar saat ve teneke tekne.'
+    ],
+    features: ['Onarılacak 3 eşya', 'Tornavida, fırça, zımpara ve boya', 'Kararına göre değişen mektuplar', 'Öncesi ve sonrası karşılaştırması'],
+    controls: [['Aleti kullan', 'Parçanın üzerinde sürükle'], ['Parçayı döndür', 'Yanında sürükle veya ok tuşları'], ['Yakınlaş', 'Tekerlek, + ve −'], ['Alet seç', '1–4'], ['Alet boyutu', '[ ve ]']],
+    lang: 'İngilizce',
+    offline: true,
     emoji: '🛠️',
     colors: ['#14191f', '#d6a35c']
   },
@@ -902,7 +1026,15 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Açık dünya', 'Dövüş', 'Smyrna'],
     icon: `${CANVO}/not-enough/icon.svg`,
-    shots: [],
+    shots: ['shots/not-enough.jpg', 'shots/not-enough-2.jpg', 'shots/not-enough-3.jpg'],
+    price: 24.99,
+    about: [
+      'Bütün sokağın omuz atıp geçtiği bir hiç kimse olarak başlarsın. İsmini ve görünüşünü seç, sonra ağırlık kaldır, koş, flört et ve dövüş; ta ki sana yol verene kadar.',
+      'Konak, Kordon, Kemeraltı, Alsancak ve Buca yükleme ekranı olmadan tek haritada. Yaklaşık 180 kişi sokaklarda dolaşır, arabalar sana korna çalar. Park etmiş ya da durmuş her aracı, otobüsler dahil, sürebilirsin.',
+      'Şehirdeki 120 kadının her biri farklı bir üsluptan hoşlanır: esprili, içten, övüngen ya da ilgili. Aynı cevap birinde karizmanı yükseltir, diğerinde düşürür. Kas, kondisyon, karizma ve namın yetince Midyeci Rıfat Abi ve Dershaneci Tolga meydan okumanı kabul eder.'
+    ],
+    features: ['Kesintisiz İzmir haritası', 'Kas yaptıkça gözle görülür büyüyen vücut', '120 karakterle konuşma ve Smyrnagram', 'Sokak dövüşleri ve 2 boss', '8 gerçek ESHOT hat numarası'],
+    controls: [['Yürü / koş', 'WASD / Shift'], ['Konuş, kullan, arabaya bin', 'F veya E'], ['Yumruk / ağır yumruk', 'J / L'], ['Blok / kaçış', 'K / Boşluk'], ['El freni / korna', 'Boşluk / H'], ['Harita / telefon', 'M / T']],
     emoji: '💪',
     colors: ['#0e3a48', '#f2c230'],
     lang: 'Türkçe',
@@ -917,7 +1049,16 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Hayatta kalma', 'Deniz', 'Çevrimdışı'],
     icon: `${CANVO}/last-lantern/assets/icon-512.png`,
-    shots: [],
+    shots: ['shots/last-lantern.jpg', 'shots/last-lantern-2.jpg'],
+    price: 6.99,
+    about: [
+      'Deniz her şeyi yuttu. Geriye altıgen bir platform, bir ağ ve sönmemesi gereken bir ışık kaldı. Yanından geçen odunu, hurdayı ve yosunu ağınla topla, platformunu döşeme döşeme büyüt.',
+      'Damıtıcıyla su biriktirir, mangalda balık pişirir, yosun bahçesinden deniz kökü toplarsın. Gece olunca sis yılanları karanlıkta kalan döşemeleri kemirir; feneri yağlamazsan ya da uzak köşelere lamba dikmezsen platformun parçalanır.',
+      'Hedef işaret kulesini kurup kıyıya ışığını göstermek. Sonrasında denizde kalmak serbest.'
+    ],
+    features: ['7 yapı: damıtıcıdan işaret kulesine', 'Can, tokluk, su ve fener yağı dengesi', 'Zıpkınla kovulan sis yılanları', 'Gece gündüz döngüsü ve otomatik kayıt'],
+    controls: [['Ağ at', 'Denize tıkla'], ['Yürü', 'WASD veya döşemeye tıkla'], ['İnşa seç', '1–7'], ['Su iç, pişir, yağla, onar', 'E'], ['Yemek ye', 'F'], ['Zıpkın', 'Yılana tıkla veya Boşluk']],
+    lang: 'Türkçe, İngilizce',
     emoji: '🏮',
     colors: ['#15121f', '#f59e0b'],
     offline: true
@@ -931,7 +1072,15 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Blok dünyası', 'İnşa', 'Hayatta kalma'],
     icon: `${CANVO}/wynox/assets/icon-512.png`,
-    shots: [],
+    shots: ['shots/wynox.jpg', 'shots/wynox-2.jpg'],
+    price: 17.99,
+    about: [
+      'On iki biyomlu, sonu olmayan bir blok dünyası. Hayatta kalma modunda kaz, maden erit, tarla ek, balık tut ve geceyi atlat; yaratıcı modda bütün bloklar elinin altında, uçarak inşa et.',
+      'Hayvanlar, tekneler, kiraz ağaçlı ormanlar ve derin madenler seni bekler. Her dünyanın bir tohumu var: bağlantısını arkadaşına gönder, aynı dünyada başlasın. Dünyalarını yedek dosyası olarak da indirebilirsin.'
+    ],
+    features: ['12 biyomlu sonsuz dünya', 'Hayatta kalma ve yaratıcı mod', 'Maden, eritme, tarım, balıkçılık ve tekne', 'Karakter görünümü seçimi ve başarımlar', 'Tohum bağlantısı paylaşma ve dünya yedeği'],
+    controls: [['Hareket / bakış', 'WASD / fare'], ['Zıpla, yüz', 'Boşluk'], ['Envanter', 'E'], ['Uç (yaratıcı mod)', 'F'], ['Kamera', 'F5'], ['Ekran görüntüsü', 'F2']],
+    lang: 'Türkçe, İngilizce, Fransızca',
     emoji: '⛏️',
     colors: ['#0f0d24', '#22c55e'],
     offline: true
@@ -945,10 +1094,17 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Coğrafya', 'Piksel', 'Macera'],
     icon: `${CANVO}/chloe-world-tour/assets/icon-512.png`,
-    shots: [],
+    shots: ['shots/chloe-world-tour.jpg', 'shots/chloe-world-tour-2.jpg'],
+    price: 8.99,
+    about: [
+      'Hayalci bir martı postacı mektuplarını Avrupa\'nın dört bir yanına düşürmüş. Chloe ile balona bin, ipuçlarını oku, mektupları bul ve doğru anıta ulaştır.',
+      'Yol boyunca hayvanlar, yemekler, kültür ve doğa üzerine 51 küçük keşif ve 16 ülke kartı defterinde birikir. Her anıtın kendi animasyonu, bilgisi ve hatırası var, pasaportun da damgalarla dolar.'
+    ],
+    features: ['51 küçük keşif ve 16 ülke kartı', 'Hareketli piksel anıtlar', 'Pasaport, defter ve hatıralar', 'Fare, klavye veya dokunmatik ekranla oynanır'],
+    controls: [['Gez, seç', 'Fare, oklar veya Tab'], ['Onayla', 'Enter'], ['Geri', 'Esc'], ['Telefon', 'Yatay tut, dokun']],
     emoji: '✉️',
     colors: ['#2b1b3d', '#f472b6'],
-    lang: 'Türkçe',
+    lang: 'Türkçe, İngilizce, Fransızca',
     offline: true
   },
   {
@@ -1014,6 +1170,7 @@ const APPS = [
     description: 'GLB, FBX ve OBJ modellerini sürükleyip bırakarak aç, tel kafes ve ızgara görünümüyle incele, düzenlemelerini geri al/yinele ve GLB olarak kaydet. Modeller listesiyle birden fazla dosya arasında geçiş yap.',
     category: 'Yaratıcı',
     tags: ['3D', 'GLB', 'Model'],
+    shots: ['shots/pacifica-studio.jpg'],
     emoji: '🧊',
     colors: ['#0c4a6e', '#22d3ee']
   },
@@ -1025,6 +1182,7 @@ const APPS = [
     description: 'Arduino Uno\'yu USB ile bağla, çipi tanı, karttaki firmware\'i oku ve .hex/.bin olarak indir. Seri monitör, I2C tarayıcı, hex görünümü ve kesme tablosu tahmini içerir; dersler çevrimdışı çalışır. USB özellikleri için masaüstü Chrome veya Edge gerekir.',
     category: 'Eğitim',
     tags: ['Arduino', 'Gömülü sistem', 'Seri monitör'],
+    shots: ['shots/tareque-embedded-systems.jpg'],
     emoji: '🔌',
     colors: ['#064e3b', '#10b981']
   },

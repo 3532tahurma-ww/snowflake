@@ -95,6 +95,7 @@ async function loadDates() {
     renderFresh();
     renderShelves();
     renderGrid();
+    renderGames();
     renderCategory();
   } catch { /* offline or rate-limited: keep cached dates */ }
 }
@@ -379,6 +380,10 @@ const usedCats = (() => {
   return [...CATEGORIES.map(c => c.name).filter(n => used.has(n)), ...[...used].filter(n => !CATEGORIES.some(c => c.name === n))];
 })();
 const appsIn = cat => APPS.filter(a => a.category === cat);
+// Game studios (games: true) live in Snowflake Games instead of the app categories
+const appCats = usedCats.filter(n => !catOf(n).games);
+const studios = usedCats.filter(n => catOf(n).games);
+const isGame = app => studios.includes(app.category);
 
 /* ---------- Category panel ---------- */
 let openCat = null;
@@ -408,7 +413,7 @@ function renderCategory() {
 $('#catBack').onclick = () => { showView(catReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
 
 function renderCatTiles() {
-  $('#catTiles').replaceChildren(...usedCats.map(name => {
+  $('#catTiles').replaceChildren(...appCats.map(name => {
     const c = catOf(name);
     const apps = appsIn(name);
     const el = document.createElement('button');
@@ -444,7 +449,7 @@ function shelfCardEl(app) {
 }
 
 function renderShelves() {
-  $('#shelves').replaceChildren(...usedCats.map(name => {
+  $('#shelves').replaceChildren(...appCats.map(name => {
     const c = catOf(name);
     const sec = document.createElement('div');
     sec.className = 'shelf cat-panel';
@@ -485,7 +490,7 @@ function renderContinue() {
 let activeCat = 'Tümü';
 
 function renderChips() {
-  const cats = ['Tümü', ...usedCats];
+  const cats = ['Tümü', ...appCats];
   $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? 'on' : ''}">${c === 'Tümü' ? '' : catOf(c).emoji + ' '}${escapeHtml(c)}</button>`).join('');
   $('#chips').querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { activeCat = cats[i]; renderChips(); renderGrid(); });
 }
@@ -527,7 +532,8 @@ const SORTERS = {
 
 function renderGrid() {
   const q = normalize($('#search').value);
-  const list = APPS.filter(a => (activeCat === 'Tümü' || a.category === activeCat) && matches(a, q));
+  // Games only show up here when searched for; browsing them happens in Snowflake Games
+  const list = APPS.filter(a => (activeCat === 'Tümü' ? q || !isGame(a) : a.category === activeCat) && matches(a, q));
   $('#empty').hidden = list.length > 0;
   if (SORTERS[sortBy]) {
     const grid = document.createElement('div');
@@ -549,6 +555,77 @@ function renderGrid() {
     return sec;
   }).filter(Boolean));
 }
+
+/* ---------- Snowflake Games ---------- */
+// Prices are for show only: every game is free to play
+const games = APPS.filter(isGame);
+const fmtPrice = p => `$${p.toFixed(2)}`;
+let activeStudio = 'Tümü';
+let gameSort = 'priceDesc';
+const GAME_SORTERS = {
+  priceDesc: (a, b) => b.price - a.price,
+  priceAsc: (a, b) => a.price - b.price,
+  updated: SORTERS.updated,
+  name: SORTERS.name
+};
+
+function gameCardEl(app) {
+  const el = document.createElement('article');
+  el.className = 'game-card';
+  el.innerHTML = `
+    <div class="game-cover">${badgesHtml(app)}</div>
+    <div class="game-body">
+      <div class="game-title"><h3><button>${escapeHtml(app.name)}</button></h3><span class="price">${fmtPrice(app.price)}</span></div>
+      <p class="clamp">${escapeHtml(app.tagline)}</p>
+      <span class="muted game-studio">${escapeHtml(app.category)}</span>
+    </div>`;
+  const cover = el.querySelector('.game-cover');
+  fillBanner(cover, app);
+  cover.append(favEl(app));
+  if (!app.shots?.length) cover.append(iconEl(app));
+  el.onclick = () => showDetail(app);
+  return el;
+}
+
+function renderSpotlight() {
+  const app = games.reduce((top, a) => a.price > top.price ? a : top);
+  const el = $('#spotlight');
+  el.innerHTML = `
+    <div class="spot-art"></div>
+    <div class="spot-info">
+      <span class="muted">${escapeHtml(app.category)}</span>
+      <h2>${escapeHtml(app.name)}</h2>
+      <p>${escapeHtml(app.description)}</p>
+      <div class="actions">
+        <button class="btn primary">▶ Oyna</button>
+        <button class="btn ghost">Detaylar</button>
+        <span class="price">${fmtPrice(app.price)}</span>
+      </div>
+    </div>`;
+  fillBanner(el.querySelector('.spot-art'), app);
+  el.querySelector('.btn.primary').onclick = () => openApp(app);
+  el.querySelector('.btn.ghost').onclick = () => showDetail(app);
+}
+
+function renderGames() {
+  const chips = ['Tümü', ...studios];
+  $('#gChips').replaceChildren(...chips.map(name => {
+    const b = document.createElement('button');
+    b.className = `chip ${name === activeStudio ? 'on' : ''}`;
+    b.textContent = name === 'Tümü' ? name : `${catOf(name).emoji} ${name}`;
+    b.onclick = () => { activeStudio = name; renderGames(); };
+    return b;
+  }));
+  $('#gStudio').hidden = activeStudio === 'Tümü';
+  $('#gStudio').textContent = activeStudio === 'Tümü' ? '' : catOf(activeStudio).desc;
+  const q = normalize($('#gSearch').value);
+  const list = games.filter(a => (activeStudio === 'Tümü' || a.category === activeStudio) && matches(a, q));
+  $('#gGrid').replaceChildren(...list.sort(GAME_SORTERS[gameSort]).map(gameCardEl));
+  $('#gEmpty').hidden = list.length > 0;
+}
+$('#gSearch').addEventListener('input', renderGames);
+$('#gSort').onchange = () => { gameSort = $('#gSort').value; renderGames(); };
+$('#gamesOpen').onclick = () => { showView('games'); scrollTo({ top: 0, behavior: 'smooth' }); };
 
 /* ---------- Library ---------- */
 function timeAgo(ts) {
@@ -602,7 +679,14 @@ function showDetail(app) {
   $('#dStatus').dataset.status = app.id;
   $('#dStatus').classList.add('status-line');
   paintStatus(app.id);
+  $('#dOpen').textContent = isGame(app) ? '▶ Oyna' : '▶ Aç';
+  $('#dPrice').hidden = app.price == null;
+  if (app.price != null) $('#dPrice strong').textContent = fmtPrice(app.price);
   $('#dDesc').textContent = app.description;
+  $('#dAbout').hidden = !app.about?.length;
+  $('#dAbout').innerHTML = (app.about || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  $('#dControls').hidden = !app.controls?.length;
+  $('#dControls').innerHTML = `<h4>Kontroller</h4><dl>${(app.controls || []).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>`;
   $('#dFeatures').hidden = !app.features?.length;
   $('#dFeatures').innerHTML = (app.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
   $('#dFacts').innerHTML = factsHtml(app);
@@ -726,10 +810,13 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'games', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
+  // On phones the tab row scrolls sideways: keep the active tab visible
+  const tab = $('.tab.active'), row = $('.tabs');
+  if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
 }
 document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
 
@@ -989,6 +1076,11 @@ renderCatTiles();
 renderShelves();
 renderChips();
 renderGrid();
+renderSpotlight();
+renderGames();
+$('#gamesCount').textContent = games.length;
+$('#gamesShelfCount').textContent = `(${games.length})`;
+$('#gamesRow').append(...[...games].sort(GAME_SORTERS.priceDesc).map(gameCardEl));
 renderLibrary();
 checkAll();
 

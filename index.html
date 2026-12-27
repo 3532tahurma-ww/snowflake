@@ -31,6 +31,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" data-view="home">Ana Sayfa</button>
       <button class="tab" data-view="store">Uygulamalar</button>
+      <button class="tab" data-view="games">Oyunlar</button>
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
     <button id="installBtn" class="btn ghost" hidden>Yükle</button>
@@ -59,6 +60,17 @@
       <div id="freshWrap" hidden>
         <h2 class="section-title">Yeni ve Güncellenenler</h2>
         <div class="fresh" id="fresh"></div>
+      </div>
+
+      <div class="shelf games-shelf" id="gamesShelf">
+        <div class="shelf-head">
+          <div>
+            <h2 class="section-title cat-title">🎮 Snowflake Games <span id="gamesShelfCount"></span></h2>
+            <p class="muted shelf-desc">Sewilea Studio, Bihune Games ve Puki Games'in oyun mağazası.</p>
+          </div>
+          <button class="btn primary" id="gamesOpen">Mağazaya git →</button>
+        </div>
+        <div class="fresh" id="gamesRow"></div>
       </div>
 
       <h2 class="section-title">Kategoriler</h2>
@@ -97,6 +109,27 @@
 
       <div id="grid"></div>
       <p class="empty" id="empty" hidden>Eşleşen uygulama yok.</p>
+    </section>
+
+    <section id="games" hidden>
+      <header class="games-head">
+        <h1>Snowflake Games</h1>
+        <p class="muted">Üç bağımsız stüdyo, <span id="gamesCount"></span> oyun. Hepsi tarayıcıda açılır, kurulum gerekmez. Fiyatlar temsilîdir, oyunların tamamı ücretsiz oynanır.</p>
+      </header>
+      <div class="spotlight" id="spotlight"></div>
+      <div class="toolbar">
+        <input id="gSearch" type="search" placeholder="Oyun ara…" autocomplete="off" aria-label="Oyun ara">
+        <select id="gSort" aria-label="Oyunları sırala">
+          <option value="priceDesc">Fiyat: yüksekten düşüğe</option>
+          <option value="priceAsc">Fiyat: düşükten yükseğe</option>
+          <option value="updated">Son güncellenen</option>
+          <option value="name">A–Z</option>
+        </select>
+        <div class="chips" id="gChips"></div>
+      </div>
+      <p class="muted studio-desc" id="gStudio" hidden></p>
+      <div class="game-grid" id="gGrid"></div>
+      <p class="empty" id="gEmpty" hidden>Eşleşen oyun yok.</p>
     </section>
 
     <section id="category" class="cat-panel" hidden>
@@ -143,10 +176,13 @@
           <button class="btn ghost" id="dShare">Paylaş</button>
           <a class="btn ghost" id="dSource" target="_blank" rel="noopener" hidden>&lt;/&gt; Kaynak kod</a>
         </div>
-        <p id="dDesc"></p>
-        <ul class="features" id="dFeatures" hidden></ul>
-        <div class="facts" id="dFacts"></div>
+        <p class="price-line" id="dPrice" hidden><strong></strong> <span class="muted">Temsilî fiyat, oyun ücretsiz oynanır.</span></p>
         <div class="gallery" id="dGallery"></div>
+        <p id="dDesc"></p>
+        <div class="about" id="dAbout" hidden></div>
+        <ul class="features" id="dFeatures" hidden></ul>
+        <div class="controls" id="dControls" hidden></div>
+        <div class="facts" id="dFacts"></div>
         <div class="tags" id="dTags"></div>
         <div class="whats-new" id="dCommit" hidden></div>
         <p class="muted small" id="dUrl"></p>
