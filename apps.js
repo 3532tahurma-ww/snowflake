@@ -14,7 +14,7 @@ const CATEGORIES = [
   { name: 'Bulmaca', emoji: '🧩', colors: ['#4f46e5', '#c08457'], desc: 'Sakin bir kahve eşliğinde Sudoku ve beyin jimnastiği; farklı zorluk seviyeleri, notlar ve ipuçları.' },
   { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
   { name: 'Sewilea Studio Games', emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
-  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
+  { name: 'Bihune Games', emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Puki Games', emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
@@ -879,6 +879,19 @@ const APPS = [
     shots: ['shots/fairy-passions.jpg'],
     emoji: '🧚',
     colors: ['#0c2a2c', '#5eead4']
+  },
+  {
+    id: 'the-mending-hour',
+    name: 'The Mending Hour',
+    url: `${CANVO}/the-mending-hour/`,
+    tagline: 'Eski şeyleri onarmak üzerine sakin bir oyun.',
+    description: 'Tarayıcıda oynanan, eski eşyaları onarmak üzerine sakin bir oyun. Tam ekran oynanır; WebGL2 gerektirir.',
+    category: 'Bihune Games',
+    tags: ['Sakin', 'Onarım', 'Retro 3D'],
+    icon: `${CANVO}/the-mending-hour/icon-512.png`,
+    shots: [],
+    emoji: '🛠️',
+    colors: ['#14191f', '#d6a35c']
   },
   {
     id: 'last-lantern',
