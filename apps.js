@@ -1012,5 +1012,20 @@ const APPS = [
     tags: ['Arduino', 'Gömülü sistem', 'Seri monitör'],
     emoji: '🔌',
     colors: ['#064e3b', '#10b981']
+  },
+  {
+    id: 'chloe',
+    name: 'Chloe',
+    url: `${BASE}/chloe/`,
+    tagline: 'Tarayıcıda çalışan pixel art işletim sistemi.',
+    description: 'Tarayıcında açılan piksel sanatlı küçük bir masaüstü: pencereler, görev çubuğu, program menüsü ve seçilebilir duvar kâğıtları. Dosyaların cihazında saklanır, yedeğini indirip geri yükleyebilirsin; çevrimdışı da çalışır.',
+    category: 'Yaratıcı',
+    tags: ['Masaüstü', 'Piksel', 'Çevrimdışı'],
+    icon: `${BASE}/chloe/icons/icon-512.png`,
+    shots: ['shots/chloe.jpg'],
+    emoji: '🌼',
+    colors: ['#14213d', '#2b6cd4'],
+    lang: 'Türkçe',
+    offline: true
   }
 ];
