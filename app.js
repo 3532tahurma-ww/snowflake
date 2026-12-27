@@ -652,7 +652,8 @@ function nightCardEl(app) {
 }
 
 function renderNight() {
-  const moods = Object.keys(NIGHT_MOODS).filter(m => m === 'Tümü' || nightApps().some(a => nightOf(a).mood === m));
+  const rest = nightApps().filter(a => !NIGHT_SECTIONS.some(s => s.ids.includes(a.id)));
+  const moods = Object.keys(NIGHT_MOODS).filter(m => m === 'Tümü' || rest.some(a => nightOf(a).mood === m));
   $('#nChips').replaceChildren(...moods.map(m => {
     const b = document.createElement('button');
     b.className = `chip ${m === activeMood ? 'on' : ''}`;
@@ -661,7 +662,47 @@ function renderNight() {
     return b;
   }));
   $('#nMood').textContent = NIGHT_MOODS[activeMood];
-  $('#nGrid').replaceChildren(...nightApps().filter(a => activeMood === 'Tümü' || nightOf(a).mood === activeMood).map(nightCardEl));
+  $('#nGrid').replaceChildren(...rest.filter(a => activeMood === 'Tümü' || nightOf(a).mood === activeMood).map(nightCardEl));
+}
+
+// Large introductions, grouped in the sections of NIGHT_SECTIONS
+function nightFeatureEl(app) {
+  const el = document.createElement('article');
+  el.className = 'night-feature';
+  el.innerHTML = `
+    <div class="night-cover"></div>
+    <div class="night-feature-info">
+      <h3>${escapeHtml(app.name)}</h3>
+      <blockquote>${escapeHtml(nightOf(app).tease)}</blockquote>
+      <p>${escapeHtml(nightOf(app).story || app.description)}</p>
+      <div class="actions"><button class="btn primary">İçeri gir</button><button class="btn ghost">Detaylar</button></div>
+    </div>`;
+  const cover = el.querySelector('.night-cover');
+  fillBanner(cover, app);
+  cover.append(favEl(app));
+  cover.onclick = () => showDetail(app);
+  el.querySelector('.btn.primary').onclick = () => openApp(app);
+  el.querySelector('.btn.ghost').onclick = () => showDetail(app);
+  return el;
+}
+
+function renderNightFeatures() {
+  const sections = NIGHT_SECTIONS.map(s => {
+    const sec = document.createElement('section');
+    sec.className = `night-section ${s.layout}`;
+    sec.innerHTML = `<h2 class="night-h2">${escapeHtml(s.title)}</h2><p class="night-mood">${escapeHtml(s.text)}</p><div class="night-features"></div>`;
+    sec.querySelector('.night-features').append(...s.ids.map(byId).filter(Boolean).map(nightFeatureEl));
+    return sec;
+  });
+  $('#nFeatures').replaceChildren(...sections);
+  const targets = [...sections.map((el, i) => [NIGHT_SECTIONS[i].title, el]), [$('#nRest').textContent, $('#nRest')]];
+  $('#nJump').replaceChildren(...targets.map(([title, el]) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = title;
+    b.onclick = () => el.scrollIntoView({ behavior: 'smooth' });
+    return b;
+  }));
 }
 
 function paintVeil() {
@@ -673,19 +714,7 @@ function paintVeil() {
 
 function initNight() {
   $('#nightTab').hidden = false;
-  const app = byId('carmen') || nightApps()[0];
-  const lead = $('#nLead');
-  lead.innerHTML = `
-    <div class="night-cover"></div>
-    <div class="night-lead-info">
-      <h2>${escapeHtml(app.name)}</h2>
-      <blockquote>${escapeHtml(app.tagline)}</blockquote>
-      <p>${escapeHtml(nightOf(app).tease)}</p>
-      <div class="actions"><button class="btn primary">İçeri gir</button><button class="btn ghost">Önce tanışalım</button></div>
-    </div>`;
-  fillBanner(lead.querySelector('.night-cover'), app);
-  lead.querySelector('.btn.primary').onclick = () => openApp(app);
-  lead.querySelector('.btn.ghost').onclick = () => showDetail(app);
+  renderNightFeatures();
   $('#nPick').onclick = () => { const list = nightApps(); showDetail(list[Math.floor(Math.random() * list.length)]); };
   $('#nVeil').onclick = () => { save(VEIL_KEY, !load(VEIL_KEY, false)); paintVeil(); };
   paintVeil();

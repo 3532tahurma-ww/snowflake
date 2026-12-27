@@ -37,28 +37,45 @@ const NIGHT_MOODS = {
   'Dokunuş': 'Omuzların gevşesin. Burada hız değil, his önemli.',
   'Atölye': 'Kapısı kilitli çekmeceler, yalnızca senin gördüğün işler.'
 };
+// Apps introduced in large sections at the top; the other 18+ apps follow in the grid below them
+const NIGHT_SECTIONS = [
+  { title: 'Uygulamalar', layout: 'rows', text: 'Bir mesaj, bir bakış, mühürlü bir mektup. Beş ayrı kapı, hepsi aralık.', ids: ['carmen', 'carmenhub', 'gracie', 'amor', 'valeria'] },
+  { title: 'Oyunlar', layout: 'pair', text: 'Birinde kapı kapalı, ötekinde kamera açık. Carmerine ve Carmen seni bekliyor.', ids: ['carmerine', 'carmens-stream'] },
+  { title: 'Lara', layout: 'pair', text: 'Lara\'nın odası. Fotoğraflar, hikâyeler ve notlar; hepsi sana özel.', ids: ['lara-gallery', 'lara-gallery-2', 'lara-stories', 'lara-stalker'] }
+];
 const NIGHT = {
-  'carmen': { mood: 'Fısıltılar', tease: 'Bir mesajla başlar, ikincide sesi alçalır. Üçüncüde saatin kaç olduğunu unutursun.' },
-  'carmenhub': { mood: 'Fısıltılar', tease: 'Carmen\'in hikâyeleri. Tek elinde kadeh, tek bölüm diye başlayıp sabaha kadar okuduğun türden.' },
+  'carmen': { mood: 'Fısıltılar', tease: 'Bir mesajla başlar, ikincide sesi alçalır. Üçüncüde saatin kaç olduğunu unutursun.',
+    story: 'Karakterlerini sen yaratırsın, geceyi onlar yazar. Booble akışında birbirlerine laf atar, şehirde karşılaşır, sonra kapıyı kapatıp mesajlaşmaya devam ederler. Ne kadar ileri gideceklerine sen karar verirsin; yazılan her şey yalnızca senin cihazında kalır.' },
+  'carmenhub': { mood: 'Fısıltılar', tease: 'Carmen\'in hikâyeleri. Tek elinde kadeh, tek bölüm diye başlayıp sabaha kadar okuduğun türden.',
+    story: 'Yastığa yaslan, ekranı kıs ve Carmen\'in gecelerine kaldığın yerden dön. Seni en çok etkileyen hikâyeleri favorilerine sakla, okuma geçmişinden yarım kalanı bul. Bütün karakterler kurgusal, bıraktıkları his değil.' },
   'amor-stories': { mood: 'Fısıltılar', tease: 'İki karakter yaz, aralarına gerilim koy ve geri çekil. "Yazıyor…" beklerken nefesini tutacaksın.' },
-  'lara-stories': { mood: 'Fısıltılar', tease: 'Aklından geçip de kimseye söylemediğin sahneyi buraya yaz. Sayfa kızarmaz.' },
+  'lara-stories': { mood: 'Fısıltılar', tease: 'Aklından geçip de kimseye söylemediğin sahneyi buraya yaz. Sayfa kızarmaz.',
+    story: 'Kimsenin okumayacağını bildiğinde kelimeler daha cesur olur. İster düz yazı, ister iki karakterin gece yarısı mesajlaşması: yaz, oku, yedekle.' },
   'teyzem': { mood: 'Fısıltılar', tease: 'Yabancıların itirafları. Bazıları yanaklarını ısıtır, bazıları seninkine fazla benzer.' },
   'carmen-articles': { mood: 'Fısıltılar', tease: 'Arzunun da bir mantığı var. Çekim, güç ve bakış üzerine oynanabilir deneyler.' },
-  'amor': { mood: 'Yakınlaşma', tease: 'Kaydır, dur, geri dön. Birinin bakışı sende kaldıysa ilk mesajı sen yaz.' },
-  'gracie': { mood: 'Yakınlaşma', tease: 'Bir gülümsemeyle başlar. Nerede biteceği, ne kadar cesur flört ettiğine bağlı.' },
+  'amor': { mood: 'Yakınlaşma', tease: 'Kaydır, dur, geri dön. Birinin bakışı sende kaldıysa ilk mesajı sen yaz.',
+    story: 'İster hesap aç, ister ziyaretçi olarak süzül içeri. Akışta dolaş, eşleş, sohbeti geceye uzat. Hesabın cihazından dışarı çıkmaz, coinler sanaldır; geriye yalnızca merak ve bir sonraki mesaj kalır.' },
+  'gracie': { mood: 'Yakınlaşma', tease: 'Bir gülümsemeyle başlar. Nerede biteceği, ne kadar cesur flört ettiğine bağlı.',
+    story: 'Akışta gözün takılır, profile girer, eşleşir ve yazarsın. Hediyeler, bahşişler, aramalar: flörtün bütün oyunu burada, ödemeler ise tamamen simülasyon. Türkçe, İngilizce ya da Fransızca, baştan çıkarmanın dilini sen seç.' },
   'bouquet': { mood: 'Yakınlaşma', tease: 'Önce çiçek, sonra sohbet, sonra gece. Sırayı bozmak da serbest.' },
-  'valeria': { mood: 'Yakınlaşma', tease: 'Mühürlü mektuplar, iki taç ve sarayda yasak bir özlem. Mumu söndürmeden cevap yaz.' },
-  'carmens-stream': { mood: 'Oyunlar', tease: 'Işıklar kısık, yayın açık, sohbet alev almış. Carmen kameraya bakınca herkes susar.' },
+  'valeria': { mood: 'Yakınlaşma', tease: 'Mühürlü mektuplar, iki taç ve sarayda yasak bir özlem. Mumu söndürmeden cevap yaz.',
+    story: 'Fransa ile İngiltere arasında, kelimelerin dokunmaktan tehlikeli olduğu bir çağ. Herald\'dan saray dedikodularını oku, haritada diyar diyar gez, mektubunu yaz ve cevabı bekle. En güzelleri kütüphanende, kilit altında durur.' },
+  'carmens-stream': { mood: 'Oyunlar', tease: 'Işıklar kısık, yayın açık, sohbet alev almış. Carmen kameraya bakınca herkes susar.',
+    story: 'Kamera açık, ışık loş, izleyiciler sabırsız. Sohbeti kızıştır, hediyeleri ve elmasları topla, seviye atla ve Carmen\'in yayınını gecenin en çok izleneni yap. Telefonunu yan çevir, tam ekran oyna.' },
   'emilys-subjects': { mood: 'Oyunlar', tease: 'İçlerinde en açık sözlüsü. Örtük anlatım arıyorsan başka kapıyı çal; tüm karakterler yetişkin.' },
   'non-stop': { mood: 'Oyunlar', tease: 'Nabzın yükselsin, parmakların hızlansın. Durursan kaybedersin.' },
   'moderate': { mood: 'Oyunlar', tease: 'Ateşi biraz kısmak için küçük, sıcak oyunlar. Aralar da geceye dahil.' },
   'avasudoku': { mood: 'Oyunlar', tease: 'Uyku tutmayan gecelere sakin bir bulmaca ve bir fincan kahve.' },
-  'carmerine': { mood: 'Dokunuş', tease: 'Buharı tüten bir banyo, ılık yağ, acelesi olmayan eller. Gözlerini kapat, gerisini ona bırak.' },
+  'carmerine': { mood: 'Dokunuş', tease: 'Buharı tüten bir banyo, ılık yağ, acelesi olmayan eller. Gözlerini kapat, gerisini ona bırak.',
+    story: 'Dükkânın kapısını kapat, müziği aç, suyun ısınmasını bekle. Kitapçıklardan bu geceki seansını seç, omuzlarındaki günü yavaşça bırak. Burada kimse acele etmez, geçmişin de bir sonraki seansa yol gösterir.' },
   'nataruhub': { mood: 'Dokunuş', tease: 'Haz öğrenilen bir şeydir. Bedenini utanmadan, kendi hızında tanı.' },
   'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.' },
-  'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.' },
-  'lara-gallery-2': { mood: 'Atölye', tease: 'Aynı mahremiyet, bu kez sakura pembesi. Anıların burada uyur.' },
-  'lara-stalker': { mood: 'Atölye', tease: 'Takip listeni düzenle, notlarını kendine sakla.' },
+  'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.',
+    story: 'Fotoğraflarını albümlere, temalara ve etiketlere ayır; favorilerini hep elinin altında tut. "Keşfet" onları karışık sırayla önüne getirir, unuttuğun bir an yeniden ısınır.' },
+  'lara-gallery-2': { mood: 'Atölye', tease: 'Aynı mahremiyet, bu kez sakura pembesi. Anıların burada uyur.',
+    story: 'İlk galerinin sakura çiçekleri altındaki kardeşi. "Bana bir anı göster" de, gerisini tesadüfe bırak. Yeni fotoğrafları telefonundan doğrudan paylaşarak ekleyebilirsin.' },
+  'lara-stalker': { mood: 'Atölye', tease: 'Takip listeni düzenle, notlarını kendine sakla.',
+    story: 'Sosyal medya hesaplarını platforma, kategoriye ve etikete göre düzenle, yanlarına kendi notunu düş. Instagram listeni toplu ekleyebilirsin, çevrimdışı da çalışır.' },
   'yumis': { mood: 'Atölye', tease: 'Üç rastgele kelime, bir kıvılcım. Fikrin nereye gideceğine sen karar ver.' }
 };
 

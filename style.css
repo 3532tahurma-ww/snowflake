@@ -643,11 +643,22 @@ body.night .btn.primary { background: linear-gradient(90deg, #c23a55, #8f1f3d); 
 }
 .night-head p { margin: 0 0 24px; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
 #night .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.night-lead { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 44px; align-items: center; margin-bottom: 56px; }
-.night-lead .night-cover { aspect-ratio: 3 / 4; }
-.night-lead h2 { margin: 0 0 12px; font-family: var(--night-serif); font-weight: 400; font-size: 44px; }
-.night-lead blockquote { margin: 0 0 16px; font-family: var(--night-serif); font-size: 24px; line-height: 1.35; color: var(--accent); }
-.night-lead p { margin: 0 0 24px; max-width: 48ch; line-height: 1.65; }
+.night-jump { margin-bottom: 56px; }
+.night-h2 { margin: 0; font-family: var(--night-serif); font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; scroll-margin-top: 90px; }
+.night-section { margin-bottom: 88px; scroll-margin-top: 90px; }
+.night-section .night-mood { margin: 10px 0 32px; }
+.night-features { display: grid; gap: 64px; }
+.night-feature { min-width: 0; }
+.night-feature .night-cover { cursor: pointer; }
+.night-feature h3 { margin: 0 0 12px; font-family: var(--night-serif); font-weight: 400; font-size: 38px; line-height: 1.1; }
+.night-feature blockquote { margin: 0 0 16px; font-family: var(--night-serif); font-size: 21px; line-height: 1.4; color: var(--accent); }
+.night-feature p { margin: 0 0 24px; max-width: 56ch; line-height: 1.7; }
+.rows .night-feature { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.rows .night-feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+.rows .night-feature:nth-child(even) .night-cover { order: 1; }
+.pair .night-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+.pair .night-cover { aspect-ratio: 4 / 3; margin-bottom: 22px; }
+#nRest { margin-bottom: 22px; }
 .night-mood { margin: 18px 0 26px; font-family: var(--night-serif); font-size: 20px; line-height: 1.45; color: var(--muted); }
 .night-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 34px 20px; }
 .night-card { cursor: pointer; min-width: 0; }
@@ -657,11 +668,12 @@ body.night .btn.primary { background: linear-gradient(90deg, #c23a55, #8f1f3d); 
   background: linear-gradient(to top, #16080dcc, #8f1f3d40 60%, #16080d33); transition: opacity .6s;
 }
 .night-cover .shot { filter: blur(16px) saturate(.8) brightness(.75); transform: scale(1.14); transition: filter .6s, transform .6s; }
-.unveiled .night-cover .shot, .night-card:focus-within .shot { filter: none; transform: none; }
-.unveiled .night-cover::after, .night-card:focus-within .night-cover::after { opacity: .25; }
+.night-feature .shot { filter: blur(7px) saturate(.9) brightness(.8); transform: scale(1.06); }
+.unveiled .night-cover .shot, .night-card:focus-within .shot, .night-feature:focus-within .shot { filter: none; transform: none; }
+.unveiled .night-cover::after, .night-card:focus-within .night-cover::after, .night-feature:focus-within .night-cover::after { opacity: .25; }
 @media (hover: hover) {
-  .night-card:hover .shot, .night-lead .night-cover:hover .shot { filter: none; transform: none; }
-  .night-card:hover .night-cover::after, .night-lead .night-cover:hover::after { opacity: .25; }
+  .night-card:hover .shot, .night-feature:hover .shot { filter: none; transform: none; }
+  .night-card:hover .night-cover::after, .night-feature:hover .night-cover::after { opacity: .25; }
 }
 .night-body { padding-top: 14px; }
 .night-body h3 { margin: 0 0 6px; font-family: var(--night-serif); font-weight: 400; font-size: 22px; }
@@ -671,9 +683,14 @@ body.night .btn.primary { background: linear-gradient(90deg, #c23a55, #8f1f3d); 
 .night-foot { margin: 48px 0 0; font-size: 13px; }
 @media (max-width: 720px) {
   .night-head { padding: 24px 0 30px; }
-  .night-lead { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .night-lead .night-cover { aspect-ratio: 4 / 3; }
-  .night-lead h2 { font-size: 34px; }
+  .night-jump { margin-bottom: 40px; }
+  .night-section { margin-bottom: 60px; }
+  .night-features { gap: 48px; }
+  .rows .night-feature, .rows .night-feature:nth-child(even), .pair .night-features { grid-template-columns: minmax(0, 1fr); }
+  .rows .night-feature { gap: 22px; }
+  .rows .night-feature:nth-child(even) .night-cover { order: 0; }
+  .rows .night-cover { aspect-ratio: 1; }
+  .night-feature h3 { font-size: 32px; }
   .night-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .night-cover .shot, .night-cover::after { transition: none; } }

@@ -1,4 +1,4 @@
-const CACHE = 'snowflake-v32';
+const CACHE = 'snowflake-v33';
 const SHELL = [
   './',
   './index.html',
