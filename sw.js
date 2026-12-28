@@ -1,10 +1,11 @@
-const CACHE = 'snowflake-v33';
+const CACHE = 'snowflake-v40';
 const SHELL = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './apps.js',
+  './companies.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',

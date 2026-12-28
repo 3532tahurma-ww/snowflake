@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake Editör</title>
+<link rel="icon" href="../icons/icon.svg">
+<style>
+  :root { --bg: #eaf4fd; --card: #fff; --line: #c3d9ec; --text: #0f2742; --muted: #4d6683; --accent: #0369a1; --bad: #b91c1c; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #070f1f; --card: #10203b; --line: #28426f; --text: #e8f3fc; --muted: #93abcb; --accent: #7dd3fc; --bad: #fca5a5; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 18px; }
+  #status { flex: 1; min-width: 160px; color: var(--muted); }
+  #status.bad { color: var(--bad); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 1280px; margin: 0 auto; padding: 24px; align-items: start; }
+  h2 { margin: 0 0 4px; font-size: 20px; }
+  .hint { margin: 0 0 16px; color: var(--muted); }
+  .btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; text-decoration: none; color: var(--text); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: #0369a1; border-color: #0369a1; color: #fff; font-weight: 700; }
+  .btn.primary:disabled { opacity: .5; cursor: default; }
+  .btn.danger { color: var(--bad); }
+  .company { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .logo { width: 96px; height: 96px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); cursor: pointer; color: var(--muted); font-size: 13px; }
+  .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .logo-note { margin: 6px 0 0; font-size: 12px; text-align: center; color: var(--muted); }
+  .fields { display: grid; gap: 10px; }
+  .fields label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .fields input[type=text], .fields textarea, #filter, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 15px; }
+  .fields textarea { resize: vertical; min-height: 64px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .row input[type=color] { width: 40px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+  .row .count { flex: 1; font-size: 13px; color: var(--muted); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-bottom: 0; background: var(--card); }
+  .app:first-child { border-radius: 12px 12px 0 0; }
+  .app:last-child { border-bottom: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+  .app strong { display: block; }
+  .app small { color: var(--muted); }
+  .app.none select { border-color: var(--bad); }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+  @media (max-width: 480px) { .app { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Snowflake Editör</h1>
+  <span id="status" role="status"></span>
+  <a class="btn" href="../" target="_blank">Snowflake'i aç</a>
+  <button class="btn primary" id="save" disabled>Kaydet</button>
+</header>
+<main>
+  <section>
+    <h2>Şirketler</h2>
+    <p class="hint">Adı, resmi ve temel gayeyi düzenle. Şirketler Snowflake'te bu sırayla görünür.</p>
+    <div id="companies"></div>
+    <button class="btn" id="add">Yeni şirket ekle</button>
+  </section>
+  <section>
+    <h2>Uygulamalar</h2>
+    <p class="hint">Her uygulamanın şirketini seç.</p>
+    <div class="tools">
+      <input id="filter" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara">
+      <select id="only" aria-label="Şirkete göre süz"></select>
+    </div>
+    <div id="apps"></div>
+  </section>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="../apps.js"></script>
+<script src="../companies.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const data = JSON.parse(JSON.stringify(COMPANY_DATA));
+let dirty = false, busy = false, logoTarget = null;
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const companyOf = id => data.companies.find(c => c.id === data.apps[id]);
+const appsOf = c => APPS.filter(a => data.apps[a.id] === c.id);
+const orphans = () => APPS.filter(a => !companyOf(a.id));
+
+function say(text, bad = false) { $('#status').textContent = text; $('#status').classList.toggle('bad', bad); }
+
+// Saving needs a name on every company and a company on every app
+function problem() {
+  if (data.companies.some(c => !c.name.trim())) return 'Adı boş bir şirket var.';
+  const n = orphans().length;
+  return n ? `${n} uygulamanın şirketi seçilmedi.` : '';
+}
+function refresh() {
+  const p = problem();
+  $('#save').disabled = busy || !dirty || !!p;
+  if (p) say(p, true);
+  else if (dirty) say('Kaydedilmemiş değişiklik var.');
+}
+function touch() { dirty = true; refresh(); }
+
+function slug(name) {
+  const base = name.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sirket';
+  let id = base;
+  for (let n = 2; data.companies.some(c => c.id === id); n++) id = `${base}-${n}`;
+  return id;
+}
+
+function companyEl(c, i) {
+  const logo = el('button', { type: 'button', className: 'logo', title: 'Resmi değiştir' });
+  if (c.logo) logo.append(el('img', { src: '../' + c.logo, alt: `${c.name} resmi` })); else logo.textContent = 'Resim seç';
+  logo.onclick = () => { logoTarget = c; $('#file').click(); };
+
+  const name = el('input', { type: 'text', value: c.name, maxLength: 60 });
+  name.oninput = () => { c.name = name.value; touch(); };
+  name.onchange = renderApps;
+  const purpose = el('textarea', { value: c.purpose || '', maxLength: 300 });
+  purpose.oninput = () => { c.purpose = purpose.value; touch(); };
+
+  const color = k => {
+    const input = el('input', { type: 'color', value: c.colors[k], title: k ? 'İkinci renk' : 'Birinci renk' });
+    input.setAttribute('aria-label', input.title);
+    input.oninput = () => { c.colors[k] = input.value; touch(); };
+    return input;
+  };
+  const move = (d, text) => {
+    const b = el('button', { type: 'button', className: 'btn', textContent: text, disabled: !data.companies[i + d] });
+    b.onclick = () => { data.companies.splice(i + d, 0, data.companies.splice(i, 1)[0]); touch(); renderCompanies(); };
+    return b;
+  };
+  const del = el('button', { type: 'button', className: 'btn danger', textContent: 'Sil' });
+  del.onclick = () => {
+    const n = appsOf(c).length;
+    if (!confirm(`${c.name || 'Bu şirket'} silinsin mi?` + (n ? ` ${n} uygulaması için yeni şirket seçmen gerekecek.` : ''))) return;
+    data.companies.splice(i, 1);
+    for (const id of Object.keys(data.apps)) if (data.apps[id] === c.id) delete data.apps[id];
+    touch(); render();
+  };
+
+  return el('article', { className: 'company' },
+    el('div', {}, logo, el('p', { className: 'logo-note', textContent: 'Resme tıkla, değiştir' })),
+    el('div', { className: 'fields' },
+      el('label', {}, 'Şirket adı', name),
+      el('label', {}, 'Temel gayesi', purpose),
+      el('div', { className: 'row' }, color(0), color(1), el('span', { className: 'count', textContent: `${appsOf(c).length} uygulama` }), move(-1, 'Yukarı'), move(1, 'Aşağı'), del)));
+}
+function renderCompanies() { $('#companies').replaceChildren(...data.companies.map(companyEl)); }
+
+function renderApps() {
+  const keep = $('#only').value;
+  $('#only').replaceChildren(new Option('Tüm şirketler', ''), new Option('Şirketi seçilmeyenler', '-'), ...data.companies.map(c => new Option(c.name, c.id)));
+  $('#only').value = keep;
+  if ($('#only').selectedIndex < 0) $('#only').value = '';
+  const q = $('#filter').value.trim().toLocaleLowerCase('tr'), only = $('#only').value;
+  $('#apps').replaceChildren(...APPS.filter(a => (!q || a.name.toLocaleLowerCase('tr').includes(q)) && (!only || (only === '-' ? !companyOf(a.id) : data.apps[a.id] === only))).map(a => {
+    const sel = el('select', {}, new Option('Şirket seç', ''), ...data.companies.map(c => new Option(c.name, c.id)));
+    sel.value = companyOf(a.id)?.id || '';
+    sel.setAttribute('aria-label', `${a.name} şirketi`);
+    const row = el('div', { className: 'app' + (sel.value ? '' : ' none') }, el('div', {}, el('strong', { textContent: a.name }), el('small', { textContent: a.category })), sel);
+    sel.onchange = () => {
+      if (sel.value) data.apps[a.id] = sel.value; else delete data.apps[a.id];
+      row.classList.toggle('none', !sel.value);
+      touch(); renderCompanies();
+    };
+    return row;
+  }));
+}
+function render() { renderCompanies(); renderApps(); refresh(); }
+
+$('#filter').oninput = renderApps;
+$('#only').onchange = renderApps;
+$('#add').onclick = () => {
+  const name = prompt('Yeni şirketin adı:')?.trim();
+  if (!name) return;
+  data.companies.push({ id: slug(name), name, logo: '', colors: ['#0284c7', '#0f766e'], purpose: '' });
+  touch(); render();
+  $('#companies').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+async function post(url, body) {
+  const res = await fetch(url, { method: 'POST', headers: { 'X-Snowflake-Editor': '1' }, body });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error);
+  return out;
+}
+
+// Any picture becomes a 512px square PNG (cropped from the center)
+async function toPng(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const w = img.naturalWidth || 512, h = img.naturalHeight || 512, s = Math.min(w, h);
+    const cv = el('canvas', { width: 512, height: 512 });
+    cv.getContext('2d').drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 512, 512);
+    return await new Promise(ok => cv.toBlob(ok, 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+$('#file').onchange = async () => {
+  const file = $('#file').files[0], c = logoTarget;
+  $('#file').value = '';
+  if (!file || !c) return;
+  try {
+    c.logo = (await post(`/api/logo?id=${c.id}`, await toPng(file))).logo;
+    touch(); renderCompanies();
+  } catch { say('Resim yüklenemedi. Başka bir resim dene ve editor.bat penceresinin açık olduğuna bak.', true); }
+};
+
+async function saveAll() {
+  if (busy || !dirty || problem()) return;
+  busy = true; dirty = false; refresh(); say('Kaydediliyor…');
+  try {
+    const known = new Set(APPS.map(a => a.id));
+    const apps = Object.fromEntries(Object.entries(data.apps).filter(([id]) => known.has(id)));
+    const out = await post('/api/companies', JSON.stringify({ companies: data.companies, apps }, null, 2));
+    busy = false; refresh();
+    if (!dirty) say(out.changed ? 'Kaydedildi. Snowflake sayfasını yenileyince görünür.' : 'Zaten kayıtlı, değişen bir şey yok.');
+  } catch {
+    busy = false; dirty = true; refresh();
+    say('Kaydedilemedi. editor.bat penceresinin açık olduğuna bak ve tekrar dene.', true);
+  }
+}
+$('#save').onclick = saveAll;
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveAll(); } });
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+
+render();
+fetch('/api/ping').then(r => { if (!r.ok) throw 0; }).catch(() => say('Kaydetmek için bu sayfayı editor.bat ile aç.', true));
+</script>
+</body>
+</html>

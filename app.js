@@ -93,9 +93,10 @@ async function loadDates() {
     save(REPO_KEY, { at: Date.now(), data });
     applyDates(data);
     renderFresh();
-    renderShelves();
+    renderPromos();
     renderGrid();
     renderGames();
+    renderMadam();
     renderCategory();
   } catch { /* offline or rate-limited: keep cached dates */ }
 }
@@ -385,6 +386,51 @@ const appCats = usedCats.filter(n => !catOf(n).games);
 const studios = usedCats.filter(n => catOf(n).games);
 const isGame = app => studios.includes(app.category);
 
+/* ---------- Companies (companies.js, edited with editor.bat) ---------- */
+const companyOf = app => COMPANY_DATA.companies.find(c => c.id === COMPANY_DATA.apps[app.id]);
+const appsOfCompany = c => APPS.filter(a => COMPANY_DATA.apps[a.id] === c.id);
+// A company whose apps are all hidden (18+) stays hidden too
+const companies = COMPANY_DATA.companies.filter(c => appsOfCompany(c).length || !Object.values(COMPANY_DATA.apps).includes(c.id));
+
+function paintLogo(el, c) {
+  el.style.background = `linear-gradient(135deg, ${c.colors[0]}, ${c.colors[1]})`;
+  el.textContent = c.name.slice(0, 1);
+  if (!c.logo) return;
+  const img = new Image();
+  img.alt = '';
+  img.src = c.logo;
+  img.onerror = () => img.remove();
+  el.append(img);
+}
+function paintCompanyCard(el, c) {
+  el.innerHTML = `
+    <span class="company-logo"></span>
+    <span class="company-info">
+      <strong>${escapeHtml(c.name)}</strong>
+      <span class="muted">${escapeHtml(c.purpose || '')}</span>
+      <small>${appsOfCompany(c).length} uygulama</small>
+    </span>`;
+  paintLogo(el.querySelector('.company-logo'), c);
+  el.onclick = () => goCompany(c);
+  return el;
+}
+const companyCardEl = c => paintCompanyCard(Object.assign(document.createElement('button'), { className: 'company-card' }), c);
+
+function goCompany(c) {
+  const apps = appsOfCompany(c);
+  $('#company').style.cssText = catStyle(c);
+  paintLogo($('#cLogo'), c);
+  $('#cName').textContent = c.name;
+  $('#cPurpose').textContent = c.purpose || '';
+  $('#cCount').textContent = apps.length;
+  $('#cGrid').replaceChildren(...apps.map(cardEl));
+  goView('company');
+}
+function renderCompanies() {
+  $('#companyGrid').replaceChildren(...companies.map(companyCardEl));
+  $('#homeCompanies').replaceChildren(...companies.map(companyCardEl));
+}
+
 /* ---------- Category panel ---------- */
 let openCat = null;
 let catReturn = 'home';
@@ -448,27 +494,6 @@ function shelfCardEl(app) {
   return el;
 }
 
-function renderShelves() {
-  $('#shelves').replaceChildren(...appCats.map(name => {
-    const c = catOf(name);
-    const sec = document.createElement('div');
-    sec.className = 'shelf cat-panel';
-    sec.style.cssText = catStyle(c);
-    sec.innerHTML = `
-      <div class="shelf-head">
-        <div>
-          <h2 class="section-title cat-title">${c.emoji} ${escapeHtml(name)} <span>(${appsIn(name).length})</span></h2>
-          ${c.desc ? `<p class="muted shelf-desc">${escapeHtml(c.desc)}</p>` : ''}
-        </div>
-        <button class="btn ghost">Paneli aç →</button>
-      </div>
-      <div class="fresh"></div>`;
-    sec.querySelector('.btn').onclick = () => goCategory(name);
-    sec.querySelector('.fresh').append(...appsIn(name).map(shelfCardEl));
-    return sec;
-  }));
-}
-
 function miniEl(app) {
   const b = document.createElement('button');
   b.className = 'mini';
@@ -503,8 +528,10 @@ function cardEl(app) {
     <div class="card-body">
       <h3>${escapeHtml(app.name)}</h3>
       <p>${escapeHtml(app.tagline)}</p>
+      ${companyOf(app) ? `<small class="card-company">${escapeHtml(companyOf(app).name)}</small>` : ''}
       <div class="card-foot">
         <span class="tag cat">${escapeHtml(app.category)}</span>
+        ${app.price != null ? `<span class="price">${fmtPrice(app.price)}</span>` : ''}
         <button class="btn primary">Aç</button>
       </div>
     </div>`;
@@ -517,7 +544,7 @@ function cardEl(app) {
 }
 
 const normalize = s => s.trim().toLocaleLowerCase('tr');
-const matches = (a, q) => !q || normalize([a.name, a.tagline, a.description, a.category, ...a.tags, ...(a.features || [])].join(' ')).includes(q);
+const matches = (a, q) => !q || normalize([a.name, a.tagline, a.description, a.category, companyOf(a)?.name || '', ...a.tags, ...(a.features || [])].join(' ')).includes(q);
 
 let sortBy = load(SORT_KEY, 'category');
 const SORTERS = {
@@ -625,7 +652,32 @@ function renderGames() {
 }
 $('#gSearch').addEventListener('input', renderGames);
 $('#gSort').onchange = () => { gameSort = $('#gSort').value; renderGames(); };
-$('#gamesOpen').onclick = () => { showView('games'); scrollTo({ top: 0, behavior: 'smooth' }); };
+
+
+/* ---------- Madam ---------- */
+function renderMadam() {
+  const apps = MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean);
+  $('#madam').style.cssText = catStyle(MADAM);
+  $('#mCount').textContent = apps.length;
+  $('#mBundleCount').textContent = apps.length;
+  $('#mBundlePrice').textContent = fmtPrice(MADAM.bundlePrice);
+  $('#mBundleFull').textContent = fmtPrice(apps.reduce((sum, a) => sum + (a.price || 0), 0));
+  $('#mIcons').replaceChildren(...apps.map(a => iconEl(a, 'small')));
+  $('#mSections').replaceChildren(...MADAM.sections.map(s => {
+    const sec = document.createElement('div');
+    sec.className = 'cat-section';
+    sec.innerHTML = `
+      <div class="shelf-head">
+        <div>
+          <h2 class="section-title cat-title">${s.emoji} ${escapeHtml(s.title)}</h2>
+          <p class="muted shelf-desc">${escapeHtml(s.text)}</p>
+        </div>
+      </div>
+      <div class="grid"></div>`;
+    sec.querySelector('.grid').append(...s.ids.map(byId).filter(Boolean).map(cardEl));
+    return sec;
+  }));
+}
 
 /* ---------- Snowflake Gece (18+) ---------- */
 // Covers stay veiled until hovered, or until the veil is lifted for all of them
@@ -713,12 +765,66 @@ function paintVeil() {
 }
 
 function initNight() {
-  $('#nightTab').hidden = false;
+
   renderNightFeatures();
   $('#nPick').onclick = () => { const list = nightApps(); showDetail(list[Math.floor(Math.random() * list.length)]); };
   $('#nVeil').onclick = () => { save(VEIL_KEY, !load(VEIL_KEY, false)); paintVeil(); };
   paintVeil();
   renderNight();
+}
+
+/* ---------- Home: intro and promo panels ---------- */
+function renderIntro() {
+  $('#introApps').textContent = APPS.length - games.length;
+  $('#introGames').textContent = games.length;
+  $('#introWall').replaceChildren(...INTRO_SHOTS.map(byId).filter(Boolean).map(app => {
+    const b = document.createElement('button');
+    b.className = 'phone';
+    b.setAttribute('aria-label', app.name);
+    fillBanner(b, app);
+    b.onclick = () => showDetail(app);
+    return b;
+  }));
+  $('#introStore').onclick = () => goView('store');
+  $('#introPick').onclick = () => {
+    const list = APPS.filter(a => !a.adult);
+    showDetail(list[Math.floor(Math.random() * list.length)]);
+  };
+}
+
+// Each panel sells one page: a slogan, one featured app and a row of the others
+function promoEl(p) {
+  const app = byId(p.feature) || p.apps[0];
+  const el = document.createElement('section');
+  el.className = `promo ${p.view}`;
+  el.style.cssText = `--p1:${p.colors[0]};--p2:${p.colors[1]}`;
+  el.innerHTML = `
+    <div class="promo-head">
+      <div class="promo-text">
+        <h2>${escapeHtml(p.title)}</h2>
+        <p>${escapeHtml(p.text)}</p>
+        <button class="btn">${escapeHtml(p.cta)}</button>
+      </div>
+      <button class="promo-feature">
+        <span class="promo-cover"></span>
+        <span class="promo-name"><strong>${escapeHtml(app.name)}</strong><span>${escapeHtml(app.tagline)}</span></span>
+      </button>
+    </div>
+    <div class="fresh"></div>`;
+  fillBanner(el.querySelector('.promo-cover'), app);
+  el.querySelector('.btn').onclick = () => goView(p.view);
+  el.querySelector('.promo-feature').onclick = () => showDetail(app);
+  el.querySelector('.fresh').append(...p.apps.filter(a => a !== app).slice(0, 10).map(p.card));
+  return el;
+}
+function renderPromos() {
+  const apps = {
+    games: [...games].sort(GAME_SORTERS.priceDesc),
+    madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
+    night: adultOn ? nightApps() : []
+  };
+  const card = { games: gameCardEl, madam: shelfCardEl, night: nightCardEl };
+  $('#promos').replaceChildren(...PROMOS.filter(p => apps[p.view].length).map(p => promoEl({ ...p, apps: apps[p.view], card: card[p.view] })));
 }
 
 /* ---------- Library ---------- */
@@ -775,7 +881,10 @@ function showDetail(app) {
   paintStatus(app.id);
   $('#dOpen').textContent = isGame(app) ? '▶ Oyna' : '▶ Aç';
   $('#dPrice').hidden = app.price == null;
-  if (app.price != null) $('#dPrice strong').textContent = fmtPrice(app.price);
+  if (app.price != null) {
+    $('#dPrice strong').textContent = fmtPrice(app.price);
+    $('#dPrice span').textContent = isGame(app) ? 'Temsilî fiyat, oyun ücretsiz oynanır.' : 'Temsilî fiyat, uygulama ücretsiz kullanılır.';
+  }
   $('#dDesc').textContent = app.description;
   $('#dAbout').hidden = !app.about?.length;
   $('#dAbout').innerHTML = (app.about || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
@@ -783,6 +892,9 @@ function showDetail(app) {
   $('#dControls').innerHTML = `<h4>Kontroller</h4><dl>${(app.controls || []).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>`;
   $('#dFeatures').hidden = !app.features?.length;
   $('#dFeatures').innerHTML = (app.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+  const company = companyOf(app);
+  $('#dCompany').hidden = !company;
+  if (company) paintCompanyCard($('#dCompany'), company);
   $('#dFacts').innerHTML = factsHtml(app);
   $('#dTags').innerHTML = [`<span class="tag cat">${escapeHtml(app.category)}</span>`, ...app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`)].join('');
   showCommit(app);
@@ -904,7 +1016,7 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'games', 'night', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'companies', 'company', 'games', 'madam', 'night', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
@@ -914,7 +1026,12 @@ function showView(view) {
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
 }
+function goView(view) {
+  showView(view);
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
 document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goView(b.dataset.goto));
 
 /* ---------- Install (PWA) ---------- */
 let deferredPrompt;
@@ -1169,15 +1286,17 @@ renderHero();
 restartHero();
 renderFresh();
 renderCatTiles();
-renderShelves();
+renderIntro();
+renderPromos();
+renderCompanies();
 renderChips();
 renderGrid();
 renderSpotlight();
 renderGames();
+renderMadam();
 if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;
-$('#gamesShelfCount').textContent = `(${games.length})`;
-$('#gamesRow').append(...[...games].sort(GAME_SORTERS.priceDesc).map(gameCardEl));
+
 renderLibrary();
 checkAll();
 

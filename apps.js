@@ -3,7 +3,7 @@
 //         emoji (fallback), colors [from, to], featured, adult, added / updated (optional, YYYY-MM-DD —
 //         otherwise read live from the GitHub repo)
 // Optional detail fields: features (["…", …] shown as a checklist), lang ('Türkçe', 'English', …),
-//         offline (true / false)
+//         offline (true / false), price (USD, display only: every app is free to use)
 // Snowflake Games fields (categories with games: true): price (display only, required), about (["paragraph", …]),
 //         controls ([["Aksiyon", "Tuş"], …])
 const BASE = 'https://3532tahurma-ww.github.io';
@@ -39,8 +39,10 @@ const NIGHT_MOODS = {
 };
 // Apps introduced in large sections at the top; the other 18+ apps follow in the grid below them
 const NIGHT_SECTIONS = [
+  { title: 'Carmen\'in Stüdyosu', layout: 'solo', text: 'Boş bir sahne, tek bir ışık ve hayal ettiğin kişi.', ids: ['carmen-3d-studio'] },
   { title: 'Uygulamalar', layout: 'rows', text: 'Bir mesaj, bir bakış, mühürlü bir mektup. Beş ayrı kapı, hepsi aralık.', ids: ['carmen', 'carmenhub', 'gracie', 'amor', 'valeria'] },
   { title: 'Oyunlar', layout: 'pair', text: 'Birinde kapı kapalı, ötekinde kamera açık. Carmerine ve Carmen seni bekliyor.', ids: ['carmerine', 'carmens-stream'] },
+  { title: 'Zihin Oyunları', layout: 'pair', text: 'Biri nabzını hızlandırır, öteki yavaşlatır. Uykun kaçtıysa ikisi de uyanık.', ids: ['non-stop', 'avasudoku'] },
   { title: 'Lara', layout: 'pair', text: 'Lara\'nın odası. Fotoğraflar, hikâyeler ve notlar; hepsi sana özel.', ids: ['lara-gallery', 'lara-gallery-2', 'lara-stories', 'lara-stalker'] }
 ];
 const NIGHT = {
@@ -63,13 +65,16 @@ const NIGHT = {
   'carmens-stream': { mood: 'Oyunlar', tease: 'Işıklar kısık, yayın açık, sohbet alev almış. Carmen kameraya bakınca herkes susar.',
     story: 'Kamera açık, ışık loş, izleyiciler sabırsız. Sohbeti kızıştır, hediyeleri ve elmasları topla, seviye atla ve Carmen\'in yayınını gecenin en çok izleneni yap. Telefonunu yan çevir, tam ekran oyna.' },
   'emilys-subjects': { mood: 'Oyunlar', tease: 'İçlerinde en açık sözlüsü. Örtük anlatım arıyorsan başka kapıyı çal; tüm karakterler yetişkin.' },
-  'non-stop': { mood: 'Oyunlar', tease: 'Nabzın yükselsin, parmakların hızlansın. Durursan kaybedersin.' },
+  'non-stop': { mood: 'Oyunlar', tease: 'Nabzın yükselsin, parmakların hızlansın. Durursan kaybedersin.',
+    story: 'Sayılar, kelimeler, diziler ve kartlar: her modun kendi karakteri, her karakterin kendi temposu var. Kısa bir tur diye başla, günlük görevi bitir, başarımları topla. Hızlı yazma ve tıklama yarışında ise tek rakibin kendi rekorun.' },
   'moderate': { mood: 'Oyunlar', tease: 'Ateşi biraz kısmak için küçük, sıcak oyunlar. Aralar da geceye dahil.' },
-  'avasudoku': { mood: 'Oyunlar', tease: 'Uyku tutmayan gecelere sakin bir bulmaca ve bir fincan kahve.' },
+  'avasudoku': { mood: 'Oyunlar', tease: 'Uyku tutmayan gecelere sakin bir bulmaca ve bir fincan kahve.',
+    story: 'Zorluğu sen seç, ilk rakamı yerleştir, gerisi kendiliğinden gelsin. Yıldız topladıkça Ava\'nın arkadaşları da sana eşlik eder. Takıldığında ipucu al ya da kahve molası ver; bu masada kimse saate bakmaz.' },
   'carmerine': { mood: 'Dokunuş', tease: 'Buharı tüten bir banyo, ılık yağ, acelesi olmayan eller. Gözlerini kapat, gerisini ona bırak.',
     story: 'Dükkânın kapısını kapat, müziği aç, suyun ısınmasını bekle. Kitapçıklardan bu geceki seansını seç, omuzlarındaki günü yavaşça bırak. Burada kimse acele etmez, geçmişin de bir sonraki seansa yol gösterir.' },
   'nataruhub': { mood: 'Dokunuş', tease: 'Haz öğrenilen bir şeydir. Bedenini utanmadan, kendi hızında tanı.' },
-  'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.' },
+  'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.',
+    story: 'Ona bir isim, bir yaş ve bir hikâye ver, sonra ışığın altında yürüyüşünü izle. Kararsız kaldığında "Rastgele" seni hiç düşünmediğin biriyle tanıştırır. Beğendiğin anın resmini al, karakterini GLB olarak indir ya da dosyada sakla.' },
   'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.',
     story: 'Fotoğraflarını albümlere, temalara ve etiketlere ayır; favorilerini hep elinin altında tut. "Keşfet" onları karışık sırayla önüne getirir, unuttuğun bir an yeniden ısınır.' },
   'lara-gallery-2': { mood: 'Atölye', tease: 'Aynı mahremiyet, bu kez sakura pembesi. Anıların burada uyur.',
@@ -78,6 +83,25 @@ const NIGHT = {
     story: 'Sosyal medya hesaplarını platforma, kategoriye ve etikete göre düzenle, yanlarına kendi notunu düş. Instagram listeni toplu ekleyebilirsin, çevrimdışı da çalışır.' },
   'yumis': { mood: 'Atölye', tease: 'Üç rastgele kelime, bir kıvılcım. Fikrin nereye gideceğine sen karar ver.' }
 };
+
+// Madam page: the Madam family, MyMini and every language app, grouped in sections (add new ones here as well)
+const MADAM = {
+  colors: ['#0284c7', '#4338ca'],
+  bundlePrice: 29.99, // display only, covers every app on the page
+  sections: [
+    { title: 'Dersler', emoji: '📐', text: 'Konular, testler ve etkileşimli araçlarla matematik, fizik, bilgisayar, elektrik ve devre tasarımı.', ids: ['madam', 'madam-physics', 'madam-computer', 'madam-electric', 'mymini'] },
+    { title: 'Diller', emoji: '🌍', text: 'Fransızcadan Japoncaya, Arapçadan Osmanlı Türkçesine: dokuz dil, hepsi adım adım.', ids: ['madame-francaise', 'madam-english', 'madam-alba', 'madame-arabia', 'can-azerbaycan', 'can-kazakca', 'ottoman', 'nihongo', 'chinese'] },
+    { title: 'Araçlar', emoji: '📝', text: 'Çalışırken yanında duracak not defteri.', ids: ['madam-notes'] }
+  ]
+};
+
+// Home page: screenshots in the introduction, then one promo panel per page (colors: background [from, to])
+const INTRO_SHOTS = ['nihongo', 'madam', 'puki-art'];
+const PROMOS = [
+  { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Üç stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
+  { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
+  { view: 'night', feature: 'carmen-3d-studio', colors: ['#16080d', '#5c1730'], title: 'Işığı kıs. Gece başlıyor.', text: 'Fısıltılar, flörtler ve kimseye anlatmayacağın hikâyeler. Yalnızca yetişkinlere.', cta: 'Snowflake Gece\'ye gir' }
+];
 
 const APPS = [
   {
@@ -302,6 +326,7 @@ const APPS = [
     tagline: 'Kendi 3D karakterini yont, giydir, dışa aktar.',
     description: 'Tarayıcıda 3D karakter stüdyosu. Karakterini yont ve giydir, isim, yaş ve kısa tanım ekle; "Rastgele" ile yeni bir karakter dene. Duruş, yürüme, koşma ve el sallama animasyonlarıyla izle; resim al, GLB olarak indir, karakterlerini dosyaya aktar ve yeniden içe aktar.',
     category: 'Yaratıcı',
+    price: 12.99,
     tags: ['3D', 'Karakter', 'GLB'],
     icon: `${BASE}/carmen-3d-studio/icons/icon-512.png`,
     shots: ['shots/carmen-3d-studio.jpg'],
@@ -330,6 +355,7 @@ const APPS = [
     tagline: 'Fotoğrafı piksel sanatına çevir, piksel piksel düzenle.',
     description: 'Fotoğrafını aç ya da sürükle, piksel boyutu ve titreşim (dithering) ayarlarıyla piksel sanatına dönüştür. Kırp, döndür, aynala; paleti düzenle, yükle ya da indir ve sonucu piksel piksel düzenleyip PNG olarak kaydet. Fotoğrafın cihazından çıkmaz.',
     category: 'Yaratıcı',
+    price: 4.99,
     tags: ['Piksel sanatı', 'Fotoğraf', 'Palet'],
     icon: `${BASE}/aleina/icons/icon-512.png`,
     shots: ['shots/aleina.jpg'],
@@ -343,6 +369,7 @@ const APPS = [
     tagline: 'Piksel sanat stüdyosu.',
     description: 'Tarayıcıda piksel sanat editörü. Kalem, kova, seçim, degrade ve dithering araçları; katmanlar, DB32, PICO-8 ve Endesga 32 paletleri, simetri ve pixel-perfect modu. Portre ve 4 yönlü yürüme sprite şablonları, karakter stüdyosu ve PNG dışa aktarma.',
     category: 'Yaratıcı',
+    price: 4.99,
     tags: ['Piksel sanatı', 'Sprite', 'Katman'],
     icon: `${BASE}/puki-art/icons/icon-192.png`,
     shots: ['shots/puki-art.jpg'],
@@ -356,6 +383,7 @@ const APPS = [
     tagline: 'Logo, arayüz ve degrade tasarla.',
     description: 'Kalp, kitap, büyüteç, mikrofon gibi temel şekillerden 7 farklı stilde logo tasarla; noktaları sürükleyerek şekli düzenle, PNG ya da SVG indir. Panel ve buton tasarımı için CSS/HTML çıktısı, degrade arka planlar ve şekil kitaplığı. İki dilli (TR/EN).',
     category: 'Yaratıcı',
+    price: 9.99,
     tags: ['Logo', 'Arayüz', 'Degrade'],
     icon: `${BASE}/gracie-designer/icons/icon-192.png`,
     shots: ['shots/gracie-designer.jpg'],
@@ -395,6 +423,7 @@ const APPS = [
     tagline: 'Twitch ve Kick tarzı canlı yayın sohbeti simülatörü.',
     description: 'Yayın türüne göre akan sahte canlı yayın sohbeti. Twitch ya da Kick görünümü, izleyici sayısı, hız ve yazı boyutu ayarları; hype, raid, abonelik ve bağış gibi olaylar, kendi mesaj listen. OBS\'e tarayıcı kaynağı olarak eklenir, olayları özel tarayıcı panelinden yönet.',
     category: 'Araçlar',
+    price: 4.99,
     tags: ['Yayın', 'Sohbet', 'OBS'],
     icon: `${BASE}/chat-simulator/icons/icon-192.png`,
     shots: ['shots/chat-simulator.jpg'],
@@ -502,6 +531,7 @@ const APPS = [
     tagline: 'Mantık kapılarıyla kendi bilgisayarını tasarla.',
     description: 'Mantık kapılarından kendi bilgisayarını tasarladığın devre atölyesi: kapılar, toplayıcılar, flip-floplar, yongalar ve çalışan bir bilgisayar. Örnekler, tasarımların ve rehber.',
     category: 'Eğitim',
+    price: 9.99,
     tags: ['Devre', 'Mantık kapıları', 'Atölye'],
     icon: `${CANVO}/mymini/icons/icon.svg`,
     shots: ['shots/mymini.jpg'],
@@ -543,6 +573,7 @@ const APPS = [
     tagline: 'A1–B1 Fransızca.',
     description: 'A1, A2 ve B1 seviyesinde tematik kelime havuzları, kelimelere bağlı cümle ve paragraflar, diyalog & sohbet, günlük tekrar ve sınavlarla Fransızca öğren.',
     category: 'Dil',
+    price: 9.99,
     tags: ['Fransızca', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madame-fran-ais/icons/icon.svg`,
     shots: ['shots/madame-francaise.jpg'],
@@ -556,6 +587,7 @@ const APPS = [
     tagline: 'British English.',
     description: 'Kelime havuzları, kelimelere bağlı cümle ve paragraflar ve sınavlarla Britanya İngilizcesi öğren.',
     category: 'Dil',
+    price: 6.99,
     tags: ['İngilizce', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madam-english/icons/icon.svg`,
     shots: ['shots/madam-english.jpg'],
@@ -569,6 +601,7 @@ const APPS = [
     tagline: 'İskoç Galcesi.',
     description: 'Dersler, kelimeler, hikâyeler, diyaloglar ve sınavlarla İngilizceden İskoç Galcesi öğren.',
     category: 'Dil',
+    price: 6.99,
     tags: ['İskoç Galcesi', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madam-alba/icons/icon.svg`,
     shots: ['shots/madam-alba.jpg'],
@@ -582,6 +615,7 @@ const APPS = [
     tagline: 'A1–B1 Arapça, harekeli.',
     description: 'A1, A2 ve B1 seviyesinde harekeli kelime havuzları, kelimelere bağlı cümle ve paragraflar ve sınavlarla Arapça öğren.',
     category: 'Dil',
+    price: 9.99,
     tags: ['Arapça', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madame-arabia/icons/icon.svg`,
     shots: ['shots/madame-arabia.jpg'],
@@ -595,6 +629,7 @@ const APPS = [
     tagline: 'Türkçe bilenler için Azerbaycan Türkçesi.',
     description: 'A1–B1 seviyesinde Azerbaycan Türkçesi: yalancı eşdeğerler, kelime havuzları, dilbilgisi, diyalog & sohbet, günlük tekrar ve sınavlar.',
     category: 'Dil',
+    price: 6.99,
     tags: ['Azerbaycanca', 'Kelime', 'Sınav'],
     icon: `${CANVO}/can-azerbaycan/icons/icon.svg`,
     shots: ['shots/can-azerbaycan.jpg'],
@@ -608,6 +643,7 @@ const APPS = [
     tagline: 'Türkçe bilenler için Kazak Türkçesi.',
     description: 'A1–B1 seviyesinde Kazak Türkçesi: Kiril alfabesi ve Latin okunuşu, yalancı eşdeğerler, kelime havuzları, dilbilgisi, diyalog & sohbet, günlük tekrar ve sınavlar.',
     category: 'Dil',
+    price: 6.99,
     tags: ['Kazakça', 'Kelime', 'Sınav'],
     icon: `${CANVO}/can-kazakca/icons/icon.svg`,
     shots: ['shots/can-kazakca.jpg'],
@@ -621,6 +657,7 @@ const APPS = [
     tagline: 'Osmanlı Türkçesini adım adım öğren.',
     description: 'Elifbâdan okumaya: harfler ve şekilleri, kelime havuzları, imlâ kuralları, okuma metinleri, atasözleri ve beyitler. Akademi dersleri, günlük tekrar, günün kelimesi ve harfi, sınavlarla Osmanlı Türkçesi.',
     category: 'Dil',
+    price: 7.99,
     tags: ['Osmanlıca', 'Elifbâ', 'İmlâ'],
     icon: `${CANVO}/ottoman/icons/icon.svg`,
     shots: ['shots/ottoman.jpg'],
@@ -692,6 +729,23 @@ const APPS = [
     colors: ['#facc15', '#f97316']
   },
   {
+    id: 'madam-notes',
+    name: 'Madam Notes',
+    url: `${CANVO}/madam-notes/`,
+    tagline: 'Dağınık yaz, düzgün not al.',
+    description: 'Klavyeyle ya da kalemle not al. Akıllı mod sayıları, yazıları ve sembolleri tanıyıp düzgün hâle getirir, yazdığın işlemleri hesaplar; el yazını öğrendikçe daha iyi okur. Notların yalnızca kendi tarayıcında saklanır.',
+    category: 'Araçlar',
+    price: 3.99,
+    tags: ['Not', 'El yazısı', 'PDF'],
+    icon: `${CANVO}/madam-notes/icons/icon.svg`,
+    shots: ['shots/madam-notes.jpg', 'shots/madam-notes-2.jpg'],
+    emoji: '📝',
+    colors: ['#00aff0', '#0369a1'],
+    features: ['El yazısını düzgün metne çevirme', 'Kendi yazını öğretme', 'Çizgili, kareli ve düz kâğıt', 'PDF ve TXT olarak indirme', 'Yedek alma ve geri yükleme'],
+    lang: 'Türkçe',
+    offline: true
+  },
+  {
     id: 'victoria',
     name: 'Victoria',
     url: `${BASE}/victoria/`,
@@ -724,6 +778,7 @@ const APPS = [
     tagline: 'Tarayıcıda müzik üretim stüdyosu.',
     description: 'Kanallar, piano roll, playlist ve mixer ile tarayıcıda müzik üret. "Rastgele şarkı" davul, bas, akor ve melodiyi seçtiğin tarza göre baştan yazar; pattern\'leri şarkıya yerleştir, vokal ve ses klipleri ekle.',
     category: 'Müzik',
+    price: 14.99,
     tags: ['Müzik üretimi', 'Beat', 'Piano roll'],
     icon: `${BASE}/ashstudio/icons/icon.svg`,
     shots: ['shots/ashstudio.jpg'],
@@ -850,6 +905,7 @@ const APPS = [
     tagline: 'Türkçe bilenler için Japonca, N5–N4.',
     description: 'Kana, JLPT N5–N4 kelime ve kanji, furiganalı cümleler, okuma, diyalog & sohbet, günlük tekrar ve sınavlarla Japonca öğren.',
     category: 'Dil',
+    price: 9.99,
     tags: ['Japonca', 'Kana', 'Kanji'],
     icon: `${CANVO}/nihongo/icons/icon-512.png`,
     shots: ['shots/nihongo.jpg'],
@@ -863,6 +919,7 @@ const APPS = [
     tagline: 'Türkçe bilenler için Çince, HSK 1–3.',
     description: 'HSK 1–3 seviyesinde tematik kelime havuzları, pinyinli cümle ve metinler, ton alıştırmaları, diyalog & sohbet, günlük tekrar ve sınavlarla Çince öğren.',
     category: 'Dil',
+    price: 9.99,
     tags: ['Çince', 'Pinyin', 'HSK'],
     icon: `${CANVO}/chinese/icons/icon-512.png`,
     shots: ['shots/chinese.jpg'],
@@ -998,6 +1055,29 @@ const APPS = [
     offline: true,
     emoji: '🗼',
     colors: ['#0c1226', '#f97316']
+  },
+  {
+    id: 'corvane-turkiye-roads',
+    name: 'Corvane: Türkiye Roads',
+    url: `${CANVO}/corvane-turkiye-roads/`,
+    tagline: 'Türkiye yollarında sakin bir uzun yol oyunu.',
+    description: 'İzmir\'den Isparta\'ya eski devlet yolunda, tarayıcıda oynanan retro 3D uzun yol oyunu. Polis, görev, süre ve hasar yok; arabanı, saati ve havayı seç, radyoyu aç ve yola çık. Telefonda dokunmatik kontrollerle oynanır. WebGL2 gerektirir.',
+    category: 'Bihune Games',
+    tags: ['Sürüş', 'Retro 3D', 'Türkiye'],
+    icon: `${CANVO}/corvane-turkiye-roads/icon.svg`,
+    shots: ['shots/corvane-turkiye-roads.jpg', 'shots/corvane-turkiye-roads-2.jpg', 'shots/corvane-turkiye-roads-3.jpg'],
+    price: 14.99,
+    about: [
+      'Corvane bu kez kaçmıyor, yol alıyor. Rota gerçek yol ve yükseklik verisinden üretildi: İzmir, Selçuk, Aydın, Nazilli, Denizli, Çardak, Dinar, Keçiborlu ve Isparta. Gerçekte 430 km olan yol oyunda 41,7 km; baştan sona yaklaşık 35 dakika sürer.',
+      'Dokuz şehirden birinde başlar, yönü, saati ve havayı sen seçersin. Yağmur ve kar yol tutuşunu azaltır, kar yalnızca yüksek kesimlerde tutar. Diğer araçlar kötü havada yavaşlar, selektör yapınca sol şeridi boşaltır.',
+      'Garajdaki on arabanın hepsi baştan açık. Eski sedandan dizel hatchback\'e, her birinin vites kutusu ve çekişi farklı. Yolda beş kurgusal radyo istasyonu sana eşlik eder.'
+    ],
+    features: ['İzmir\'den Isparta\'ya gerçek veriden üretilen rota', 'Manuel ve otomatik vitesli 10 araba', 'Değişken, açık, bulutlu, yağmurlu, sisli ve kış havası', '5 radyo istasyonu', 'Dış, sürücü ve kaput kamerası'],
+    controls: [['Gaz / fren ve geri', 'W / S'], ['Direksiyon', 'A / D'], ['Vites (manuel)', 'Q / E'], ['El freni', 'Boşluk'], ['Kamera', 'C'], ['Harita', 'M'], ['Sinyal sol / sağ', 'Z / X'], ['Radyo', 'T'], ['Yola dön', 'R'], ['Mola', 'Esc']],
+    lang: 'Türkçe',
+    offline: true,
+    emoji: '🛣️',
+    colors: ['#0c1226', '#1d4f9c']
   },
   {
     id: 'emily',

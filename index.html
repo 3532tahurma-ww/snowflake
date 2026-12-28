@@ -31,8 +31,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" data-view="home">Ana Sayfa</button>
       <button class="tab" data-view="store">Uygulamalar</button>
-      <button class="tab" data-view="games">Oyunlar</button>
-      <button class="tab" data-view="night" id="nightTab" hidden>Gece</button>
+      <button class="tab" data-view="companies">Şirketler</button>
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
     <button id="installBtn" class="btn ghost" hidden>Yükle</button>
@@ -45,6 +44,18 @@
 
   <main>
     <section id="home">
+      <div class="intro">
+        <div class="intro-text">
+          <h1>Oyna, öğren, yaz, üret.</h1>
+          <p>Snowflake'te <span id="introApps"></span> uygulama ve <span id="introGames"></span> oyun var. Hepsi tarayıcında açılır, hiçbirini kurman gerekmez.</p>
+          <div class="actions">
+            <button class="btn primary" id="introStore">Uygulamaları keşfet</button>
+            <button class="btn ghost" id="introPick">Beni şaşırt</button>
+          </div>
+        </div>
+        <div class="intro-wall" id="introWall"></div>
+      </div>
+
       <div id="favRowWrap" hidden>
         <h2 class="section-title">Favorilerin</h2>
         <div class="mini-row" id="favRow"></div>
@@ -63,21 +74,13 @@
         <div class="fresh" id="fresh"></div>
       </div>
 
-      <div class="shelf games-shelf" id="gamesShelf">
-        <div class="shelf-head">
-          <div>
-            <h2 class="section-title cat-title">🎮 Snowflake Games <span id="gamesShelfCount"></span></h2>
-            <p class="muted shelf-desc">Sewilea Studio, Bihune Games ve Puki Games'in oyun mağazası.</p>
-          </div>
-          <button class="btn primary" id="gamesOpen">Mağazaya git →</button>
-        </div>
-        <div class="fresh" id="gamesRow"></div>
-      </div>
+      <div id="promos"></div>
+
+      <h2 class="section-title">Şirketler</h2>
+      <div class="company-grid" id="homeCompanies"></div>
 
       <h2 class="section-title">Kategoriler</h2>
       <div class="cat-tiles" id="catTiles"></div>
-
-      <div id="shelves"></div>
 
       <h2 class="section-title">Bağlantılar</h2>
       <div class="contact-links">
@@ -112,7 +115,29 @@
       <p class="empty" id="empty" hidden>Eşleşen uygulama yok.</p>
     </section>
 
+    <section id="companies" hidden>
+      <header class="games-head">
+        <h1>Şirketler</h1>
+        <p class="muted">Snowflake'teki her uygulamanın arkasında bir ekip ve bir amaç var.</p>
+      </header>
+      <div class="company-grid" id="companyGrid"></div>
+    </section>
+
+    <section id="company" class="cat-panel" hidden>
+      <div class="cat-hero">
+        <button class="btn ghost cat-back" data-goto="companies">← Şirketler</button>
+        <span class="company-logo big" id="cLogo"></span>
+        <div class="cat-hero-info">
+          <span class="label"><span id="cCount"></span> uygulama</span>
+          <h1 id="cName"></h1>
+          <p id="cPurpose"></p>
+        </div>
+      </div>
+      <div class="grid" id="cGrid"></div>
+    </section>
+
     <section id="games" hidden>
+      <button class="btn ghost" data-goto="home">← Ana Sayfa</button>
       <header class="games-head">
         <h1>Snowflake Games</h1>
         <p class="muted">Üç bağımsız stüdyo, <span id="gamesCount"></span> oyun. Hepsi tarayıcıda açılır, kurulum gerekmez. Fiyatlar temsilîdir, oyunların tamamı ücretsiz oynanır.</p>
@@ -133,7 +158,28 @@
       <p class="empty" id="gEmpty" hidden>Eşleşen oyun yok.</p>
     </section>
 
+    <section id="madam" hidden>
+      <div class="cat-hero">
+        <button class="btn ghost cat-back" data-goto="home">← Ana Sayfa</button>
+        <div class="cat-hero-info">
+          <span class="label"><span id="mCount"></span> uygulama</span>
+          <h1>Madam</h1>
+          <p>Zor konuları en basit hâliyle anlatan uygulama ailesi. Bir ders seç, yeni bir dile başla ya da notlarını düzenle.</p>
+          <div class="cat-icons" id="mIcons"></div>
+        </div>
+      </div>
+      <div class="bundle">
+        <div>
+          <h2>Madam Paketi</h2>
+          <p class="muted">Bu sayfadaki <span id="mBundleCount"></span> uygulamanın tamamı. Fiyatlar temsilîdir, hepsi ücretsiz kullanılır.</p>
+        </div>
+        <p class="bundle-price"><s class="muted" id="mBundleFull"></s> <strong class="price" id="mBundlePrice"></strong></p>
+      </div>
+      <div id="mSections"></div>
+    </section>
+
     <section id="night" hidden>
+      <button class="btn ghost" data-goto="home">← Ana Sayfa</button>
       <header class="night-head">
         <h1>Snowflake Gece</h1>
         <p>Işığı kıs, kapıyı kapat. Buradan sonrası yavaş, yakın ve yalnızca yetişkinlere.</p>
@@ -201,6 +247,7 @@
         <div class="about" id="dAbout" hidden></div>
         <ul class="features" id="dFeatures" hidden></ul>
         <div class="controls" id="dControls" hidden></div>
+        <button class="company-card" id="dCompany" hidden></button>
         <div class="facts" id="dFacts"></div>
         <div class="tags" id="dTags"></div>
         <div class="whats-new" id="dCommit" hidden></div>
@@ -287,6 +334,7 @@
   <footer>❄ Snowflake · <span id="appCount"></span> uygulama</footer>
 
   <script src="apps.js"></script>
+  <script src="companies.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
