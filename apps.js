@@ -405,6 +405,22 @@ const APPS = [
     colors: ['#00aff0', '#6366f1']
   },
   {
+    id: 'sanem-studio',
+    name: 'Sanem Studio',
+    url: `${CANVO}/sanem-studio/`,
+    tagline: 'Oyun videoların için tarayıcıda video düzenleyici.',
+    description: 'Oyun videolarını tarayıcıda kes, birleştir ve hızlandır. Üstüne yazı ve görsel ekle, kesimlere geçiş koy, sesi ve renkleri ayarla. YouTube, Shorts ya da kare kadraj seçip 1440p\'ye kadar dışa aktar. Projelerin kendi tarayıcında saklanır, istersen dosyaya yedekleyebilirsin.',
+    category: 'Yaratıcı',
+    tags: ['Video', 'Kurgu', 'Çevrimdışı'],
+    icon: `${CANVO}/sanem-studio/icons/icon-512.png`,
+    shots: ['shots/sanem-studio.jpg', 'shots/sanem-studio-2.jpg'],
+    emoji: '🎞️',
+    colors: ['#15181b', '#f5b83d'],
+    features: ['Katman, video ve ses satırlı zaman çizelgesi', 'Erimeden glitch\'e 12 geçiş', 'Hazır yazı stilleri, giriş ve çıkış animasyonları', '0,25x ile 4x arası hız, kırpma ve renk ayarı', '720p, 1080p ve 1440p, 60 fps\'e kadar dışa aktarma'],
+    lang: 'Türkçe',
+    offline: true
+  },
+  {
     id: 'amor-searcher',
     name: 'Amor Searcher',
     url: `${BASE}/amor-searcher/`,
