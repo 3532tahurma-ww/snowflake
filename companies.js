@@ -77,7 +77,7 @@ const COMPANY_DATA = {
       "logo": "companies/gracie.png?v=1798462338",
       "colors": [
         "#0284c7",
-        "#0f766e"
+        "#0ea5e9"
       ],
       "purpose": "Tanışmayı, tasarımı ve karakter yaratmayı herkes için kolay ve keyifli hâle getirmek."
     },
@@ -86,10 +86,60 @@ const COMPANY_DATA = {
       "name": "Carmen Company",
       "logo": "companies/carmen.png?v=1798462384",
       "colors": [
-        "#0284c7",
-        "#0f766e"
+        "#9b59b6",
+        "#e0875f"
       ],
       "purpose": "Karakterlerin yaşadığı, hikâyesini senin yönlendirdiğin sürükleyici dünyalar yaratmak."
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus Artifical Intelligence Sytems",
+      "logo": "companies/lotus.png?v=1798465537",
+      "colors": [
+        "#523a5e",
+        "#c08fbc"
+      ],
+      "purpose": "Yapay zekâyı herkesin anlayabileceği, deneyerek öğrenebileceği kadar yalın hâle getirmek."
+    },
+    {
+      "id": "aisima",
+      "name": "Aisima",
+      "logo": "companies/aisima.png?v=1798465567",
+      "colors": [
+        "#4a0f2e",
+        "#a3246b"
+      ],
+      "purpose": "Müziği dinlemeyi de üretmeyi de herkes için kolay ve keyifli kılmak."
+    },
+    {
+      "id": "tareque",
+      "name": "Tareque Technologies",
+      "logo": "companies/tareque.png?v=1798465626",
+      "colors": [
+        "#0b55a0",
+        "#8a2f94"
+      ],
+      "purpose": "Deneyerek gelişen, işe yarar yazılımlar ve Windows araçları üretmek."
+    },
+    {
+      "id": "ashley",
+      "name": "Ashley Games",
+      "logo": "companies/ashley.png?v=1798465681",
+      "colors": [
+        "#8a6a24",
+        "#e6c883"
+      ],
+      "purpose": "Gerçekçi ve özgür oyunlar geliştirmek."
+    },
+    {
+      "id": "diego",
+      "name": "Diego ",
+      "logo": "companies/diego.png?v=1798465700",
+      "colors": [
+        "#a51620",
+        "#f9a20b"
+      ],
+      "purpose": "Toplulukların kayıtlarını, kişilerini ve arşivini tek yerde düzenli tutmak."
     }
   ],
   "apps": {
@@ -124,7 +174,7 @@ const COMPANY_DATA = {
     "madam-computer": "madam",
     "madam-electric": "madam",
     "mymini": "madam",
-    "wicofia": "madam",
+    "wicofia": "lotus",
     "mona-academy": "madam",
     "madame-francaise": "madam",
     "madam-english": "madam",
@@ -135,13 +185,13 @@ const COMPANY_DATA = {
     "ottoman": "madam",
     "leiden": "edina",
     "cabinetdedina": "edina",
-    "busenaapp": "edina",
+    "busenaapp": "diego",
     "katerina": "edina",
     "emogies": "tarik",
     "madam-notes": "madam",
-    "victoria": "tarik",
-    "lavanta": "tarik",
-    "ashstudio": "tarik",
+    "victoria": "tareque",
+    "lavanta": "aisima",
+    "ashstudio": "aisima",
     "sucira": "tarik",
     "granbauty": "sewilea",
     "swalera": "sewilea",
