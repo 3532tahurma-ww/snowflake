@@ -18,6 +18,7 @@ const CATEGORIES = [
   { name: 'Sewilea Studio Games', games: true, emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
   { name: 'Bihune Games', games: true, emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
+  { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
@@ -98,7 +99,7 @@ const MADAM = {
 // Home page: screenshots in the introduction, then one promo panel per page (colors: background [from, to])
 const INTRO_SHOTS = ['nihongo', 'madam', 'puki-art'];
 const PROMOS = [
-  { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Üç stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
+  { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
   { view: 'night', feature: 'carmen-3d-studio', colors: ['#16080d', '#5c1730'], title: 'Işığı kıs. Gece başlıyor.', text: 'Fısıltılar, flörtler ve kimseye anlatmayacağın hikâyeler. Yalnızca yetişkinlere.', cta: 'Snowflake Gece\'ye gir' }
 ];
@@ -1237,6 +1238,29 @@ const APPS = [
     colors: ['#2b1b3d', '#f472b6'],
     lang: 'Türkçe, İngilizce, Fransızca',
     offline: true
+  },
+  {
+    id: 'bubbly-days',
+    name: 'Bubbly Days',
+    url: `${CANVO}/bubbly-days/`,
+    tagline: 'Sıcacık bir kasabada fizikle oyna.',
+    description: 'Tarayıcıda oynanan 3D kasaba oyunu. Karakterini biçimlendir, sokaklarda dolaş, kapıları aç, eşyaları taşı ve fırlat, etrafa su, bal ya da lav dök. Telefonda dokunmatik kontrollerle oynanır, çevrimdışı da çalışır. WebGL2 gerektirir.',
+    category: 'Ashley Games',
+    tags: ['Kasaba', 'Fizik', 'Çevrimdışı'],
+    icon: `${CANVO}/bubbly-days/assets/icon-512.png`,
+    shots: ['shots/bubbly-days.jpg', 'shots/bubbly-days-2.jpg', 'shots/bubbly-days-3.jpg'],
+    price: 5.99,
+    about: [
+      'Yuvarlak ağaçlı, taş yollu küçük bir kasabada iki karakterle başlarsın. Görev yok, süre yok; evlere gir, kapı ve pencereleri aç, bulduğun eşyayı taşı ya da fırlat.',
+      'Karakterler fizikle hareket eder: tutup çekebilir, yere düşürebilir, duvara tutundurabilirsin. Panelden yeni karakterler ekler, boylarını ve vücut tiplerini ayarlar, poz verdirir ya da kendi başlarına dolaşmaya bırakırsın.',
+      'Dört sıvının her biri farklı akar. Su hızla yayılır, bal ve lav ağır ağır iner; hepsi yerde birikip zamanla kurur.'
+    ],
+    features: ['Fizikle düşen, çekilen ve tutunan karakterler', 'Boy, kilo ve vücut tipi ayarları', '10 poz ve kendi başına dolaşma', 'Su, bal, yağ ve lav', 'Karakterden bağımsız serbest kamera'],
+    controls: [['Yürü / koş', 'WASD / Shift'], ['Zıpla', 'Boşluk'], ['Etrafa bak / yakınlaş', 'Fareyi sürükle / tekerlek'], ['Kapı, pencere, eşya', 'Tıkla'], ['Fırlat / bırak', 'Sağ tık / G'], ['Sıvı dök / seç', 'E / 1–4'], ['Düş, kalk / duvara tutun', 'R / H'], ['Paneller / menü', 'T / Esc'], ['Telefon', 'Sol çubuk ve sağdaki düğmeler']],
+    lang: 'Türkçe',
+    offline: true,
+    emoji: '🫧',
+    colors: ['#8a6a24', '#f08038']
   },
   {
     id: 'lara-stories',
