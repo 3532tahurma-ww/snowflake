@@ -1,4 +1,4 @@
-const CACHE = 'snowflake-v48';
+const CACHE = 'snowflake-v60';
 const SHELL = [
   './',
   './index.html',
@@ -6,10 +6,12 @@ const SHELL = [
   './app.js',
   './apps.js',
   './companies.js',
+  './news.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable.png'
 ];
 
 self.addEventListener('install', e => {

@@ -93,6 +93,8 @@ async function loadDates() {
     save(REPO_KEY, { at: Date.now(), data });
     applyDates(data);
     renderFresh();
+    renderNews();
+    if (current && !$('#detail').hidden) paintAppNews(current);
     renderPromos();
     renderGrid();
     renderGames();
@@ -201,6 +203,7 @@ function showFrameError(text) {
   clearTimeout(frameTimer);
   $('#vLoading').hidden = true;
   $('#vErrorText').textContent = text;
+  pill.hidden = false; // always leave a way back from an app that does not open
   $('#vError').hidden = false;
 }
 function loadFrame(url) {
@@ -226,6 +229,7 @@ function openApp(app) {
   pill.style.cssText = `--a1:${app.colors[0]};--a2:${app.colors[1]}`;
   $('#vFav').dataset.fav = app.id;
   paintFav($('#vFav'));
+  pill.hidden = load(PILL_OFF_KEY, false);
   toggleMenu(false);
   loadFrame(app.url);
   viewer.hidden = false;
@@ -253,8 +257,9 @@ $('#vFav').onclick = () => viewing && toggleFav(viewing.id);
 $('#vInfo').onclick = () => { const app = viewing; leaveViewer(); showDetail(app); };
 $('#vShare').onclick = () => viewing && shareApp(viewing, $('#vShare'));
 
-/* ---------- Viewer pill: floating menu, draggable to any corner, fades when idle ---------- */
+/* ---------- Viewer pill: floating menu, draggable to any corner, tucks into the edge when idle ---------- */
 const PILL_KEY = 'snowflake.pill';
+const PILL_OFF_KEY = 'snowflake.pillOff';
 const pill = $('#vPill');
 const vMenu = $('#vMenu');
 const pillBtn = $('#vMenuBtn');
@@ -264,8 +269,21 @@ pill.dataset.corner = load(PILL_KEY, 'tl');
 function wakePill() {
   pill.classList.remove('idle');
   clearTimeout(pillIdle);
-  pillIdle = setTimeout(() => { if (vMenu.hidden) pill.classList.add('idle'); }, 3000);
+  pillIdle = setTimeout(() => {
+    if (!vMenu.hidden) return;
+    if (drag || pill.matches(':hover') && matchMedia('(hover: hover)').matches) return wakePill();
+    pill.classList.add('idle');
+  }, 2500);
 }
+function setPillOff(off) {
+  save(PILL_OFF_KEY, off);
+  pill.hidden = off;
+  $('#sPill').checked = !off;
+}
+$('#sPill').checked = !load(PILL_OFF_KEY, false);
+$('#sPill').onchange = e => setPillOff(!e.target.checked);
+$('#vHide').onclick = () => setPillOff(true);
+$('#vHandle').onclick = $('#vHandle').onfocus = wakePill;
 function toggleMenu(open = vMenu.hidden) {
   vMenu.hidden = !open;
   pillBtn.setAttribute('aria-expanded', open);
@@ -318,10 +336,7 @@ function renderHero() {
   const app = featured[heroIndex];
   const hero = $('#hero');
   hero.innerHTML = `
-    <div class="hero-art">
-      <div class="hero-bg"></div>
-      <div class="phone"></div>
-    </div>
+    <div class="hero-art"></div>
     <div class="hero-info">
       <span class="label">Öne Çıkan · ${escapeHtml(app.category)}${app.adult ? ' · 18+' : ''}</span>
       <h1>${escapeHtml(app.name)}</h1>
@@ -332,10 +347,10 @@ function renderHero() {
         <button class="btn ghost" data-act="info">Detaylar</button>
       </div>
     </div>`;
-  fillBanner(hero.querySelector('.hero-bg'), app);
-  if (app.shots?.length) fillBanner(hero.querySelector('.phone'), app);
-  else hero.querySelector('.phone').remove();
-  hero.querySelector('.hero-art').appendChild(iconEl(app, app.shots?.length ? 'badge' : 'solo'));
+  const art = hero.querySelector('.hero-art');
+  fillBanner(art, app);
+  if (!app.shots?.length) art.appendChild(iconEl(app, 'solo'));
+  art.onclick = () => showDetail(app);
   hero.querySelector('.actions').appendChild(favEl(app, 'btn ghost fav-btn'));
   hero.querySelector('[data-act=open]').onclick = () => openApp(app);
   hero.querySelector('[data-act=info]').onclick = () => showDetail(app);
@@ -359,7 +374,7 @@ function renderFresh() {
     const el = document.createElement('article');
     el.className = 'fresh-card';
     el.innerHTML = `
-      <div class="fresh-banner">${badgesHtml(app)}</div>
+      <div class="fresh-banner"></div>
       <div class="fresh-info">
         <div>
           <h3>${escapeHtml(app.name)}</h3>
@@ -373,8 +388,91 @@ function renderFresh() {
   }));
 }
 
-/* ---------- Categories ---------- */
-const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '', colors: ['#0284c7', '#6366f1'] };
+/* ---------- Snowflake News ---------- */
+const NEWS_PAGE = 12;
+const NEWS_FILTERS = {
+  'Tümü': () => true,
+  'Snowflake': p => !p.app,
+  'Uygulamalar': p => p.app && !isGame(p.app),
+  'Oyunlar': p => p.app && isGame(p.app),
+  'Favorilerim': p => p.app && isFav(p.app.id)
+};
+let newsFilter = 'Tümü';
+let newsShown = NEWS_PAGE;
+
+// Written posts (news.js) plus a release and an update post for every app with known dates
+function newsPosts() {
+  const written = NEWS.filter(p => !p.app || byId(p.app)).map(p => ({ ...p, app: p.app && byId(p.app), at: Date.parse(p.date) }));
+  const auto = [];
+  for (const app of APPS) {
+    const { added = 0, updated = 0 } = dates[app.id] || {};
+    if (added) auto.push({ auto: true, app, at: added, type: 'Yayınlandı', title: `${app.name} yayında`, body: app.description });
+    const told = written.some(p => p.app === app && Math.abs(p.at - updated) < 2 * DAY);
+    if (updated - added > DAY && !told) auto.push({ auto: true, app, at: updated, type: 'Güncelleme', title: `${app.name} güncellendi`, body: app.tagline });
+  }
+  return [...written, ...auto].sort((a, b) => b.at - a.at);
+}
+const newsItemsHtml = p => p.items?.length ? `<ul>${p.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : '';
+
+function newsEl(p) {
+  const el = document.createElement('article');
+  el.className = p.auto ? 'news-post compact' : 'news-post';
+  const img = p.img || p.app?.shots?.[0];
+  el.innerHTML = `
+    ${img ? '<div class="news-img"></div>' : ''}
+    <div class="news-body">
+      <div class="news-meta">
+        <strong>${escapeHtml(p.app ? p.app.name : 'Snowflake')}</strong>
+        <span class="tag cat">${escapeHtml(p.type)}</span>
+        <time class="muted small">${fmtDate(p.at)}</time>
+      </div>
+      <h3>${escapeHtml(p.title)}</h3>
+      <p>${escapeHtml(p.body || '')}</p>
+      ${newsItemsHtml(p)}
+    </div>`;
+  const icon = p.app ? iconEl(p.app, 'small') : Object.assign(new Image(), { src: 'icons/icon.svg', alt: '', className: 'news-logo' });
+  el.querySelector('.news-meta').prepend(icon);
+  if (img) {
+    const shot = Object.assign(new Image(), { src: img, alt: '', loading: 'lazy' });
+    el.querySelector('.news-img').appendChild(shot);
+    if (!p.app) el.querySelector('.news-img').onclick = () => openLightbox([img], 0);
+  }
+  if (p.app) {
+    el.classList.add('link');
+    el.onclick = () => showDetail(p.app);
+  }
+  return el;
+}
+function renderNews() {
+  $('#newsChips').replaceChildren(...Object.keys(NEWS_FILTERS).map(name => {
+    const b = document.createElement('button');
+    b.className = name === newsFilter ? 'chip on' : 'chip';
+    b.textContent = name;
+    b.onclick = () => { newsFilter = name; newsShown = NEWS_PAGE; renderNews(); };
+    return b;
+  }));
+  const list = newsPosts().filter(NEWS_FILTERS[newsFilter]);
+  $('#newsFeed').replaceChildren(...list.slice(0, newsShown).map(newsEl));
+  $('#newsMore').hidden = list.length <= newsShown;
+  const noDates = !Object.values(dates).some(d => d.added || d.updated);
+  $('#newsNote').hidden = !noDates || newsFilter === 'Snowflake';
+  $('#newsEmpty').hidden = list.length > 0 || !$('#newsNote').hidden;
+}
+$('#newsMore').onclick = () => { newsShown += NEWS_PAGE; renderNews(); };
+
+// The app's own posts on its page
+function paintAppNews(app) {
+  const list = newsPosts().filter(p => p.app === app);
+  $('#dNews').hidden = list.length === 0;
+  $('#dNews').innerHTML = '<h4>Güncellemeler</h4>' + list.map(p => `
+    <article>
+      <div class="news-meta"><time class="muted small">${fmtDate(p.at)}</time><span class="tag cat">${escapeHtml(p.type)}</span></div>
+      <h5>${escapeHtml(p.title)}</h5>
+      ${p.auto ? '' : `<p>${escapeHtml(p.body || '')}</p>${newsItemsHtml(p)}`}
+    </article>`).join('');
+}
+
+/* ---------- Categories ---------- */const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '', colors: ['#0284c7', '#6366f1'] };
 const catStyle = c => `--c1:${c.colors[0]};--c2:${c.colors[1]}`;
 const usedCats = (() => {
   const used = new Set(APPS.map(a => a.category));
@@ -441,7 +539,7 @@ function goCategory(name) {
   openCat = name;
   renderCategory();
   showView('category');
-  scrollTo({ top: 0, behavior: 'smooth' });
+  scrollTo(0, 0);
 }
 
 function renderCategory() {
@@ -456,7 +554,7 @@ function renderCategory() {
   $('#catIcons').replaceChildren(...apps.slice(0, 8).map(a => iconEl(a, 'small')));
   $('#catGrid').replaceChildren(...apps.map(cardEl));
 }
-$('#catBack').onclick = () => { showView(catReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
+$('#catBack').onclick = () => { showView(catReturn); scrollTo(0, 0); };
 
 function renderCatTiles() {
   $('#catTiles').replaceChildren(...appCats.map(name => {
@@ -481,11 +579,12 @@ function shelfCardEl(app) {
   const el = document.createElement('article');
   el.className = 'fresh-card';
   el.innerHTML = `
-    <div class="fresh-banner">${badgesHtml(app)}</div>
+    <div class="fresh-banner"></div>
     <div class="fresh-info">
       <div>
         <h3>${escapeHtml(app.name)}</h3>
         <span class="muted small clamp">${escapeHtml(app.tagline)}</span>
+        ${badgesHtml(app)}
       </div>
     </div>`;
   fillBanner(el.querySelector('.fresh-banner'), app);
@@ -524,20 +623,26 @@ function cardEl(app) {
   const card = document.createElement('article');
   card.className = 'card';
   card.innerHTML = `
-    <div class="card-banner">${badgesHtml(app)}</div>
+    <div class="card-banner"></div>
     <div class="card-body">
-      <h3>${escapeHtml(app.name)}</h3>
-      <p>${escapeHtml(app.tagline)}</p>
-      ${companyOf(app) ? `<small class="card-company">${escapeHtml(companyOf(app).name)}</small>` : ''}
+      <div class="card-head">
+        <div>
+          <h3>${escapeHtml(app.name)}</h3>
+          ${companyOf(app) ? `<small class="card-company">${escapeHtml(companyOf(app).name)}</small>` : ''}
+        </div>
+      </div>
+      <p class="clamp">${escapeHtml(app.tagline)}</p>
       <div class="card-foot">
         <span class="tag cat">${escapeHtml(app.category)}</span>
+        ${badgesHtml(app)}
         ${app.price != null ? `<span class="price">${fmtPrice(app.price)}</span>` : ''}
         <button class="btn primary">Aç</button>
       </div>
     </div>`;
   const banner = card.querySelector('.card-banner');
   fillBanner(banner, app);
-  banner.append(favEl(app), iconEl(app, '', true));
+  banner.append(favEl(app));
+  card.querySelector('.card-head').prepend(iconEl(app, 'small', true));
   card.onclick = () => showDetail(app);
   card.querySelector('.btn.primary').onclick = e => { e.stopPropagation(); openApp(app); };
   return card;
@@ -602,11 +707,11 @@ function gameCardEl(app) {
   const el = document.createElement('article');
   el.className = 'game-card';
   el.innerHTML = `
-    <div class="game-cover">${badgesHtml(app)}</div>
+    <div class="game-cover"></div>
     <div class="game-body">
       <div class="game-title"><h3><button>${escapeHtml(app.name)}</button></h3><span class="price">${fmtPrice(app.price)}</span></div>
       <p class="clamp">${escapeHtml(app.tagline)}</p>
-      <span class="muted game-studio">${escapeHtml(app.category)}</span>
+      <div class="game-meta"><span class="muted game-studio">${escapeHtml(app.category)}</span>${badgesHtml(app)}</div>
     </div>`;
   const cover = el.querySelector('.game-cover');
   fillBanner(cover, app);
@@ -696,7 +801,8 @@ function nightCardEl(app) {
     <div class="night-cover"></div>
     <div class="night-body">
       <h3><button>${escapeHtml(app.name)}</button></h3>
-      <p>${escapeHtml(nightOf(app).tease)}</p>
+      <blockquote>${escapeHtml(nightOf(app).tease)}</blockquote>
+      <p>${escapeHtml(nightOf(app).story || app.description)}</p>
     </div>`;
   const cover = el.querySelector('.night-cover');
   fillBanner(cover, app);
@@ -781,7 +887,7 @@ function renderIntro() {
   $('#introGames').textContent = games.length;
   $('#introWall').replaceChildren(...INTRO_SHOTS.map(byId).filter(Boolean).map(app => {
     const b = document.createElement('button');
-    b.className = 'phone';
+    b.className = 'intro-cover';
     b.setAttribute('aria-label', app.name);
     fillBanner(b, app);
     b.onclick = () => showDetail(app);
@@ -875,7 +981,7 @@ function showDetail(app) {
   const cur = VIEWS.find(v => v !== 'detail' && !$(`#${v}`).hidden);
   if (cur) detailReturn = cur;
   fillBanner($('#dBanner'), app);
-  $('#dIcon').replaceWith(Object.assign(iconEl(app, 'big'), { id: 'dIcon' }));
+  $('#dIcon').replaceWith(Object.assign(iconEl(app), { id: 'dIcon' }));
   $('#dName').textContent = app.name;
   $('#dTagline').textContent = app.tagline;
   $('#dStatus').dataset.status = app.id;
@@ -900,6 +1006,7 @@ function showDetail(app) {
   $('#dFacts').innerHTML = factsHtml(app);
   $('#dTags').innerHTML = [`<span class="tag cat">${escapeHtml(app.category)}</span>`, ...app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`)].join('');
   showCommit(app);
+  paintAppNews(app);
 
   const { owner, repo } = repoOf(app);
   const onGitHub = new URL(app.url).hostname.endsWith('.github.io') && repo;
@@ -910,14 +1017,16 @@ function showDetail(app) {
   $('#dRelatedWrap').hidden = related.length === 0;
   $('#dRelated').replaceChildren(...related.map(shelfCardEl));
 
+  // The cover is already shown at the top, so the gallery starts with the first screenshot
   const shots = app.shots || [];
-  $('#dGallery').hidden = shots.length === 0;
-  $('#dGallery').replaceChildren(...shots.map((src, i) => {
+  $('#dBanner').onclick = () => shots.length && openLightbox(shots, 0);
+  $('#dGallery').hidden = shots.length < 2;
+  $('#dGallery').replaceChildren(...shots.slice(1).map((src, i) => {
     const img = new Image();
     img.src = src;
     img.alt = `${app.name} ekran görüntüsü ${i + 1}`;
     img.loading = 'lazy';
-    img.onclick = () => openLightbox(shots, i);
+    img.onclick = () => openLightbox(shots, i + 1);
     return img;
   }));
 
@@ -926,7 +1035,7 @@ function showDetail(app) {
   $('#dTab').href = app.url;
   $('#dUrl').textContent = app.url;
   showView('detail');
-  scrollTo({ top: 0, behavior: 'smooth' });
+  scrollTo(0, 0);
 }
 
 function factsHtml(app) {
@@ -945,9 +1054,11 @@ function factsHtml(app) {
 }
 
 // Changelog: the repo's last 5 commit messages, fetched lazily and cached for an hour
+// Messages GitHub fills in by itself say nothing about the change
+const GENERIC_COMMIT = /^(add files via upload|(initial|first) commit|(create|update|delete|rename) \S+|merge .*)$/i;
 function paintCommit(c) {
   const el = $('#dCommit');
-  const list = c?.list || [];
+  const list = (c?.list || []).filter(x => !GENERIC_COMMIT.test(x.msg));
   el.hidden = list.length === 0;
   if (!list.length) return;
   const line = x => `${escapeHtml(x.msg)} <span class="muted">· ${timeAgo(Date.parse(x.date))}</span>`;
@@ -977,7 +1088,7 @@ async function showCommit(app) {
 $('#dOpen').onclick = () => current && openApp(current);
 $('#dTab').onclick = () => current && markOpened(current);
 $('#dFav').onclick = () => current && toggleFav(current.id);
-$('#dClose').onclick = () => { showView(detailReturn); scrollTo({ top: 0, behavior: 'smooth' }); };
+$('#dClose').onclick = () => { showView(detailReturn); scrollTo(0, 0); };
 async function shareApp(app, btn) {
   if (navigator.share) {
     navigator.share({ title: app.name, text: app.tagline, url: app.url }).catch(() => {});
@@ -1018,7 +1129,7 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'companies', 'company', 'games', 'madam', 'night', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'companies', 'company', 'games', 'madam', 'night', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
@@ -1027,12 +1138,24 @@ function showView(view) {
   // On phones the tab row scrolls sideways: keep the active tab visible
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+  playTransition(view);
+}
+// A flake spins across the middle while the new page rises in
+function playTransition(view) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $(`#${view}`).animate([{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: 120, fill: 'backwards', easing: 'ease-out' });
+  $('#turnFlake').animate([
+    { opacity: 0, transform: 'scale(.3) rotate(-90deg)' },
+    { opacity: 1, transform: 'scale(1) rotate(0deg)', offset: .4 },
+    { opacity: 0, transform: 'scale(1.8) rotate(90deg)' }
+  ], { duration: 700, easing: 'ease-in-out' });
+  $('#brandFlake').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(60deg)' }], { duration: 700, easing: 'ease-in-out' });
 }
 function goView(view) {
   showView(view);
-  scrollTo({ top: 0, behavior: 'smooth' });
+  scrollTo(0, 0);
 }
-document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
+document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => goView(tab.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => goView(b.dataset.goto));
 
 /* ---------- Install (PWA) ---------- */
@@ -1303,6 +1426,7 @@ loadDates();
 renderHero();
 restartHero();
 renderFresh();
+renderNews();
 renderCatTiles();
 renderIntro();
 renderPromos();

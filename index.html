@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Snowflake</title>
-  <meta name="description" content="Tüm uygulamalarım tek yerde.">
+  <meta name="description" content="Let it snow everywhere!">
   <meta name="theme-color" content="#070f1f">
   <script>
     (function () {
@@ -13,24 +13,74 @@
       document.documentElement.dataset.theme = t;
       document.querySelector('meta[name=theme-color]').content =
         t === 'dark' ? '#070f1f' : t === 'victorian' ? '#efe4cc' : t === 'genshin' ? '#171c33' : '#eaf4fd';
+      // Opening animation: once per session, not when a shortcut opens an app directly
+      if (!sessionStorage.getItem('snowflake.splash') && !/[?&]app=/.test(location.search) &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('snowflake.splash', '1');
+        document.documentElement.classList.add('splashing');
+      }
     })();
   </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-maskable.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="splash" aria-hidden="true" onclick="this.remove()">
+    <div class="splash-word">
+      <svg viewBox="-24 -24 832 248" style="--w:832">
+          <g style="--i:0" transform="translate(0)"><path pathLength="1" d="M112 40L86 0H28L0 34V62L28 100H84L112 138V166L84 200H26L0 160"/></g>
+          <g style="--i:1" transform="translate(160)"><path pathLength="1" d="M0 200V0L124 200V0"/><path class="tip" d="M27.5 183.2L0 160L-27.5 183.2M96.5 16.8L124 40L151.5 16.8"/></g>
+          <svg class="splash-o" x="326" y="-20" width="232" height="240" viewBox="62 58 388 396">
+          <g class="splash-flake">
+          <path class="core" d="M256 194L309.7 225L309.7 287L256 318L202.3 287L202.3 225Z"/>
+          <path class="arm" style="--i:0" d="M256 194L256 74M206 96L256 146L306 96"/>
+          <path class="arm" style="--i:1" d="M309.7 225L413.6 165M369.6 132.7L351.3 201L419.6 219.3"/>
+          <path class="arm" style="--i:2" d="M309.7 287L413.6 347M419.6 292.7L351.3 311L369.6 379.3"/>
+          <path class="arm" style="--i:3" d="M256 318L256 438M306 416L256 366L206 416"/>
+          <path class="arm" style="--i:4" d="M202.3 287L98.4 347M142.4 379.3L160.7 311L92.4 292.7"/>
+          <path class="arm" style="--i:5" d="M202.3 225L98.4 165M92.4 219.3L160.7 201L142.4 132.7"/>
+          </g>
+          </svg>
+          <g style="--i:3" transform="translate(594)"><path pathLength="1" d="M0 0L48 200L95 64L142 200L190 0"/><path class="tip" d="M-22.8 22.7L9.3 38.9L30.7 9.9M159.3 9.9L180.7 38.9L212.8 22.7"/></g>
+      </svg>
+      <svg viewBox="-24 -24 808 248" style="--w:808">
+          <g style="--i:4" transform="translate(0)"><path pathLength="1" d="M104 0H0V200"/><path pathLength="1" d="M0 98H84"/><path class="tip" d="M27.5 183.2L0 160L-27.5 183.2M87.2 -27.5L64 0L87.2 27.5"/></g>
+          <g style="--i:5" transform="translate(152)"><path pathLength="1" d="M0 0V200H98"/><path class="tip" d="M-27.5 16.8L0 40L27.5 16.8M81.2 172.5L58 200L81.2 227.5"/></g>
+          <g style="--i:6" transform="translate(298)"><path pathLength="1" d="M0 200L75 0L150 200"/><path pathLength="1" d="M29 124H121"/></g>
+          <g style="--i:7" transform="translate(496)"><path pathLength="1" d="M0 0V200"/><path pathLength="1" d="M112 0L0 112"/><path pathLength="1" d="M44 68L112 200"/><path class="tip" d="M-27.5 16.8L0 40L27.5 16.8M80.7 -7.6L83.7 28.3L119.6 31.3"/></g>
+          <g style="--i:8" transform="translate(656)"><path pathLength="1" d="M104 0H0V200H104"/><path pathLength="1" d="M0 100H84"/><path class="tip" d="M87.2 -27.5L64 0L87.2 27.5M87.2 172.5L64 200L87.2 227.5"/></g>
+      </svg>
+    </div>
+    <b>Let it snow everywhere!</b>
+    <svg width="0" height="0">
+      <defs>
+        <linearGradient id="frost" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#9ad6ff"/></linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <svg class="turn-flake" id="turnFlake" viewBox="0 0 512 512" aria-hidden="true"><use href="#brandFlake"/></svg>
   <header class="topbar">
     <a class="brand" href="./">
-      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <svg viewBox="0 0 512 512" width="32" height="32" aria-hidden="true">
+        <defs>
+          <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="392" y2="432">
+            <stop offset="0" stop-color="#2fb4ff"/>
+            <stop offset="1" stop-color="#1546d6"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="504" height="504" rx="114" fill="#fff" stroke="#d3e4f6" stroke-width="8"/>
+        <path id="brandFlake" d="M256 194L256 74M206 96L256 146L306 96M256 194L309.7 225M309.7 225L413.6 165M369.6 132.7L351.3 201L419.6 219.3M309.7 225L309.7 287M309.7 287L413.6 347M419.6 292.7L351.3 311L369.6 379.3M309.7 287L256 318M256 318L256 438M306 416L256 366L206 416M256 318L202.3 287M202.3 287L98.4 347M142.4 379.3L160.7 311L92.4 292.7M202.3 287L202.3 225M202.3 225L98.4 165M92.4 219.3L160.7 201L142.4 132.7M202.3 225L256 194" fill="none" stroke="url(#ice)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <span>SNOWFLAKE</span>
     </a>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-view="home">Ana Sayfa</button>
       <button class="tab" data-view="store">Uygulamalar</button>
+      <button class="tab" data-view="news">News</button>
       <button class="tab" data-view="companies">Şirketler</button>
       <button class="tab" data-view="library">Kütüphane</button>
     </nav>
@@ -46,7 +96,7 @@
     <section id="home">
       <div class="intro">
         <div class="intro-text">
-          <h1>Oyna, öğren, yaz, üret.</h1>
+          <h1 lang="en">Let it snow everywhere!</h1>
           <p>Snowflake'te <span id="introApps"></span> uygulama ve <span id="introGames"></span> oyun var. Hepsi tarayıcında açılır, hiçbirini kurman gerekmez.</p>
           <div class="actions">
             <button class="btn primary" id="introStore">Uygulamaları keşfet</button>
@@ -70,7 +120,10 @@
       <div class="hero-dots" id="heroDots"></div>
 
       <div id="freshWrap" hidden>
-        <h2 class="section-title">Yeni ve Güncellenenler</h2>
+        <div class="title-row">
+          <h2 class="section-title">Yeni ve Güncellenenler</h2>
+          <button class="btn ghost small-btn" data-goto="news">Snowflake News →</button>
+        </div>
         <div class="fresh" id="fresh"></div>
       </div>
 
@@ -113,6 +166,18 @@
 
       <div id="grid"></div>
       <p class="empty" id="empty" hidden>Eşleşen uygulama yok.</p>
+    </section>
+
+    <section id="news" hidden>
+      <div class="news-head">
+        <h1>Snowflake News</h1>
+        <p class="muted">Snowflake'te ve içindeki uygulamalarda ne yeni, ne değişti.</p>
+        <div class="chips" id="newsChips"></div>
+      </div>
+      <div class="news-feed" id="newsFeed"></div>
+      <p class="empty" id="newsEmpty" hidden>Burada henüz bir haber yok.</p>
+      <p class="muted small news-note" id="newsNote" hidden>Uygulamaların güncelleme tarihleri şu an alınamadı, biraz sonra tekrar dene.</p>
+      <button class="btn ghost news-more" id="newsMore" hidden>Daha fazla göster</button>
     </section>
 
     <section id="companies" hidden>
@@ -223,36 +288,46 @@
     </section>
 
     <section id="detail" class="app-panel" hidden>
-      <div class="detail-banner" id="dBanner">
-        <button class="btn ghost panel-back" id="dClose">← Geri</button>
-      </div>
-      <div class="detail-body">
-        <div class="detail-head">
-          <div class="icon big" id="dIcon"></div>
-          <div>
-            <h3 id="dName"></h3>
-            <p class="muted" id="dTagline"></p>
-            <p class="status-line" id="dStatus"></p>
+      <button class="btn ghost panel-back" id="dClose">← Geri</button>
+      <div class="detail-top">
+        <button class="detail-banner" id="dBanner" aria-label="Kapağı büyüt"></button>
+        <div class="detail-side">
+          <div class="detail-head">
+            <div class="icon" id="dIcon"></div>
+            <div>
+              <h3 id="dName"></h3>
+              <p class="status-line" id="dStatus"></p>
+            </div>
+          </div>
+          <p class="muted" id="dTagline"></p>
+          <div class="tags" id="dTags"></div>
+          <p class="price-line" id="dPrice" hidden><strong></strong> <span class="muted">Temsilî fiyat, oyun ücretsiz oynanır.</span></p>
+          <div class="detail-actions">
+            <button class="btn primary" id="dOpen">▶ Aç</button>
+            <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
+            <button class="btn ghost" id="dShare">Paylaş</button>
+            <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
+            <a class="btn ghost" id="dSource" target="_blank" rel="noopener" hidden>&lt;/&gt; Kaynak kod</a>
           </div>
         </div>
-        <div class="detail-actions">
-          <button class="btn primary" id="dOpen">▶ Aç</button>
-          <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
-          <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
-          <button class="btn ghost" id="dShare">Paylaş</button>
-          <a class="btn ghost" id="dSource" target="_blank" rel="noopener" hidden>&lt;/&gt; Kaynak kod</a>
+      </div>
+      <div class="detail-body">
+        <div class="detail-cols">
+          <div>
+            <p id="dDesc"></p>
+            <div class="gallery" id="dGallery"></div>
+            <div class="about" id="dAbout" hidden></div>
+            <ul class="features" id="dFeatures" hidden></ul>
+            <div class="controls" id="dControls" hidden></div>
+            <div class="devlog" id="dNews" hidden></div>
+          </div>
+          <aside>
+            <button class="company-card" id="dCompany" hidden></button>
+            <div class="facts" id="dFacts"></div>
+            <div class="whats-new" id="dCommit" hidden></div>
+            <p class="muted small" id="dUrl"></p>
+          </aside>
         </div>
-        <p class="price-line" id="dPrice" hidden><strong></strong> <span class="muted">Temsilî fiyat, oyun ücretsiz oynanır.</span></p>
-        <div class="gallery" id="dGallery"></div>
-        <p id="dDesc"></p>
-        <div class="about" id="dAbout" hidden></div>
-        <ul class="features" id="dFeatures" hidden></ul>
-        <div class="controls" id="dControls" hidden></div>
-        <button class="company-card" id="dCompany" hidden></button>
-        <div class="facts" id="dFacts"></div>
-        <div class="tags" id="dTags"></div>
-        <div class="whats-new" id="dCommit" hidden></div>
-        <p class="muted small" id="dUrl"></p>
         <div class="detail-related" id="dRelatedWrap" hidden>
           <h2 class="section-title">Bu kategoride başka</h2>
           <div class="fresh" id="dRelated"></div>
@@ -265,6 +340,13 @@
     <form class="settings-body" id="sForm" method="dialog">
       <button type="button" class="close" id="sClose" aria-label="Kapat">✕</button>
       <h3>Ayarlar</h3>
+      <label class="setting">
+        <input type="checkbox" id="sPill">
+        <span>
+          <strong>Uygulama içinde menü</strong>
+          <span class="muted small">Açılan uygulamanın köşesindeki Snowflake menüsü. Kapalıyken geri tuşuyla dönersin.</span>
+        </span>
+      </label>
       <label class="setting">
         <input type="checkbox" id="sAdult">
         <span>
@@ -289,6 +371,7 @@
 
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-pill" id="vPill">
+      <button class="pill-handle" id="vHandle" aria-label="Menüyü göster" title="Menüyü göster"></button>
       <button class="pill-main" id="vMenuBtn" aria-haspopup="menu" aria-expanded="false" title="Menü · sürükleyerek köşeye taşı">
         <span class="viewer-title" id="vTitle"></span>
         <span class="pill-caret" aria-hidden="true">⌄</span>
@@ -302,6 +385,8 @@
         <button id="vInfo" role="menuitem">ⓘ Detaylar</button>
         <button id="vShare" role="menuitem">⤴ Paylaş</button>
         <a id="vTab" role="menuitem" target="_blank" rel="noopener">↗ Yeni sekmede aç</a>
+        <hr>
+        <button id="vHide" role="menuitem"><span>✕ Bu menüyü kaldır<small class="muted">Geri tuşuyla dönersin. Ayarlar'dan yeniden açılır.</small></span></button>
       </div>
     </div>
     <div class="viewer-stage">
@@ -336,6 +421,7 @@
 
   <script src="apps.js"></script>
   <script src="companies.js"></script>
+  <script src="news.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

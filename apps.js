@@ -51,29 +51,36 @@ const NIGHT = {
     story: 'Karakterlerini sen yaratırsın, geceyi onlar yazar. Booble akışında birbirlerine laf atar, şehirde karşılaşır, sonra kapıyı kapatıp mesajlaşmaya devam ederler. Ne kadar ileri gideceklerine sen karar verirsin; yazılan her şey yalnızca senin cihazında kalır.' },
   'carmenhub': { mood: 'Fısıltılar', tease: 'Carmen\'in hikâyeleri. Tek elinde kadeh, tek bölüm diye başlayıp sabaha kadar okuduğun türden.',
     story: 'Yastığa yaslan, ekranı kıs ve Carmen\'in gecelerine kaldığın yerden dön. Seni en çok etkileyen hikâyeleri favorilerine sakla, okuma geçmişinden yarım kalanı bul. Bütün karakterler kurgusal, bıraktıkları his değil.' },
-  'amor-stories': { mood: 'Fısıltılar', tease: 'İki karakter yaz, aralarına gerilim koy ve geri çekil. "Yazıyor…" beklerken nefesini tutacaksın.' },
+  'amor-stories': { mood: 'Fısıltılar', tease: 'İki karakter yaz, aralarına gerilim koy ve geri çekil. "Yazıyor…" beklerken nefesini tutacaksın.',
+    story: 'Karakterlerine yüz, huy ve sır ver, sonra onları aynı sohbette baş başa bırak. Yazışmalar, hikâyeler ve Monia bölümleri tek yerde durur; kimin önce yazacağına sen karar verirsin.' },
   'lara-stories': { mood: 'Fısıltılar', tease: 'Aklından geçip de kimseye söylemediğin sahneyi buraya yaz. Sayfa kızarmaz.',
     story: 'Kimsenin okumayacağını bildiğinde kelimeler daha cesur olur. İster düz yazı, ister iki karakterin gece yarısı mesajlaşması: yaz, oku, yedekle.' },
-  'teyzem': { mood: 'Fısıltılar', tease: 'Yabancıların itirafları. Bazıları yanaklarını ısıtır, bazıları seninkine fazla benzer.' },
-  'carmen-articles': { mood: 'Fısıltılar', tease: 'Arzunun da bir mantığı var. Çekim, güç ve bakış üzerine oynanabilir deneyler.' },
+  'teyzem': { mood: 'Fısıltılar', tease: 'Yabancıların itirafları. Bazıları yanaklarını ısıtır, bazıları seninkine fazla benzer.',
+    story: 'Kısa kısa oku, etiketlerle ara, merak ettiğine geri dön. Kendi hikâyen birikmişse "Hikâye ekle" bir tık uzağında.' },
+  'carmen-articles': { mood: 'Fısıltılar', tease: 'Arzunun da bir mantığı var. Çekim, güç ve bakış üzerine oynanabilir deneyler.',
+    story: 'Önce tahminini yap, sonra deneyi oyna, en son nedenini oku. İlgi paraya dönünce ne olur, bakan ile bakılan yer değiştirirse ne değişir? Cevaplar kısa, tartışması uzun sürer.' },
   'amor': { mood: 'Yakınlaşma', tease: 'Kaydır, dur, geri dön. Birinin bakışı sende kaldıysa ilk mesajı sen yaz.',
     story: 'İster hesap aç, ister ziyaretçi olarak süzül içeri. Akışta dolaş, eşleş, sohbeti geceye uzat. Hesabın cihazından dışarı çıkmaz, coinler sanaldır; geriye yalnızca merak ve bir sonraki mesaj kalır.' },
   'gracie': { mood: 'Yakınlaşma', tease: 'Bir gülümsemeyle başlar. Nerede biteceği, ne kadar cesur flört ettiğine bağlı.',
     story: 'Akışta gözün takılır, profile girer, eşleşir ve yazarsın. Hediyeler, bahşişler, aramalar: flörtün bütün oyunu burada, ödemeler ise tamamen simülasyon. Türkçe, İngilizce ya da Fransızca, baştan çıkarmanın dilini sen seç.' },
-  'bouquet': { mood: 'Yakınlaşma', tease: 'Önce çiçek, sonra sohbet, sonra gece. Sırayı bozmak da serbest.' },
+  'bouquet': { mood: 'Yakınlaşma', tease: 'Önce çiçek, sonra sohbet, sonra gece. Sırayı bozmak da serbest.',
+    story: 'Ziyaretçi olarak gir ya da hesap aç, akışta dolaş ve gözüne takılana yaz. Hesabın yalnızca cihazında saklanır, coinler sanaldır; buketi kime uzatacağın sana kalmış.' },
   'valeria': { mood: 'Yakınlaşma', tease: 'Mühürlü mektuplar, iki taç ve sarayda yasak bir özlem. Mumu söndürmeden cevap yaz.',
     story: 'Fransa ile İngiltere arasında, kelimelerin dokunmaktan tehlikeli olduğu bir çağ. Herald\'dan saray dedikodularını oku, haritada diyar diyar gez, mektubunu yaz ve cevabı bekle. En güzelleri kütüphanende, kilit altında durur.' },
   'carmens-stream': { mood: 'Oyunlar', tease: 'Işıklar kısık, yayın açık, sohbet alev almış. Carmen kameraya bakınca herkes susar.',
     story: 'Kamera açık, ışık loş, izleyiciler sabırsız. Sohbeti kızıştır, hediyeleri ve elmasları topla, seviye atla ve Carmen\'in yayınını gecenin en çok izleneni yap. Telefonunu yan çevir, tam ekran oyna.' },
-  'emilys-subjects': { mood: 'Oyunlar', tease: 'İçlerinde en açık sözlüsü. Örtük anlatım arıyorsan başka kapıyı çal; tüm karakterler yetişkin.' },
+  'emilys-subjects': { mood: 'Oyunlar', tease: 'İçlerinde en açık sözlüsü. Örtük anlatım arıyorsan başka kapıyı çal; tüm karakterler yetişkin.',
+    story: 'Kart seçmeli bir strateji oyunu: karşındakinin neden hoşlandığını çöz, doğru hamleyi oyna, dayanıklılığını günün sonuna sakla. Üç bölüm ve birden fazla son var; İngilizce ve İspanyolca oynanır.' },
   'non-stop': { mood: 'Oyunlar', tease: 'Nabzın yükselsin, parmakların hızlansın. Durursan kaybedersin.',
     story: 'Sayılar, kelimeler, diziler ve kartlar: her modun kendi karakteri, her karakterin kendi temposu var. Kısa bir tur diye başla, günlük görevi bitir, başarımları topla. Hızlı yazma ve tıklama yarışında ise tek rakibin kendi rekorun.' },
-  'moderate': { mood: 'Oyunlar', tease: 'Ateşi biraz kısmak için küçük, sıcak oyunlar. Aralar da geceye dahil.' },
+  'moderate': { mood: 'Oyunlar', tease: 'Ateşi biraz kısmak için küçük, sıcak oyunlar. Aralar da geceye dahil.',
+    story: 'Weita\'da turuncuyu dengede tut, Aeya\'da üç kazı hakkınla maden ara, Presia\'da sıvıyı sıkıştır, Water Simulation\'da suyun akışını izle. Turlar kısa, "bir tane daha" demesi kolay.' },
   'avasudoku': { mood: 'Oyunlar', tease: 'Uyku tutmayan gecelere sakin bir bulmaca ve bir fincan kahve.',
     story: 'Zorluğu sen seç, ilk rakamı yerleştir, gerisi kendiliğinden gelsin. Yıldız topladıkça Ava\'nın arkadaşları da sana eşlik eder. Takıldığında ipucu al ya da kahve molası ver; bu masada kimse saate bakmaz.' },
   'carmerine': { mood: 'Dokunuş', tease: 'Buharı tüten bir banyo, ılık yağ, acelesi olmayan eller. Gözlerini kapat, gerisini ona bırak.',
     story: 'Dükkânın kapısını kapat, müziği aç, suyun ısınmasını bekle. Kitapçıklardan bu geceki seansını seç, omuzlarındaki günü yavaşça bırak. Burada kimse acele etmez, geçmişin de bir sonraki seansa yol gösterir.' },
-  'nataruhub': { mood: 'Dokunuş', tease: 'Haz öğrenilen bir şeydir. Bedenini utanmadan, kendi hızında tanı.' },
+  'nataruhub': { mood: 'Dokunuş', tease: 'Haz öğrenilen bir şeydir. Bedenini utanmadan, kendi hızında tanı.',
+    story: 'Duyular, temeller ve sağlık üzerine açık, sade anlatımlar. Keşfet\'te gez, bir seansa katıl, işine yarayanı favorilerine ekle. Bilgilerin cihazında kalır, kimseye hesap vermezsin.' },
   'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.',
     story: 'Ona bir isim, bir yaş ve bir hikâye ver, sonra ışığın altında yürüyüşünü izle. Kararsız kaldığında "Rastgele" seni hiç düşünmediğin biriyle tanıştırır. Beğendiğin anın resmini al, karakterini GLB olarak indir ya da dosyada sakla.' },
   'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.',
@@ -82,7 +89,8 @@ const NIGHT = {
     story: 'İlk galerinin sakura çiçekleri altındaki kardeşi. "Bana bir anı göster" de, gerisini tesadüfe bırak. Yeni fotoğrafları telefonundan doğrudan paylaşarak ekleyebilirsin.' },
   'lara-stalker': { mood: 'Atölye', tease: 'Takip listeni düzenle, notlarını kendine sakla.',
     story: 'Sosyal medya hesaplarını platforma, kategoriye ve etikete göre düzenle, yanlarına kendi notunu düş. Instagram listeni toplu ekleyebilirsin, çevrimdışı da çalışır.' },
-  'yumis': { mood: 'Atölye', tease: 'Üç rastgele kelime, bir kıvılcım. Fikrin nereye gideceğine sen karar ver.' }
+  'yumis': { mood: 'Atölye', tease: 'Üç rastgele kelime, bir kıvılcım. Fikrin nereye gideceğine sen karar ver.',
+    story: 'Sıfat, isim, zarf ve fiil kümelerinden kaç kelime istediğini seç, "Fikir Üret"e bas. Çıkan dizilimi değiştir, kendi kelimelerini ekle, tutanı not al. Bir hikâyenin ilk cümlesi çoğu zaman böyle bulunur.' }
 };
 
 // Madam page: the Madam family, MyMini and every language app, grouped in sections (add new ones here as well)
@@ -99,8 +107,8 @@ const MADAM = {
 // Games shown first in the game store and on the home page, in this order; the first one gets the large panel
 const GAME_PICKS = ['fairy-passions', 'corvane-turkiye-roads', 'wynox', 'starnova'];
 
-// Home page: screenshots in the introduction, then one promo panel per page (colors: background [from, to])
-const INTRO_SHOTS = ['nihongo', 'madam', 'puki-art'];
+// Home page: covers in the introduction (the first one is large), then one promo panel per page (colors: background [from, to])
+const INTRO_SHOTS = ['madam', 'wynox', 'mona-academy'];
 const PROMOS = [
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
@@ -117,7 +125,7 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Galeri', 'Albüm', 'Anılar'],
     icon: `${BASE}/lara-gallery/icons/icon-512.png`,
-    shots: ['shots/lara-gallery.jpg'],
+    shots: ['shots/lara-gallery-cover.jpg', 'shots/lara-gallery.jpg'],
     emoji: '📸',
     colors: ['#f6efe6', '#c2410c'],
     featured: true,
@@ -132,7 +140,7 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Galeri', 'Albüm', 'Sakura'],
     icon: `${BASE}/lara-gallery-2/icons/icon-512.png`,
-    shots: ['shots/lara-gallery-2.jpg'],
+    shots: ['shots/lara-gallery-2-cover.jpg', 'shots/lara-gallery-2.jpg'],
     emoji: '🌸',
     colors: ['#fff5f8', '#d6336c'],
     lang: 'Türkçe',
@@ -147,7 +155,7 @@ const APPS = [
     category: 'Hikâye',
     tags: ['Yazı', 'Karakter', 'Mesajlaşma'],
     icon: `${BASE}/amor-stories/icons/icon-512.png`,
-    shots: ['shots/amor-stories.jpg', 'shots/amor-stories-2.jpg'],
+    shots: ['shots/amor-stories-cover.jpg', 'shots/amor-stories.jpg', 'shots/amor-stories-2.jpg'],
     emoji: '📖',
     colors: ['#7b5cff', '#ec4899'],
     adult: true
@@ -219,7 +227,7 @@ const APPS = [
     category: 'Oyun',
     tags: ['Canlı yayın', 'Carmen', '18+'],
     icon: `${BASE}/carmens-stream/icon.svg`,
-    shots: ['shots/carmens-stream.jpg'],
+    shots: ['shots/carmens-stream-cover.jpg', 'shots/carmens-stream.jpg'],
     emoji: '📺',
     colors: ['#0d0f13', '#a65ebb'],
     adult: true
@@ -233,7 +241,7 @@ const APPS = [
     category: 'Hikâye',
     tags: ['Makale', 'Deney', 'Carmen'],
     icon: `${BASE}/carmen-articles/icons/icon-512.png`,
-    shots: ['shots/carmen-articles.jpg'],
+    shots: ['shots/carmen-articles-cover.jpg', 'shots/carmen-articles.jpg'],
     emoji: '📰',
     colors: ['#f6edf9', '#a65ebb'],
     adult: true
@@ -262,7 +270,7 @@ const APPS = [
     category: 'Hikâye',
     tags: ['İtiraf', 'Okuma', '18+'],
     icon: `${BASE}/teyzem_com/icon.svg`,
-    shots: ['shots/teyzem.jpg'],
+    shots: ['shots/teyzem-cover.jpg', 'shots/teyzem.jpg'],
     emoji: '🧚',
     colors: ['#7c3aed', '#faf7f2'],
     adult: true
@@ -276,7 +284,7 @@ const APPS = [
     category: 'Oyun',
     tags: ['Mini oyun', 'Rahatlatıcı', 'Cozy'],
     icon: `${BASE}/moderate/icons/icon-512.png`,
-    shots: ['shots/moderate.jpg', 'shots/moderate-2.jpg'],
+    shots: ['shots/moderate-cover.jpg', 'shots/moderate.jpg', 'shots/moderate-2.jpg'],
     emoji: '🎮',
     colors: ['#f28c38', '#fff7ee'],
     featured: true,
@@ -291,7 +299,7 @@ const APPS = [
     category: 'Sosyal',
     tags: ['Tanışma', 'Sohbet', 'Akış'],
     icon: `${BASE}/bouquet/icons/icon.svg`,
-    shots: ['shots/bouquet.jpg'],
+    shots: ['shots/bouquet-cover.jpg', 'shots/bouquet.jpg'],
     emoji: '💐',
     colors: ['#7b5cff', '#ffffff'],
     adult: true
@@ -305,7 +313,7 @@ const APPS = [
     category: 'Oyun',
     tags: ['Seans', 'Rahatlatıcı', '18+'],
     icon: `${BASE}/carmerine/icon.svg`,
-    shots: ['shots/carmerine.jpg'],
+    shots: ['shots/carmerine-cover.jpg', 'shots/carmerine.jpg'],
     emoji: '🛁',
     colors: ['#f6ecdf', '#c2410c'],
     adult: true
@@ -319,7 +327,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Sahne', 'Animasyon', 'Tasarım'],
     icon: `${BASE}/amor-director/icons/icon-192.png`,
-    shots: ['shots/amor-director.jpg'],
+    shots: ['shots/amor-director-cover.jpg', 'shots/amor-director.jpg'],
     emoji: '🎬',
     colors: ['#7b5cff', '#ec4899']
   },
@@ -347,7 +355,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Fikir', 'Kelime', 'Not'],
     icon: `${BASE}/yumis/icon.svg`,
-    shots: ['shots/yumis.jpg'],
+    shots: ['shots/yumis-cover.jpg', 'shots/yumis.jpg'],
     emoji: '🌸',
     colors: ['#f7c6d4', '#e4789a'],
     adult: true
@@ -362,7 +370,7 @@ const APPS = [
     price: 4.99,
     tags: ['Piksel sanatı', 'Fotoğraf', 'Palet'],
     icon: `${BASE}/aleina/icons/icon-512.png`,
-    shots: ['shots/aleina.jpg'],
+    shots: ['shots/aleina-cover.jpg', 'shots/aleina.jpg'],
     emoji: '🎨',
     colors: ['#14211e', '#c2255c']
   },
@@ -376,7 +384,7 @@ const APPS = [
     price: 4.99,
     tags: ['Piksel sanatı', 'Sprite', 'Katman'],
     icon: `${BASE}/puki-art/icons/icon-192.png`,
-    shots: ['shots/puki-art.jpg'],
+    shots: ['shots/puki-art-cover.jpg', 'shots/puki-art.jpg'],
     emoji: '🎀',
     colors: ['#ff6fa5', '#ffe4ef']
   },
@@ -390,7 +398,7 @@ const APPS = [
     price: 9.99,
     tags: ['Logo', 'Arayüz', 'Degrade'],
     icon: `${BASE}/gracie-designer/icons/icon-192.png`,
-    shots: ['shots/gracie-designer.jpg'],
+    shots: ['shots/gracie-designer-cover.jpg', 'shots/gracie-designer.jpg'],
     emoji: '🎨',
     colors: ['#00aff0', '#2563eb']
   },
@@ -403,7 +411,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Karakter', 'Prompt', 'Portre'],
     icon: `${BASE}/gracie-creator/icons/icon-192.png`,
-    shots: ['shots/gracie-creator.jpg'],
+    shots: ['shots/gracie-creator-cover.jpg', 'shots/gracie-creator.jpg'],
     emoji: '🎬',
     colors: ['#00aff0', '#6366f1']
   },
@@ -416,7 +424,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Video', 'Kurgu', 'Çevrimdışı'],
     icon: `${CANVO}/sanem-studio/icons/icon-512.png`,
-    shots: ['shots/sanem-studio.jpg', 'shots/sanem-studio-2.jpg'],
+    shots: ['shots/sanem-studio-cover.jpg', 'shots/sanem-studio.jpg', 'shots/sanem-studio-2.jpg'],
     emoji: '🎞️',
     colors: ['#15181b', '#f5b83d'],
     features: ['Katman, video ve ses satırlı zaman çizelgesi', 'Erimeden glitch\'e 12 geçiş', 'Hazır yazı stilleri, giriş ve çıkış animasyonları', '0,25x ile 4x arası hız, kırpma ve renk ayarı', '720p, 1080p ve 1440p, 60 fps\'e kadar dışa aktarma'],
@@ -432,7 +440,7 @@ const APPS = [
     category: 'Araçlar',
     tags: ['Fotoğraf', 'Pinterest', 'GitHub'],
     icon: `${BASE}/amor-searcher/icon.svg`,
-    shots: ['shots/amor-searcher.jpg'],
+    shots: ['shots/amor-searcher-cover.jpg', 'shots/amor-searcher.jpg'],
     emoji: '🔎',
     colors: ['#16121a', '#7b5cff']
   },
@@ -446,7 +454,7 @@ const APPS = [
     price: 4.99,
     tags: ['Yayın', 'Sohbet', 'OBS'],
     icon: `${BASE}/chat-simulator/icons/icon-192.png`,
-    shots: ['shots/chat-simulator.jpg'],
+    shots: ['shots/chat-simulator-cover.jpg', 'shots/chat-simulator.jpg'],
     emoji: '💬',
     colors: ['#0e0e10', '#9146ff']
   },
@@ -458,7 +466,7 @@ const APPS = [
     description: 'Tarık Hurma\'nın yazılım ve yapay zekâ portföyü. Kurgusal dünyalar ve oyunlar, Gracie ekosistemi, yapay zekâ projeleri, uygulamalar, araştırmalar ve blog yazıları. İki dilli (TR/EN), açık ve koyu tema desteği.',
     category: 'Yaratıcı',
     tags: ['Portföy', 'Yazılım', 'Yapay zekâ'],
-    shots: ['shots/tarikhurmaportfolio.jpg'],
+    shots: ['shots/tarikhurmaportfolio-cover.jpg', 'shots/tarikhurmaportfolio.jpg'],
     emoji: '🌸',
     colors: ['#e36fa0', '#f0b429'],
     featured: true
@@ -472,7 +480,7 @@ const APPS = [
     category: 'Bulmaca',
     tags: ['Sudoku', 'Karakter', 'Cozy'],
     icon: `${BASE}/avasudoku/icon-192.png`,
-    shots: ['shots/avasudoku.jpg'],
+    shots: ['shots/avasudoku-cover.jpg', 'shots/avasudoku.jpg'],
     emoji: '☕',
     colors: ['#1f1712', '#c08457'],
     featured: true,
@@ -487,7 +495,7 @@ const APPS = [
     category: 'Bulmaca',
     tags: ['Sudoku', 'Çevrimdışı', 'Seviyeler'],
     icon: `${CANVO}/sudoku/icon.svg`,
-    shots: ['shots/sudoku.jpg'],
+    shots: ['shots/sudoku-cover.jpg', 'shots/sudoku.jpg'],
     emoji: '🔢',
     colors: ['#4f46e5', '#818cf8']
   },
@@ -500,7 +508,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Matematik', 'Ders', 'Grafik'],
     icon: `${CANVO}/madam/icons/icon.svg`,
-    shots: ['shots/madam.jpg'],
+    shots: ['shots/madam-cover.jpg', 'shots/madam.jpg'],
     emoji: '📐',
     colors: ['#00aff0', '#2563eb'],
     featured: true
@@ -514,7 +522,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Fizik', 'Ders', 'Vektör'],
     icon: `${CANVO}/madam-physics/icons/icon.svg`,
-    shots: ['shots/madam-physics.jpg'],
+    shots: ['shots/madam-physics-cover.jpg', 'shots/madam-physics.jpg'],
     emoji: '🧲',
     colors: ['#00aff0', '#0ea5e9']
   },
@@ -527,7 +535,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Bilgisayar', 'Ders', 'Mantık'],
     icon: `${CANVO}/madam-computer/icons/icon.svg`,
-    shots: ['shots/madam-computer.jpg'],
+    shots: ['shots/madam-computer-cover.jpg', 'shots/madam-computer.jpg'],
     emoji: '💻',
     colors: ['#00aff0', '#6366f1']
   },
@@ -540,7 +548,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Elektrik', 'Ders', 'Devre'],
     icon: `${CANVO}/madam-electric/icons/icon.svg`,
-    shots: ['shots/madam-electric.jpg'],
+    shots: ['shots/madam-electric-cover.jpg', 'shots/madam-electric.jpg'],
     emoji: '⚡',
     colors: ['#00aff0', '#facc15']
   },
@@ -554,7 +562,7 @@ const APPS = [
     price: 9.99,
     tags: ['Devre', 'Mantık kapıları', 'Atölye'],
     icon: `${CANVO}/mymini/icons/icon.svg`,
-    shots: ['shots/mymini.jpg'],
+    shots: ['shots/mymini-cover.jpg', 'shots/mymini.jpg'],
     emoji: '🔌',
     colors: ['#00aff0', '#14b8a6']
   },
@@ -567,7 +575,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Yapay zekâ', 'Sinir ağı', 'Etkileşimli'],
     icon: `${CANVO}/wicofia/icon.svg`,
-    shots: ['shots/wicofia.jpg'],
+    shots: ['shots/wicofia-cover.jpg', 'shots/wicofia.jpg'],
     emoji: '🤖',
     colors: ['#f9f9f7', '#6366f1'],
     featured: true
@@ -581,7 +589,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Ansiklopedi', 'Tarih', 'Makale'],
     icon: `${CANVO}/mona-academy/icons/icon.svg`,
-    shots: ['shots/mona-academy.jpg'],
+    shots: ['shots/mona-academy-cover.jpg', 'shots/mona-academy.jpg'],
     emoji: '📚',
     colors: ['#14307a', '#c8102e'],
     featured: true
@@ -596,7 +604,7 @@ const APPS = [
     price: 9.99,
     tags: ['Fransızca', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madame-fran-ais/icons/icon.svg`,
-    shots: ['shots/madame-francaise.jpg'],
+    shots: ['shots/madame-francaise-cover.jpg', 'shots/madame-francaise.jpg'],
     emoji: '🇫🇷',
     colors: ['#14307a', '#ef4444']
   },
@@ -610,7 +618,7 @@ const APPS = [
     price: 6.99,
     tags: ['İngilizce', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madam-english/icons/icon.svg`,
-    shots: ['shots/madam-english.jpg'],
+    shots: ['shots/madam-english-cover.jpg', 'shots/madam-english.jpg'],
     emoji: '🇬🇧',
     colors: ['#012169', '#c8102e']
   },
@@ -624,7 +632,7 @@ const APPS = [
     price: 6.99,
     tags: ['İskoç Galcesi', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madam-alba/icons/icon.svg`,
-    shots: ['shots/madam-alba.jpg'],
+    shots: ['shots/madam-alba-cover.jpg', 'shots/madam-alba.jpg'],
     emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
     colors: ['#1d3a33', '#c98a24']
   },
@@ -638,7 +646,7 @@ const APPS = [
     price: 9.99,
     tags: ['Arapça', 'Kelime', 'Sınav'],
     icon: `${CANVO}/madame-arabia/icons/icon.svg`,
-    shots: ['shots/madame-arabia.jpg'],
+    shots: ['shots/madame-arabia-cover.jpg', 'shots/madame-arabia.jpg'],
     emoji: '🌙',
     colors: ['#3d2384', '#a78bfa']
   },
@@ -652,7 +660,7 @@ const APPS = [
     price: 6.99,
     tags: ['Azerbaycanca', 'Kelime', 'Sınav'],
     icon: `${CANVO}/can-azerbaycan/icons/icon.svg`,
-    shots: ['shots/can-azerbaycan.jpg'],
+    shots: ['shots/can-azerbaycan-cover.jpg', 'shots/can-azerbaycan.jpg'],
     emoji: '🇦🇿',
     colors: ['#0d4f63', '#00b5e2']
   },
@@ -666,7 +674,7 @@ const APPS = [
     price: 6.99,
     tags: ['Kazakça', 'Kelime', 'Sınav'],
     icon: `${CANVO}/can-kazakca/icons/icon.svg`,
-    shots: ['shots/can-kazakca.jpg'],
+    shots: ['shots/can-kazakca-cover.jpg', 'shots/can-kazakca.jpg'],
     emoji: '🇰🇿',
     colors: ['#0b5d7a', '#facc15']
   },
@@ -680,7 +688,7 @@ const APPS = [
     price: 7.99,
     tags: ['Osmanlıca', 'Elifbâ', 'İmlâ'],
     icon: `${CANVO}/ottoman/icons/icon.svg`,
-    shots: ['shots/ottoman.jpg'],
+    shots: ['shots/ottoman-cover.jpg', 'shots/ottoman.jpg'],
     emoji: '🕌',
     colors: ['#0f4c5c', '#b8860b']
   },
@@ -693,7 +701,7 @@ const APPS = [
     category: 'Edina',
     tags: ['Dünya', 'Harita', 'Notlar'],
     icon: `${BASE}/leiden/icons/icon-192.png`,
-    shots: ['shots/leiden.jpg'],
+    shots: ['shots/leiden-cover.jpg', 'shots/leiden.jpg'],
     emoji: '🗺️',
     colors: ['#1d1458', '#6d5dfc']
   },
@@ -706,7 +714,7 @@ const APPS = [
     category: 'Edina',
     tags: ['Akademi', 'Makale', 'Gazete'],
     icon: `${BASE}/cabinetdedina/icons/icon.svg`,
-    shots: ['shots/cabinetdedina.jpg'],
+    shots: ['shots/cabinetdedina-cover.jpg', 'shots/cabinetdedina.jpg'],
     emoji: '❦',
     colors: ['#3a2418', '#c9a66b']
   },
@@ -719,7 +727,7 @@ const APPS = [
     category: 'Edina',
     tags: ['Kayıt', 'Kanal', 'Kitapçık'],
     icon: `${BASE}/busenaapp/icons/icon.svg`,
-    shots: ['shots/busenaapp.jpg'],
+    shots: ['shots/busenaapp-cover.jpg', 'shots/busenaapp.jpg'],
     emoji: '📜',
     colors: ['#7a2e3f', '#f5ece4']
   },
@@ -732,7 +740,7 @@ const APPS = [
     category: 'Edina',
     tags: ['Bayrak', 'Tasarım', 'SVG'],
     icon: `${BASE}/katerina/icons/icon-512.png`,
-    shots: ['shots/katerina.jpg'],
+    shots: ['shots/katerina-cover.jpg', 'shots/katerina.jpg'],
     emoji: '🚩',
     colors: ['#1d1458', '#c9a66b']
   },
@@ -744,7 +752,7 @@ const APPS = [
     description: 'Emojileri ara, tıklayarak panoya kopyala. Shift+tık ile dizi oluştur, sağ tık ile favorilere ekle.',
     category: 'Araçlar',
     tags: ['Emoji', 'Kopyala', 'Pano'],
-    shots: ['shots/emogies.jpg'],
+    shots: ['shots/emogies-cover.jpg', 'shots/emogies.jpg'],
     emoji: '😀',
     colors: ['#facc15', '#f97316']
   },
@@ -758,7 +766,7 @@ const APPS = [
     price: 3.99,
     tags: ['Not', 'El yazısı', 'PDF'],
     icon: `${CANVO}/madam-notes/icons/icon.svg`,
-    shots: ['shots/madam-notes.jpg', 'shots/madam-notes-2.jpg'],
+    shots: ['shots/madam-notes-cover.jpg', 'shots/madam-notes.jpg', 'shots/madam-notes-2.jpg'],
     emoji: '📝',
     colors: ['#00aff0', '#0369a1'],
     features: ['El yazısını düzgün metne çevirme', 'Kendi yazını öğretme', 'Çizgili, kareli ve düz kâğıt', 'PDF ve TXT olarak indirme', 'Yedek alma ve geri yükleme'],
@@ -774,7 +782,7 @@ const APPS = [
     category: 'Araçlar',
     tags: ['Windows', 'İndirme', 'Günlük'],
     icon: `${BASE}/victoria/icons/icon.svg`,
-    shots: ['shots/victoria.jpg', 'shots/victoria-2.jpg'],
+    shots: ['shots/victoria-cover.jpg', 'shots/victoria.jpg', 'shots/victoria-2.jpg'],
     emoji: '🌿',
     colors: ['#12291f', '#dcb765']
   },
@@ -787,7 +795,7 @@ const APPS = [
     category: 'Müzik',
     tags: ['Müzik', 'Çalma listesi', 'Favoriler'],
     icon: `${BASE}/lavanta/icon.svg`,
-    shots: ['shots/lavanta.jpg'],
+    shots: ['shots/lavanta-cover.jpg', 'shots/lavanta.jpg'],
     emoji: '🪻',
     colors: ['#f6f0fc', '#8b5cf6']
   },
@@ -801,7 +809,7 @@ const APPS = [
     price: 14.99,
     tags: ['Müzik üretimi', 'Beat', 'Piano roll'],
     icon: `${BASE}/ashstudio/icons/icon.svg`,
-    shots: ['shots/ashstudio.jpg'],
+    shots: ['shots/ashstudio-cover.jpg', 'shots/ashstudio.jpg'],
     emoji: '🎹',
     colors: ['#8b5cf6', '#f3eefe']
   },
@@ -814,7 +822,7 @@ const APPS = [
     category: 'Sağlık',
     tags: ['Beslenme', 'Su', 'İlaç'],
     icon: `${BASE}/sucira/icons/icon.svg`,
-    shots: ['shots/sucira.jpg'],
+    shots: ['shots/sucira-cover.jpg', 'shots/sucira.jpg'],
     emoji: '🥗',
     colors: ['#f4faf6', '#16a34a']
   },
@@ -871,7 +879,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Karakter', 'Piksel', 'Tasarım'],
     icon: `${CANVO}/swalera-studio/icons/icon-512.png`,
-    shots: ['shots/swalera-studio.jpg'],
+    shots: ['shots/swalera-studio-cover.jpg', 'shots/swalera-studio.jpg'],
     emoji: '🧑‍🎨',
     colors: ['#14141e', '#f26a21']
   },
@@ -928,7 +936,7 @@ const APPS = [
     price: 9.99,
     tags: ['Japonca', 'Kana', 'Kanji'],
     icon: `${CANVO}/nihongo/icons/icon-512.png`,
-    shots: ['shots/nihongo.jpg'],
+    shots: ['shots/nihongo-cover.jpg', 'shots/nihongo.jpg'],
     emoji: '🌸',
     colors: ['#fdf5f6', '#f7d6df']
   },
@@ -942,7 +950,7 @@ const APPS = [
     price: 9.99,
     tags: ['Çince', 'Pinyin', 'HSK'],
     icon: `${CANVO}/chinese/icons/icon-512.png`,
-    shots: ['shots/chinese.jpg'],
+    shots: ['shots/chinese-cover.jpg', 'shots/chinese.jpg'],
     emoji: '🏮',
     colors: ['#9e1b17', '#f8f1e3']
   },
@@ -955,7 +963,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Matematik', 'Laboratuvar', 'Sınav'],
     icon: `${CANVO}/hypatia-academy/icons/icon-512.png`,
-    shots: ['shots/hypatia-academy.jpg'],
+    shots: ['shots/hypatia-academy-cover.jpg', 'shots/hypatia-academy.jpg'],
     emoji: '🏺',
     colors: ['#7b1e2e', '#ffffff']
   },
@@ -968,7 +976,7 @@ const APPS = [
     category: 'Eğitim',
     tags: ['Kur\'an', 'Elifbâ', 'Tecvid'],
     icon: `${CANVO}/medina-academy/icons/icon-512.png`,
-    shots: ['shots/medina-academy.jpg'],
+    shots: ['shots/medina-academy-cover.jpg', 'shots/medina-academy.jpg'],
     emoji: '🕌',
     colors: ['#3b2470', '#fcfbff']
   },
@@ -980,7 +988,7 @@ const APPS = [
     description: 'Kısa süreli hafıza ve refleks oyunu. Sayılar, ters sayılar, kelimeler, dizi, kart eşleştirme, günlük görev, hızlı yazma ve tıklama yarışı modları; her modun kendi karakteri, yerel hesaplar, başarımlar ve tema seçimi.',
     category: 'Oyun',
     tags: ['Hafıza', 'Refleks', 'Beyin'],
-    shots: ['shots/non-stop.jpg'],
+    shots: ['shots/non-stop-cover.jpg', 'shots/non-stop.jpg'],
     emoji: '⚡',
     colors: ['#14141e', '#d4af37'],
     adult: true
@@ -1336,7 +1344,7 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Hikâye', 'Yazı', 'Mesajlaşma'],
     icon: `${BASE}/lara-stories/icons/icon-512.png`,
-    shots: ['shots/lara-stories.jpg'],
+    shots: ['shots/lara-stories-cover.jpg', 'shots/lara-stories.jpg'],
     emoji: '📝',
     colors: ['#0e0c0d', '#ec4899'],
     adult: true
@@ -1350,7 +1358,7 @@ const APPS = [
     category: 'Lara Application',
     tags: ['Sosyal medya', 'Instagram', 'Çevrimdışı'],
     icon: `${BASE}/lara-stalker/icons/icon-512.png`,
-    shots: ['shots/lara-stalker.jpg'],
+    shots: ['shots/lara-stalker-cover.jpg', 'shots/lara-stalker.jpg'],
     emoji: '👁️',
     colors: ['#14121c', '#a78bfa'],
     adult: true
@@ -1363,7 +1371,7 @@ const APPS = [
     description: 'Açık yetişkin içerikli bir oyun; tüm karakterler yetişkindir (19+). İngilizce ve İspanyolca dil seçeneği.',
     category: 'Oyun',
     tags: ['Yetişkin', 'İngilizce', 'İspanyolca'],
-    shots: ['shots/emilys-subjects.jpg'],
+    shots: ['shots/emilys-subjects-cover.jpg', 'shots/emilys-subjects.jpg'],
     emoji: '💗',
     colors: ['#1c0f22', '#ff5fa2'],
     adult: true
@@ -1377,7 +1385,7 @@ const APPS = [
     category: 'Sağlık',
     tags: ['Cinsel sağlık', 'Seans', '18+'],
     icon: `${BASE}/nataruhub/icons/icon-512.png`,
-    shots: ['shots/nataruhub.jpg'],
+    shots: ['shots/nataruhub-cover.jpg', 'shots/nataruhub.jpg'],
     emoji: '🌙',
     colors: ['#140c14', '#ec5f86'],
     adult: true
@@ -1390,7 +1398,7 @@ const APPS = [
     description: 'GLB, FBX ve OBJ modellerini sürükleyip bırakarak aç, tel kafes ve ızgara görünümüyle incele, düzenlemelerini geri al/yinele ve GLB olarak kaydet. Modeller listesiyle birden fazla dosya arasında geçiş yap.',
     category: 'Yaratıcı',
     tags: ['3D', 'GLB', 'Model'],
-    shots: ['shots/pacifica-studio.jpg'],
+    shots: ['shots/pacifica-studio-cover.jpg', 'shots/pacifica-studio.jpg'],
     emoji: '🧊',
     colors: ['#0c4a6e', '#22d3ee']
   },
@@ -1402,7 +1410,7 @@ const APPS = [
     description: 'Arduino Uno\'yu USB ile bağla, çipi tanı, karttaki firmware\'i oku ve .hex/.bin olarak indir. Seri monitör, I2C tarayıcı, hex görünümü ve kesme tablosu tahmini içerir; dersler çevrimdışı çalışır. USB özellikleri için masaüstü Chrome veya Edge gerekir.',
     category: 'Eğitim',
     tags: ['Arduino', 'Gömülü sistem', 'Seri monitör'],
-    shots: ['shots/tareque-embedded-systems.jpg'],
+    shots: ['shots/tareque-embedded-systems-cover.jpg', 'shots/tareque-embedded-systems.jpg'],
     emoji: '🔌',
     colors: ['#064e3b', '#10b981']
   },
@@ -1415,7 +1423,7 @@ const APPS = [
     category: 'Yaratıcı',
     tags: ['Masaüstü', 'Piksel', 'Çevrimdışı'],
     icon: `${BASE}/chloe/icons/icon-512.png`,
-    shots: ['shots/chloe.jpg'],
+    shots: ['shots/chloe-cover.jpg', 'shots/chloe.jpg'],
     emoji: '🌼',
     colors: ['#14213d', '#2b6cd4'],
     lang: 'Türkçe',
