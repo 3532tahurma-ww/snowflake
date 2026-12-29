@@ -263,6 +263,100 @@
       <p class="muted night-foot">18+ · Hikâye ve oyunlardaki karakterler kurgusal yetişkinlerdir. Kapatmak için Ayarlar'dan 18+ seçeneğini kaldır.</p>
     </section>
 
+    <section id="minerva" hidden>
+      <button class="btn ghost" data-goto="home">← Ana Sayfa</button>
+      <header class="mv-hero">
+        <div>
+          <p class="mv-name"><img src="https://3532tahurma-ww.github.io/minerva/icons/icon.svg" alt="" width="52" height="52">Minerva</p>
+          <h1>Aklındaki oyunu bu sekmede yap.</h1>
+          <p class="mv-lead">Minerva bir atölye: kodu yazdığın editör, karakteri çizdiğin tuval, bölümü kurduğun harita ve takıldığında açacağın dersler yan yana durur. Web uygulaması, 2D oyun ya da 3D sahne; kurulum da derleme de yok.</p>
+          <div class="actions">
+            <button class="btn primary" data-mv="#/yeni">Yeni proje başlat</button>
+            <button class="btn ghost" data-mv="#/ogren">Önce öğreneyim</button>
+          </div>
+        </div>
+        <button class="mv-shot" data-shot="shots/minerva.jpg"><img src="shots/minerva.jpg" width="1440" height="900" alt="Minerva atölyesi: solda dosyalar, ortada oyun kodu, sağda çalışan platform oyunu"></button>
+      </header>
+      <nav class="chips mv-jump" id="mvJump" aria-label="Bölümler"></nav>
+
+      <section class="mv-block" id="mvKinds" data-title="Ne yapabilirsin?">
+        <h2>Boş sayfayla başlamak zorunda değilsin</h2>
+        <p class="mv-lead">Dört proje türü ve 15 şablon var. Oyun ve uygulama şablonları çalışır hâlde açılır; sen değiştirerek ilerlersin.</p>
+        <div class="chips" id="mvKindTabs"></div>
+        <div class="mv-stage" id="mvKind" aria-live="polite"></div>
+      </section>
+
+      <section class="mv-block" data-title="Atölye">
+        <h2>Yaz, Ctrl + Enter, gör</h2>
+        <p class="mv-lead">Kod solda, sonuç sağda. Atölye yazarken yardım eder, hata çıkınca da seni yerine götürür.</p>
+        <dl class="mv-facts">
+          <div><dt>Öneriler</dt><dd>Motor komutlarını, kendi sınıflarını ve dosya adlarını yazarken önerir.</dd></div>
+          <div><dt>Canlı önizleme</dt><dd>“Canlı” açıkken sen yazdıkça sonuç yenilenir. Uygulamalarda telefon genişliğine de geçebilirsin.</dd></div>
+          <div><dt>Türkçe hata ipuçları</dt><dd>Konsoldaki satıra tıkla, editör oraya gitsin. Sık görülen hataların yanında ne yapman gerektiği yazar.</dd></div>
+          <div><dt>Kendiliğinden kayıt</dt><dd>Kaydet düğmesi aramazsın. Her açık dosyanın geri alma geçmişi de ayrıdır.</dd></div>
+          <div><dt>Projede arama</dt><dd>Bütün dosyalarda ara, açık dosyada bul ve değiştir, Ctrl + P ile dosyadan dosyaya geç.</dd></div>
+          <div><dt>Renk seçici</dt><dd>Koddaki renkler kendi renginde görünür. Üstündeyken Alt + C ile değiştir.</dd></div>
+        </dl>
+      </section>
+
+      <section class="mv-block" data-title="Editörler">
+        <h2>Görsel de ses de aynı yerden çıkar</h2>
+        <p class="mv-lead">Beş editör projenin türüne göre açılır. Sprite, harita, ses ve sahneyi kodda nasıl çağıracağın da yanında yazar.</p>
+        <div class="chips" id="mvEditorTabs"></div>
+        <div class="mv-stage" id="mvEditor" aria-live="polite"></div>
+      </section>
+
+      <section class="mv-block" data-title="Kodeks">
+        <h2>“Bu nasıl yapılıyor?” sorusunun 20 cevabı</h2>
+        <p class="mv-lead">Kodeks'teki her mekanik oynanabilir bir demodur. Ayarlarıyla oyna, adım adım açıklamasını ve sık yapılan hataları oku, sonra kodu atölyede aç. Birini seç, doğrudan oraya git.</p>
+        <div class="mv-lists five" id="mvMechanics"></div>
+      </section>
+
+      <section class="mv-block" data-title="Öğren">
+        <h2>Hiç kod yazmadıysan buradan başla</h2>
+        <p class="mv-lead">20 kısa ders. Önce birkaç cümle okursun, sonra görevi yazarsın; Denetle'ye basınca kodun gerçekten çalıştırılıp kontrol edilir. Takılırsan çözüm bir tık uzakta.</p>
+        <div class="mv-split">
+          <button class="mv-shot" data-shot="shots/minerva-ders.jpg"><img src="shots/minerva-ders.jpg" width="1440" height="900" loading="lazy" alt="Flexbox dersi: solda anlatım ve görev, sağda editör ve sonuç"></button>
+          <div class="mv-lists three" id="mvTracks"></div>
+        </div>
+      </section>
+
+      <section class="mv-block" data-title="Minerva Script">
+        <h2>Bu kadarı bir oyun</h2>
+        <div class="mv-split code">
+          <pre class="mv-code" tabindex="0" aria-label="Örnek oyun kodu"><code id="mvCode"></code></pre>
+          <div>
+            <p class="mv-lead">Minerva'nın kendi oyun motoru var. Bu kod, ok tuşlarıyla yürüyen ve ekranın kenarında duran bir karakter çizer.</p>
+            <p class="mv-lead">Motorun 130 komutu 18 konuda anlatılır: çarpışma, kamera, durum makinesi, yol bulma, parçacık, ses, kayıt, dokunmatik kontroller ve 3D. Her konunun denenebilir bir örneği vardır; editörde bir komutun üstünde F1'e basınca da açıklaması gelir.</p>
+            <button class="btn ghost" data-mv="#/script">Komutlara göz at</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mv-block" data-title="Yayınlama">
+        <h2>Bitince senindir</h2>
+        <dl class="mv-facts two">
+          <div><dt>Dışa aktar</dt><dd>Projen, GitHub Pages ve itch.io'ya yüklenmeye hazır bir ZIP olur. Yayınladığın sürüm çevrimdışı da açılır.</dd></div>
+          <div><dt>Oyununu getir</dt><dd>Tarayıcıda çalışan eski bir oyunun klasörünü seç, burada geliştirmeye devam et. Diskteki klasörün değişmez.</dd></div>
+          <div><dt>Projelerin sende kalır</dt><dd>Hiçbir sunucuya gönderilmez, tarayıcında saklanır. Tarayıcı verisini silersen onlar da silinir; arada bir “Yedek indir”e bas.</dd></div>
+          <div><dt>Bilmen gereken sınırlar</dt><dd>3D projeler dosyaya çift tıklayınca açılmaz, bir web sunucusu ister. İçe aktarırken sınır dosya başına 25 MB, toplam 250 MB.</dd></div>
+        </dl>
+      </section>
+
+      <section class="mv-block" data-title="Kısayollar">
+        <h2>Elin klavyedeyken</h2>
+        <dl class="mv-keys" id="mvKeys"></dl>
+      </section>
+
+      <div class="mv-end">
+        <h2>İlk projen birkaç tık uzakta.</h2>
+        <div class="actions">
+          <button class="btn primary" data-mv="">Minerva'yı aç</button>
+          <button class="btn ghost" id="mvDetail">Uygulama detayları</button>
+        </div>
+      </div>
+    </section>
+
     <section id="category" class="cat-panel" hidden>
       <div class="cat-hero">
         <button class="btn ghost cat-back" id="catBack">← Geri</button>
@@ -304,6 +398,7 @@
           <p class="price-line" id="dPrice" hidden><strong></strong> <span class="muted">Temsilî fiyat, oyun ücretsiz oynanır.</span></p>
           <div class="detail-actions">
             <button class="btn primary" id="dOpen">▶ Aç</button>
+            <button class="btn ghost" id="dPage" hidden></button>
             <button class="btn ghost fav-btn" id="dFav">☆ Favori</button>
             <button class="btn ghost" id="dShare">Paylaş</button>
             <a class="btn ghost" id="dTab" target="_blank" rel="noopener">↗ Yeni sekmede</a>
@@ -422,6 +517,7 @@
   <script src="apps.js"></script>
   <script src="companies.js"></script>
   <script src="news.js"></script>
+  <script src="minerva.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 // Snowflake app catalog — add new apps to this list.
 // Fields: id, name, url, tagline, description, category, tags, icon, shots (screenshots, first is the cover),
-//         emoji (fallback), colors [from, to], featured, adult, added / updated (optional, YYYY-MM-DD —
+//         emoji (fallback), colors [from, to], adult, added / updated (optional, YYYY-MM-DD —
 //         otherwise read live from the GitHub repo)
 // Optional detail fields: features (["…", …] shown as a checklist), lang ('Türkçe', 'English', …),
-//         offline (true / false), price (USD, display only: every app is free to use)
+//         offline (true / false), page (id of the app's own introduction page), price (USD, display only: every app is free to use)
 // Snowflake Games fields (categories with games: true): price (display only, required), about (["paragraph", …]),
 //         controls ([["Aksiyon", "Tuş"], …])
 const BASE = 'https://3532tahurma-ww.github.io';
@@ -107,9 +107,13 @@ const MADAM = {
 // Games shown first in the game store and on the home page, in this order; the first one gets the large panel
 const GAME_PICKS = ['fairy-passions', 'corvane-turkiye-roads', 'wynox', 'starnova'];
 
+// Home page carousel, in this order (18+ apps only show up when unlocked)
+const FEATURED = ['minerva', 'fairy-passions', 'wynox', 'starnova', 'chloe', 'carmen', 'puki-art', 'gracie', 'pacifica-studio', 'sanem-studio'];
+
 // Home page: covers in the introduction (the first one is large), then one promo panel per page (colors: background [from, to])
 const INTRO_SHOTS = ['madam', 'wynox', 'mona-academy'];
 const PROMOS = [
+  { view: 'minerva', feature: 'minerva', colors: ['#27335f', '#10162b'], title: 'Oynamakla kalma, kendi oyununu yap.', text: 'Minerva\'da kodunu yaz, karakterini çiz, bölümünü kur ve çalıştır. İlk satırını yazacaklar için dersler de içinde.', cta: 'Minerva\'yı tanı' },
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
   { view: 'night', feature: 'carmen-3d-studio', colors: ['#16080d', '#5c1730'], title: 'Işığı kıs. Gece başlıyor.', text: 'Fısıltılar, flörtler ve kimseye anlatmayacağın hikâyeler. Yalnızca yetişkinlere.', cta: 'Snowflake Gece\'ye gir' }
@@ -128,7 +132,6 @@ const APPS = [
     shots: ['shots/lara-gallery-cover.jpg', 'shots/lara-gallery.jpg'],
     emoji: '📸',
     colors: ['#f6efe6', '#c2410c'],
-    featured: true,
     adult: true
   },
   {
@@ -172,7 +175,6 @@ const APPS = [
     shots: ['shots/amor-cover.jpg', 'shots/amor.jpg', 'shots/amor-2.jpg'],
     emoji: '💘',
     colors: ['#7b5cff', '#d946ef'],
-    featured: true,
     adult: true
   },
   {
@@ -187,7 +189,6 @@ const APPS = [
     shots: ['shots/gracie-cover.jpg', 'shots/gracie.jpg', 'shots/gracie-2.jpg'],
     emoji: '💙',
     colors: ['#00aff0', '#2563eb'],
-    featured: true,
     adult: true
   },
   {
@@ -258,7 +259,6 @@ const APPS = [
     shots: ['shots/valeria-cover.jpg', 'shots/valeria-3.jpg', 'shots/valeria-4.jpg', 'shots/valeria.jpg', 'shots/valeria-2.jpg'],
     emoji: '🏰',
     colors: ['#7a1f2b', '#efe3c4'],
-    featured: true,
     adult: true
   },
   {
@@ -287,7 +287,6 @@ const APPS = [
     shots: ['shots/moderate-cover.jpg', 'shots/moderate.jpg', 'shots/moderate-2.jpg'],
     emoji: '🎮',
     colors: ['#f28c38', '#fff7ee'],
-    featured: true,
     adult: true
   },
   {
@@ -468,8 +467,7 @@ const APPS = [
     tags: ['Portföy', 'Yazılım', 'Yapay zekâ'],
     shots: ['shots/tarikhurmaportfolio-cover.jpg', 'shots/tarikhurmaportfolio.jpg'],
     emoji: '🌸',
-    colors: ['#e36fa0', '#f0b429'],
-    featured: true
+    colors: ['#e36fa0', '#f0b429']
   },
   {
     id: 'avasudoku',
@@ -483,7 +481,6 @@ const APPS = [
     shots: ['shots/avasudoku-cover.jpg', 'shots/avasudoku.jpg'],
     emoji: '☕',
     colors: ['#1f1712', '#c08457'],
-    featured: true,
     adult: true
   },
   {
@@ -510,8 +507,7 @@ const APPS = [
     icon: `${CANVO}/madam/icons/icon.svg`,
     shots: ['shots/madam-cover.jpg', 'shots/madam.jpg'],
     emoji: '📐',
-    colors: ['#00aff0', '#2563eb'],
-    featured: true
+    colors: ['#00aff0', '#2563eb']
   },
   {
     id: 'madam-physics',
@@ -577,8 +573,7 @@ const APPS = [
     icon: `${CANVO}/wicofia/icon.svg`,
     shots: ['shots/wicofia-cover.jpg', 'shots/wicofia.jpg'],
     emoji: '🤖',
-    colors: ['#f9f9f7', '#6366f1'],
-    featured: true
+    colors: ['#f9f9f7', '#6366f1']
   },
   {
     id: 'mona-academy',
@@ -591,8 +586,7 @@ const APPS = [
     icon: `${CANVO}/mona-academy/icons/icon.svg`,
     shots: ['shots/mona-academy-cover.jpg', 'shots/mona-academy.jpg'],
     emoji: '📚',
-    colors: ['#14307a', '#c8102e'],
-    featured: true
+    colors: ['#14307a', '#c8102e']
   },
   {
     id: 'madame-francaise',
@@ -1428,5 +1422,23 @@ const APPS = [
     colors: ['#14213d', '#2b6cd4'],
     lang: 'Türkçe',
     offline: true
+  },
+  {
+    id: 'minerva',
+    name: 'Minerva',
+    url: `${BASE}/minerva/`,
+    page: 'minerva',
+    tagline: 'Web uygulaması, 2D oyun ve 3D sahne atölyesi.',
+    description: 'Tarayıcıda kod yazıp çalıştırdığın bir atölye. Kod editörünün yanında tasarım, sprite, harita, ses ve 3D sahne editörleri, kendi oyun motoru, çalışan mekanik örnekleri ve HTML, CSS, JavaScript dersleri var. Projelerin tarayıcında saklanır, bitince yayına hazır ZIP olarak indirirsin.',
+    category: 'Yaratıcı',
+    tags: ['Oyun yapımı', 'Kod editörü', '3D', 'Ders'],
+    icon: `${BASE}/minerva/icons/icon-512.png`,
+    shots: ['shots/minerva-cover.jpg', 'shots/minerva.jpg', 'shots/minerva-tasarim.jpg', 'shots/minerva-sprite.jpg', 'shots/minerva-harita.jpg', 'shots/minerva-sahne.jpg', 'shots/minerva-ses.jpg', 'shots/minerva-kodeks.jpg', 'shots/minerva-ders.jpg', 'shots/minerva-script.jpg'],
+    emoji: '🦉',
+    colors: ['#27335f', '#d69c35'],
+    features: ['Dört proje türü, 15 hazır şablon', 'Canlı önizleme ve Türkçe hata ipuçları', '30 arayüz parçalı tasarım editörü', 'Sprite, harita, ses ve 3D sahne editörleri', 'Kodeks: 20 oynanabilir mekanik örneği', 'Kodunu denetleyen 20 ders', 'GitHub Pages ve itch.io için ZIP çıktısı'],
+    lang: 'Türkçe',
+    offline: true
   }
+
 ];

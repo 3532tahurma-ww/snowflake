@@ -210,7 +210,11 @@ function loadFrame(url) {
   clearTimeout(frameTimer);
   $('#vError').hidden = true;
   $('#vLoading').hidden = false;
-  frame.src = url;
+  if (url.includes('#') && frame.src === url) {
+    // The same address with a hash would only scroll: empty the frame first to really reload it
+    frame.src = 'about:blank';
+    setTimeout(() => { if (!viewer.hidden) frame.src = url; }, 50);
+  } else frame.src = url;
   if (!navigator.onLine) return showFrameError('Çevrimdışısın. Bağlantın gelince tekrar dene.');
   frameTimer = setTimeout(() => showFrameError('Uygulama yanıt vermiyor ya da içeride açılmayı engelliyor olabilir. Yeni sekmede açmayı dene.'), FRAME_TIMEOUT);
 }
@@ -221,23 +225,24 @@ frame.addEventListener('load', () => {
 });
 
 let viewing;
-function openApp(app) {
+// url: a page inside the app, when a link leads deeper than its start page
+function openApp(app, url = app.url) {
   viewing = app;
   markOpened(app);
   $('#vTitle').replaceChildren(iconEl(app, 'tiny'), Object.assign(document.createElement('span'), { textContent: app.name }));
-  $('#vTab').href = $('#vErrorTab').href = app.url;
+  $('#vTab').href = $('#vErrorTab').href = url;
   pill.style.cssText = `--a1:${app.colors[0]};--a2:${app.colors[1]}`;
   $('#vFav').dataset.fav = app.id;
   paintFav($('#vFav'));
   pill.hidden = load(PILL_OFF_KEY, false);
   toggleMenu(false);
-  loadFrame(app.url);
+  loadFrame(url);
   viewer.hidden = false;
   document.body.classList.add('viewing');
   // Switching apps inside the viewer replaces the entry, so "back" always returns to Snowflake
-  const url = `?app=${encodeURIComponent(app.id)}`;
-  if (!history.state?.viewer) history.pushState({ viewer: app.id }, '', url);
-  else if (history.state.viewer !== app.id) history.replaceState({ viewer: app.id }, '', url);
+  const entry = `?app=${encodeURIComponent(app.id)}`;
+  if (!history.state?.viewer) history.pushState({ viewer: app.id }, '', entry);
+  else if (history.state.viewer !== app.id) history.replaceState({ viewer: app.id }, '', entry);
 }
 function closeViewer() {
   viewer.hidden = true;
@@ -327,8 +332,7 @@ addEventListener('popstate', e => {
 });
 
 /* ---------- Hero carousel ---------- */
-const featured = (APPS.filter(a => a.featured).length ? APPS.filter(a => a.featured) : APPS.slice(0, 4))
-  .sort((a, b) => !!b.shots?.length - !!a.shots?.length);
+const featured = FEATURED.map(byId).filter(Boolean);
 let heroIndex = 0;
 let heroTimer;
 
@@ -881,6 +885,65 @@ function initNight() {
   renderNight();
 }
 
+/* ---------- Minerva (minerva.js) ---------- */
+function renderMinerva() {
+  const app = byId('minerva');
+  const page = $('#minerva');
+  const enter = go => openApp(app, app.url + go);
+
+  // Chips that switch what the stage below them shows
+  function tabs(box, stage, list, extra) {
+    const buttons = list.map(item => {
+      const b = document.createElement('button');
+      b.textContent = item.name;
+      b.onclick = () => show(item);
+      return b;
+    });
+    function show(item) {
+      buttons.forEach((b, i) => {
+        b.className = list[i] === item ? 'chip on' : 'chip';
+        b.setAttribute('aria-pressed', list[i] === item);
+      });
+      stage.innerHTML = `
+        <button class="mv-shot" data-shot="${item.shot}"><img src="${item.shot}" width="1440" height="900" loading="lazy" alt="Minerva, ${escapeHtml(item.name)}"></button>
+        <div><p class="mv-lead">${escapeHtml(item.text)}</p>${extra(item)}</div>`;
+    }
+    box.replaceChildren(...buttons);
+    show(list[0]);
+  }
+  tabs($('#mvKindTabs'), $('#mvKind'), MINERVA.kinds, k => `
+    <dl class="mv-templates">${k.templates.map(([name, text]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(text)}</dd></div>`).join('')}</dl>
+    <button class="btn ghost" data-mv="${k.go}">Bu türde proje aç</button>`);
+  tabs($('#mvEditorTabs'), $('#mvEditor'), MINERVA.editors, e => `
+    <ul class="features">${e.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
+
+  const linkList = (title, text, base, items) => `
+    <div>
+      <h3>${escapeHtml(title)}</h3>
+      ${text ? `<p class="muted small">${escapeHtml(text)}</p>` : ''}
+      <ul>${items.map(([id, name]) => `<li><button data-mv="${base}${id}">${escapeHtml(name)}</button></li>`).join('')}</ul>
+    </div>`;
+  $('#mvMechanics').innerHTML = MINERVA.mechanics.map(g => linkList(g.name, '', '#/kodeks/', g.items)).join('');
+  $('#mvTracks').innerHTML = MINERVA.tracks.map(t => linkList(t.name, t.text, `#/ogren/${t.id}/`, t.items)).join('');
+  $('#mvCode').textContent = MINERVA.code;
+  $('#mvKeys').innerHTML = MINERVA.keys.map(([key, text]) => `<div><dt><kbd>${escapeHtml(key)}</kbd></dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+
+  $('#mvJump').replaceChildren(...[...page.querySelectorAll('.mv-block')].map(sec => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = sec.dataset.title;
+    b.onclick = () => sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return b;
+  }));
+  $('#mvDetail').onclick = () => showDetail(app);
+  page.addEventListener('click', e => {
+    const link = e.target.closest('[data-mv]');
+    const shot = e.target.closest('[data-shot]');
+    if (link) enter(link.dataset.mv);
+    else if (shot) openLightbox([shot.dataset.shot], 0);
+  });
+}
+
 /* ---------- Home: intro and promo panels ---------- */
 function renderIntro() {
   $('#introApps').textContent = APPS.length - games.length;
@@ -922,11 +985,14 @@ function promoEl(p) {
   fillBanner(el.querySelector('.promo-cover'), app);
   el.querySelector('.btn').onclick = () => goView(p.view);
   el.querySelector('.promo-feature').onclick = () => showDetail(app);
-  el.querySelector('.fresh').append(...p.apps.filter(a => a !== app).slice(0, 10).map(p.card));
+  const others = p.apps.filter(a => a !== app).slice(0, 10);
+  if (others.length) el.querySelector('.fresh').append(...others.map(p.card));
+  else el.querySelector('.fresh').remove();
   return el;
 }
 function renderPromos() {
   const apps = {
+    minerva: [byId('minerva')].filter(Boolean),
     games: [...games].sort(GAME_SORTERS.picks),
     madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
     night: adultOn ? nightApps() : []
@@ -988,6 +1054,11 @@ function showDetail(app) {
   $('#dStatus').classList.add('status-line');
   paintStatus(app.id);
   $('#dOpen').textContent = isGame(app) ? '▶ Oyna' : '▶ Aç';
+  $('#dPage').hidden = !app.page;
+  if (app.page) {
+    $('#dPage').textContent = `${app.name} sayfasını gez`;
+    $('#dPage').onclick = () => goView(app.page);
+  }
   $('#dPrice').hidden = app.price == null;
   if (app.price != null) {
     $('#dPrice strong').textContent = fmtPrice(app.price);
@@ -1129,12 +1200,13 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'news', 'companies', 'company', 'games', 'madam', 'night', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'companies', 'company', 'games', 'madam', 'night', 'minerva', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
   // The night palette also covers a detail page opened from the night view
   document.body.classList.toggle('night', view === 'night' || (view === 'detail' && detailReturn === 'night'));
+  document.body.classList.toggle('minerva', view === 'minerva');
   // On phones the tab row scrolls sideways: keep the active tab visible
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
@@ -1436,6 +1508,7 @@ renderGrid();
 renderSpotlight();
 renderGames();
 renderMadam();
+renderMinerva();
 if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;
 

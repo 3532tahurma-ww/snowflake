@@ -7,6 +7,14 @@
 //     body: 'Emily\'nin üçüncü iş günü oynanabilir.', items: ['Yeni mini oyun', 'Kayıt hatası düzeltildi'] }
 const NEWS = [
   {
+    date: '2026-12-30',
+    app: 'minerva',
+    type: 'Yenilik',
+    title: 'Minerva Snowflake\'te, hem de kendi sayfasıyla',
+    body: 'Tarayıcıda web uygulaması, 2D oyun ve 3D sahne yapabileceğin atölye artık burada. Ana sayfadaki panelden tanıtım sayfasına geçebilirsin.',
+    items: ['Editörler gerçek ekran görüntüleriyle tek tek anlatılıyor', 'Mekanik ve ders adlarına tıklayınca Minerva doğrudan o sayfada açılıyor']
+  },
+  {
     date: '2026-12-29',
     type: 'Duyuru',
     title: 'Snowflake News açıldı',
