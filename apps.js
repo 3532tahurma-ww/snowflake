@@ -827,7 +827,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Çiftlik', 'Piksel', 'Çevrimdışı'],
     icon: `${CANVO}/granbauty/assets/icons/icon-512.png`,
-    shots: ['shots/granbauty-2.jpg', 'shots/granbauty.jpg'],
+    shots: ['shots/granbauty-cover.jpg', 'shots/granbauty-2.jpg', 'shots/granbauty.jpg'],
     price: 7.99,
     about: [
       'Elinde eski bir çapa ve on birimlik bir çanta var. Buğdayla başlarsın; çantan dolunca pazara gidip satar, kazandığını çiftliğe yatırırsın. Mısır, patates, ayçiçeği ve kavun tarlaları sırayla açılır, meyve bahçeleri ve hayvanlar da peşinden gelir.',
@@ -850,7 +850,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Çiftlik', 'Maden', 'Piksel'],
     icon: `${CANVO}/swalera/assets/img/kyoras.png`,
-    shots: ['shots/swalera-2.jpg', 'shots/swalera.jpg'],
+    shots: ['shots/swalera-cover.jpg', 'shots/swalera-2.jpg', 'shots/swalera.jpg'],
     price: 9.99,
     about: [
       'İlkbaharın ilk pazartesisi, sabah altı. Evinin önünde taş, odun ve yabani otla kaplı bir arazi seni bekliyor. Araziyi temizle, toprağı çapala, buğday, patates ve mısır ek, sula ve hasadı bekle.',
@@ -884,7 +884,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Müzik', 'Flüt', 'Piksel'],
     icon: `${CANVO}/annika/icons/icon-512.png`,
-    shots: ['shots/annika-2.jpg', 'shots/annika.jpg'],
+    shots: ['shots/annika-cover.jpg', 'shots/annika-2.jpg', 'shots/annika.jpg'],
     price: 2.99,
     about: [
       'Swalera çayırında küçük bir flüt grubunun tam ortasındasın. İki yanındaki arkadaşların çaldığın ezgiye eşlik eder, gamı değiştirdikçe ezginin havası da değişir.',
@@ -905,7 +905,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Bilim', 'Deney', 'Kodlama'],
     icon: `${CANVO}/bikofya/assets/icon-512.png`,
-    shots: ['shots/bikofya-2.jpg', 'shots/bikofya.jpg'],
+    shots: ['shots/bikofya-cover.jpg', 'shots/bikofya-2.jpg', 'shots/bikofya.jpg'],
     price: 12.99,
     about: [
       'Bir portre ve isim seç, yanına da sana eşlik edecek Kyora\'nı al. Ana merkezden bilgi odalarına girer, Violet\'in görevlerini yapar, sandıkları açar ve öğrendiklerini deneylerde sınarsın.',
@@ -993,7 +993,7 @@ const APPS = [
     description: 'Espartha kasabasında tozlu bir dükkânı devral, sabır, hijyen ve yönetimini geliştirerek dünyanın en prestijli kafesine dönüştür. Bilgisayarda WASD/oklar, telefonda dokunmatik kontrollerle oynanır; çevrimdışı da çalışır.',
     category: 'Sewilea Studio Games',
     tags: ['Kafe', 'İşletme', 'Çevrimdışı'],
-    shots: ['shots/gracie-ascendancy-2.jpg', 'shots/gracie-ascendancy-3.jpg', 'shots/gracie-ascendancy.jpg'],
+    shots: ['shots/gracie-ascendancy-cover.jpg', 'shots/gracie-ascendancy-2.jpg', 'shots/gracie-ascendancy-3.jpg', 'shots/gracie-ascendancy.jpg'],
     price: 11.99,
     about: [
       'Gracie büyük şehrin koşturmacasından bıkıp bütün birikimiyle Espartha kasabasına gelir ve eski, tozlu bir dükkânı satın alır: Violet Cafe. Kalanı sana kalmış.',
@@ -1016,7 +1016,7 @@ const APPS = [
     category: 'Sewilea Studio Games',
     tags: ['Strateji', 'Gerçek zamanlı', 'İzometrik'],
     icon: `${CANVO}/wacriguna/assets/icons/icon-512.png`,
-    shots: ['shots/wacriguna-2.jpg', 'shots/wacriguna.jpg'],
+    shots: ['shots/wacriguna-cover.jpg', 'shots/wacriguna-2.jpg', 'shots/wacriguna.jpg'],
     price: 10.99,
     about: [
       'Her oyunda ova, orman, dağ ve denizden oluşan yeni bir dünya üretilir. Tek bir başkentle başlar, komşu kareleri alarak yayılırsın. Her kare her gün odun, taş, demir, yiyecek ve altın verir; nüfus arttıkça üretim de artar, ama herkes yemek yer, askerler altın ister.',
@@ -1039,7 +1039,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sürüş', 'Retro 3D', 'Çevrimdışı'],
     icon: `${CANVO}/corvane/icon-512.png`,
-    shots: ['shots/corvane-3.jpg', 'shots/corvane.jpg'],
+    shots: ['shots/corvane-cover.jpg', 'shots/corvane-3.jpg', 'shots/corvane.jpg'],
     price: 9.99,
     about: [
       'Eski bir Avrupa nehir kasabası, kayan arabalar ve kin tutan bir polis teşkilatı. Corvane, 90\'ların sonundaki konsol sürüş oyunlarının düşük çözünürlüklü, titrek görüntüsünü bilerek geri getirir.',
@@ -1062,7 +1062,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sürüş', 'Retro 3D', 'Paris'],
     icon: `${CANVO}/corvane-2/icon-512.png`,
-    shots: ['shots/corvane-2-drive.jpg', 'shots/corvane-2-title.jpg'],
+    shots: ['shots/corvane-2-cover.jpg', 'shots/corvane-2-drive.jpg', 'shots/corvane-2-title.jpg'],
     price: 19.99,
     about: [
       'Kaçış bu kez Paris\'te. Harita, La Défense kulelerinden Nation\'a, Montmartre\'dan Place d\'Italie\'ye kadar gerçek şehri yarıya yakın ölçekte izler. Sacré-Coeur\'ün altındaki basamakları yürüyerek çıkabilir ya da arabayla inebilirsin.',
@@ -1108,7 +1108,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Hikâye', 'Ofis', 'Retro 3D'],
     icon: `${CANVO}/emily/icon-512.png`,
-    shots: ['shots/emily-2.jpg', 'shots/emily-3.jpg', 'shots/emily.jpg'],
+    shots: ['shots/emily-cover.jpg', 'shots/emily-2.jpg', 'shots/emily-3.jpg', 'shots/emily.jpg'],
     price: 8.99,
     about: [
       'Emily, Marlowe Paper\'da yeni işine başlıyor. Burada kahve bir sınavdır, fotokopi makinesi ısırır ve 14. sayfa 3. sayfayı tutmaz.',
@@ -1154,7 +1154,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Sakin', 'Onarım', 'Retro 3D'],
     icon: `${CANVO}/the-mending-hour/icon-512.png`,
-    shots: ['shots/the-mending-hour.jpg', 'shots/the-mending-hour-2.jpg', 'shots/the-mending-hour-3.jpg'],
+    shots: ['shots/the-mending-hour-cover.jpg', 'shots/the-mending-hour.jpg', 'shots/the-mending-hour-2.jpg', 'shots/the-mending-hour-3.jpg'],
     price: 4.99,
     about: [
       'Küçük bir liman kasabasında, hava kararınca insanlar kapına kırık eşyalar bırakır. Mektubu okur, parçayı tezgâha alır, tornavidayla sökersin. Kiri fırçalar, pası zımparalar, istersen boyar ve her şeyi yerine takarsın.',
@@ -1177,7 +1177,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Açık dünya', 'Dövüş', 'Smyrna'],
     icon: `${CANVO}/not-enough/icon.svg`,
-    shots: ['shots/not-enough.jpg', 'shots/not-enough-2.jpg', 'shots/not-enough-3.jpg'],
+    shots: ['shots/not-enough-cover.jpg', 'shots/not-enough.jpg', 'shots/not-enough-2.jpg', 'shots/not-enough-3.jpg'],
     price: 24.99,
     about: [
       'Bütün sokağın omuz atıp geçtiği bir hiç kimse olarak başlarsın. İsmini ve görünüşünü seç, sonra ağırlık kaldır, koş, flört et ve dövüş; ta ki sana yol verene kadar.',
@@ -1223,7 +1223,7 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Hayatta kalma', 'Deniz', 'Çevrimdışı'],
     icon: `${CANVO}/last-lantern/assets/icon-512.png`,
-    shots: ['shots/last-lantern.jpg', 'shots/last-lantern-2.jpg'],
+    shots: ['shots/last-lantern-cover.jpg', 'shots/last-lantern.jpg', 'shots/last-lantern-2.jpg'],
     price: 6.99,
     about: [
       'Deniz her şeyi yuttu. Geriye altıgen bir platform, bir ağ ve sönmemesi gereken bir ışık kaldı. Yanından geçen odunu, hurdayı ve yosunu ağınla topla, platformunu döşeme döşeme büyüt.',
@@ -1268,7 +1268,7 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Coğrafya', 'Piksel', 'Macera'],
     icon: `${CANVO}/chloe-world-tour/assets/icon-512.png`,
-    shots: ['shots/chloe-world-tour.jpg', 'shots/chloe-world-tour-2.jpg'],
+    shots: ['shots/chloe-world-tour-cover.jpg', 'shots/chloe-world-tour.jpg', 'shots/chloe-world-tour-2.jpg'],
     price: 8.99,
     about: [
       'Hayalci bir martı postacı mektuplarını Avrupa\'nın dört bir yanına düşürmüş. Chloe ile balona bin, ipuçlarını oku, mektupları bul ve doğru anıta ulaştır.',
@@ -1290,7 +1290,7 @@ const APPS = [
     category: 'Ashley Games',
     tags: ['Kasaba', 'Fizik', 'Çevrimdışı'],
     icon: `${CANVO}/bubbly-days/assets/icon-512.png`,
-    shots: ['shots/bubbly-days.jpg', 'shots/bubbly-days-2.jpg', 'shots/bubbly-days-3.jpg'],
+    shots: ['shots/bubbly-days-cover.jpg', 'shots/bubbly-days.jpg', 'shots/bubbly-days-2.jpg', 'shots/bubbly-days-3.jpg'],
     price: 5.99,
     about: [
       'Yuvarlak ağaçlı, taş yollu küçük bir kasabada iki karakterle başlarsın. Görev yok, süre yok; evlere gir, kapı ve pencereleri aç, bulduğun eşyayı taşı ya da fırlat.',
@@ -1313,7 +1313,7 @@ const APPS = [
     category: 'Ashley Games',
     tags: ['Tasarım', 'Fizik', 'Makine'],
     icon: `${CANVO}/brianna/assets/icon-512.png`,
-    shots: ['shots/brianna.jpg', 'shots/brianna-2.jpg', 'shots/brianna-3.jpg'],
+    shots: ['shots/brianna-cover.jpg', 'shots/brianna.jpg', 'shots/brianna-2.jpg', 'shots/brianna-3.jpg'],
     price: 7.99,
     about: [
       'Pastel renkli bir deneme alanında hazır bir arabayla başlarsın; istersen onu geliştir, istersen hepsini silip kendi makineni kur. Blokları ve kirişleri birleştir, motor, aks ve teker ekle, sonra Çalıştır\'a bas ve yaptığın şeyin gerçekten yürüyüp yürümediğini gör.',
