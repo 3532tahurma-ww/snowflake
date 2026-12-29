@@ -18,7 +18,7 @@ const CATEGORIES = [
   { name: 'Sewilea Studio Games', games: true, emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
   { name: 'Bihune Games', games: true, emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
-  { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba. Çevrimdışı da çalışır.' },
+  { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba ve kendi makineni kurduğun bir tasarım alanı. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
@@ -95,6 +95,9 @@ const MADAM = {
     { title: 'Araçlar', emoji: '📝', text: 'Çalışırken yanında duracak not defteri.', ids: ['madam-notes'] }
   ]
 };
+
+// Games shown first in the game store and on the home page, in this order; the first one gets the large panel
+const GAME_PICKS = ['fairy-passions', 'corvane-turkiye-roads', 'wynox', 'starnova'];
 
 // Home page: screenshots in the introduction, then one promo panel per page (colors: background [from, to])
 const INTRO_SHOTS = ['nihongo', 'madam', 'puki-art'];
@@ -1078,18 +1081,18 @@ const APPS = [
     name: 'Corvane: Türkiye Roads',
     url: `${CANVO}/corvane-turkiye-roads/`,
     tagline: 'Türkiye yollarında sakin bir uzun yol oyunu.',
-    description: 'İzmir\'den Isparta\'ya eski devlet yolunda, tarayıcıda oynanan retro 3D uzun yol oyunu. Polis, görev, süre ve hasar yok; arabanı, saati ve havayı seç, radyoyu aç ve yola çık. Telefonda dokunmatik kontrollerle oynanır. WebGL2 gerektirir.',
+    description: 'Ege\'den Konya\'ya, Afyon\'dan Akdeniz\'e uzanan yollarda, tarayıcıda oynanan retro 3D uzun yol oyunu. Polis, görev, süre ve hasar yok; arabanı, saati ve havayı seç, radyoyu aç ve yola çık. Telefonda dokunmatik kontrollerle oynanır. WebGL2 gerektirir.',
     category: 'Bihune Games',
     tags: ['Sürüş', 'Retro 3D', 'Türkiye'],
     icon: `${CANVO}/corvane-turkiye-roads/icon.svg`,
-    shots: ['shots/corvane-turkiye-roads.jpg', 'shots/corvane-turkiye-roads-2.jpg', 'shots/corvane-turkiye-roads-3.jpg'],
-    price: 14.99,
+    shots: ['shots/corvane-turkiye-roads-cover.jpg', 'shots/corvane-turkiye-roads.jpg', 'shots/corvane-turkiye-roads-2.jpg', 'shots/corvane-turkiye-roads-3.jpg'],
+    price: 19.99,
     about: [
-      'Corvane bu kez kaçmıyor, yol alıyor. Rota gerçek yol ve yükseklik verisinden üretildi: İzmir, Selçuk, Aydın, Nazilli, Denizli, Çardak, Dinar, Keçiborlu ve Isparta. Gerçekte 430 km olan yol oyunda 41,7 km; baştan sona yaklaşık 35 dakika sürer.',
-      'Dokuz şehirden birinde başlar, yönü, saati ve havayı sen seçersin. Yağmur ve kar yol tutuşunu azaltır, kar yalnızca yüksek kesimlerde tutar. Diğer araçlar kötü havada yavaşlar, selektör yapınca sol şeridi boşaltır.',
+      'Corvane bu kez kaçmıyor, yol alıyor. Gerçek yol ve yükseklik verisinden üretilen ağ İzmir\'den Eğirdir\'e uzanan ana yolla başlar; Afyon, Konya, Karaman ve Antalya halkaları, Likya sahili ve Çeşme\'ye giden Ege yollarıyla oyunda yaklaşık 290 km\'ye ulaşır.',
+      'Haritadaki 50 yerden birinde başlar, yönü, saati ve havayı sen seçersin. Yağmur ve kar yol tutuşunu azaltır, kar yalnızca yüksek kesimlerde tutar. Diğer araçlar kötü havada yavaşlar, selektör yapınca sol şeridi boşaltır.',
       'Garajdaki on arabanın hepsi baştan açık. Eski sedandan dizel hatchback\'e, her birinin vites kutusu ve çekişi farklı. Yolda beş kurgusal radyo istasyonu sana eşlik eder.'
     ],
-    features: ['İzmir\'den Isparta\'ya gerçek veriden üretilen rota', 'Manuel ve otomatik vitesli 10 araba', 'Değişken, açık, bulutlu, yağmurlu, sisli ve kış havası', '5 radyo istasyonu', 'Dış, sürücü ve kaput kamerası'],
+    features: ['Gerçek veriden üretilen, oyunda yaklaşık 290 km yol', '50 başlangıç noktası', 'Manuel ve otomatik vitesli, ayarlanabilir 10 araba', 'Değişken, açık, bulutlu, yağmurlu, sisli ve kış havası', '5 radyo istasyonu', 'Dış, sürücü ve kaput kamerası'],
     controls: [['Gaz / fren ve geri', 'W / S'], ['Direksiyon', 'A / D'], ['Vites (manuel)', 'Q / E'], ['El freni', 'Boşluk'], ['Kamera', 'C'], ['Harita', 'M'], ['Sinyal sol / sağ', 'Z / X'], ['Radyo', 'T'], ['Yola dön', 'R'], ['Mola', 'Esc']],
     lang: 'Türkçe',
     offline: true,
@@ -1128,7 +1131,7 @@ const APPS = [
     category: 'Bihune Games',
     tags: ['Açık dünya', 'Macera', 'Peri'],
     icon: `${CANVO}/fairy-passions/icon-512.png`,
-    shots: ['shots/fairy-passions-2.jpg', 'shots/fairy-passions-3.jpg', 'shots/fairy-passions.jpg'],
+    shots: ['shots/fairy-passions-cover.jpg', 'shots/fairy-passions-2.jpg', 'shots/fairy-passions-3.jpg', 'shots/fairy-passions.jpg', 'shots/fairy-passions-4.jpg'],
     price: 29.99,
     about: [
       'Aurel Adası\'nda rüzgâr durdu. İlk Rüzgârın Muhafızı Liora, onu estiren on iki ışığı geri getirmek için yola çıkar. İz, boğazın karşısına, yazın kar yağan Caldmere kıyısına uzanır.',
@@ -1189,6 +1192,29 @@ const APPS = [
     offline: true
   },
   {
+    id: 'starnova',
+    name: 'Starnova',
+    url: `${CANVO}/starnova/`,
+    tagline: 'Neon şehirde 5\'e 5 anime çatışması.',
+    description: 'Tarayıcıda, botlara karşı oynanan anime tarzı nişancı oyunu. Kahramanını seç, neon şehirde takımınla 5\'e 5 çatış; ilk 40 skora ulaşan kazanır. Klavye ve fareyle oynanır, çevrimdışı da çalışır.',
+    category: 'Bihune Games',
+    tags: ['Nişancı', 'Anime', 'Çevrimdışı'],
+    icon: `${CANVO}/starnova/icons/icon.svg`,
+    shots: ['shots/starnova-cover.jpg', 'shots/starnova.jpg', 'shots/starnova-2.jpg', 'shots/starnova-3.jpg'],
+    price: 11.99,
+    about: [
+      'Gece, neon tabelalar ve iki takım. Sekiz dakikalık maçta dört takım arkadaşınla beş rakibe karşı çatışırsın; 40 skora ilk ulaşan takım maçı alır.',
+      'Dört kahramandan birini seçersin: hücumcu Nova, keskin nişancı Yuki, yakın dövüşçü Akira ya da destek Rin. Tüfek, hafif makineli, keskin nişancı tüfeği, tabanca ve kunai baştan yanındadır.',
+      'Silahların geri tepmesi, isabeti ve taşıma hızı farklıdır; koşarken ateş etmek nişanını dağıtır. Rakip seviyesini kolay, normal ya da zor olarak ayarlarsın.'
+    ],
+    features: ['Botlarla 5\'e 5 takım maçı', '4 anime kahramanı', '5 silah', '3 rakip seviyesi', 'Yüksek ve performans görüntü modları'],
+    controls: [['Hareket', 'WASD'], ['Ateş / dürbün', 'Sol tık / sağ tık'], ['Zıpla / çömel', 'Boşluk / C'], ['Sessiz yürü', 'Shift'], ['Şarjör', 'R'], ['Silah seç', '1–5'], ['Skor tablosu', 'Tab'], ['Duraklat', 'Esc']],
+    lang: 'Türkçe',
+    offline: true,
+    emoji: '🌠',
+    colors: ['#140d2b', '#ff3d8b']
+  },
+  {
     id: 'last-lantern',
     name: 'Last Lantern',
     url: `${CANVO}/last-lantern/`,
@@ -1220,7 +1246,7 @@ const APPS = [
     category: 'Puki Games',
     tags: ['Blok dünyası', 'İnşa', 'Hayatta kalma'],
     icon: `${CANVO}/wynox/assets/icon-512.png`,
-    shots: ['shots/wynox.jpg', 'shots/wynox-2.jpg'],
+    shots: ['shots/wynox-cover.jpg', 'shots/wynox.jpg', 'shots/wynox-2.jpg'],
     price: 17.99,
     about: [
       'On iki biyomlu, sonu olmayan bir blok dünyası. Hayatta kalma modunda kaz, maden erit, tarla ek, balık tut ve geceyi atlat; yaratıcı modda bütün bloklar elinin altında, uçarak inşa et.',
@@ -1277,6 +1303,29 @@ const APPS = [
     offline: true,
     emoji: '🫧',
     colors: ['#8a6a24', '#f08038']
+  },
+  {
+    id: 'brianna',
+    name: 'Brianna',
+    url: `${CANVO}/brianna/`,
+    tagline: 'Makineni tasarla, çalıştır ve sür.',
+    description: 'Tarayıcıda oynanan makine yapma ve tasarım oyunu. Parçaları ızgaraya yerleştir, motorları ayarla, çalıştır ve sür. Telefonda dokunmatik kontrollerle oynanır, çevrimdışı da çalışır. WebGL2 gerektirir.',
+    category: 'Ashley Games',
+    tags: ['Tasarım', 'Fizik', 'Makine'],
+    icon: `${CANVO}/brianna/assets/icon-512.png`,
+    shots: ['shots/brianna.jpg', 'shots/brianna-2.jpg', 'shots/brianna-3.jpg'],
+    price: 7.99,
+    about: [
+      'Pastel renkli bir deneme alanında hazır bir arabayla başlarsın; istersen onu geliştir, istersen hepsini silip kendi makineni kur. Blokları ve kirişleri birleştir, motor, aks ve teker ekle, sonra Çalıştır\'a bas ve yaptığın şeyin gerçekten yürüyüp yürümediğini gör.',
+      'Dişliler birbirini çevirir, büyük dişli üç kat yavaş ama üç kat güçlü döner. Servo bir açıda durur, piston uzar, yay yükü taşır. Motorların hızını, torkunu ve hangi tuşla çalışacağını sen ayarlarsın.',
+      'Nereden başlayacağını bilmiyorsan araba, vinç, mancınık ve asansör örneklerini aç, sök ve değiştir. Beğendiğin makineleri adıyla kaydedebilirsin.'
+    ],
+    features: ['12 parça: bloktan pistona', 'Hız, tork, açı ve tuş ayarları', '4 örnek makine', 'Kopyalama, aynalama, 8 renk boya ve geri alma', 'Kendi makinelerini kaydetme'],
+    controls: [['Parça seç', '1–9, 0'], ['Yerleştir / sil', 'Sol tık / sağ tık'], ['Döndür', 'R'], ['Seç / boya', 'V / B'], ['Geri al / yinele', 'Ctrl + Z / Ctrl + Y'], ['Etrafa bak / yakınlaş', 'Fareyi sürükle / tekerlek'], ['Çalıştır, durdur', 'Boşluk'], ['Makineyi kullan', 'WASD, Q / E, R / F, T / G']],
+    lang: 'Türkçe',
+    offline: true,
+    emoji: '⚙️',
+    colors: ['#a8823a', '#ef7f36']
   },
   {
     id: 'lara-stories',

@@ -588,8 +588,10 @@ function renderGrid() {
 const games = APPS.filter(isGame);
 const fmtPrice = p => `$${p.toFixed(2)}`;
 let activeStudio = 'Tümü';
-let gameSort = 'priceDesc';
+let gameSort = 'picks';
+const pickRank = a => (GAME_PICKS.indexOf(a.id) + 1) || Infinity;
 const GAME_SORTERS = {
+  picks: (a, b) => pickRank(a) === pickRank(b) ? b.price - a.price : pickRank(a) - pickRank(b),
   priceDesc: (a, b) => b.price - a.price,
   priceAsc: (a, b) => a.price - b.price,
   updated: SORTERS.updated,
@@ -615,7 +617,7 @@ function gameCardEl(app) {
 }
 
 function renderSpotlight() {
-  const app = games.reduce((top, a) => a.price > top.price ? a : top);
+  const app = [...games].sort(GAME_SORTERS.picks)[0];
   const el = $('#spotlight');
   el.innerHTML = `
     <div class="spot-art"></div>
@@ -819,7 +821,7 @@ function promoEl(p) {
 }
 function renderPromos() {
   const apps = {
-    games: [...games].sort(GAME_SORTERS.priceDesc),
+    games: [...games].sort(GAME_SORTERS.picks),
     madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
     night: adultOn ? nightApps() : []
   };
@@ -1165,7 +1167,8 @@ addEventListener('keydown', e => {
 const THEMES = {
   light:     { color: '#eaf4fd', next: 'dark',      icon: '🌙', title: 'Koyu mod' },
   dark:      { color: '#070f1f', next: 'victorian', icon: '🎩', title: 'Viktoryen mod' },
-  victorian: { color: '#efe4cc', next: 'light',     icon: '☀️', title: 'Açık mod' },
+  victorian: { color: '#efe4cc', next: 'genshin',   icon: '✨', title: 'Genshin modu' },
+  genshin:   { color: '#171c33', next: 'light',     icon: '☀️', title: 'Açık mod' },
 };
 function applyTheme(t) {
   if (!THEMES[t]) t = 'light';
@@ -1225,6 +1228,8 @@ $('#sForm').onsubmit = async e => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = $('#snow');
   const ctx = canvas.getContext('2d');
+  // Genshin theme: Pyro, Hydro, Anemo, Electro, Dendro, Cryo, Geo
+  const ELEMENTS = ['255, 122, 82', '76, 194, 241', '116, 224, 190', '190, 134, 240', '165, 200, 59', '159, 214, 227', '250, 182, 50'];
   let w, h, flakes = [], raf;
 
   function resize() {
@@ -1242,19 +1247,32 @@ $('#sForm').onsubmit = async e => {
       r: Math.random() * 2.2 + 0.8,
       vy: Math.random() * 0.6 + 0.3,
       phase: Math.random() * Math.PI * 2,
-      a: Math.random() * 0.5 + 0.4
+      a: Math.random() * 0.5 + 0.4,
+      el: ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)]
     };
   }
   function frame(t) {
     const rgb = getComputedStyle(document.documentElement).getPropertyValue('--snow').trim();
+    const genshin = document.documentElement.dataset.theme === 'genshin' && !document.body.classList.contains('night');
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
       f.y += f.vy * (1 + f.r * 0.3);
       f.x += Math.sin(t / 1500 + f.phase) * 0.35;
       if (f.y > h + 10) Object.assign(f, newFlake(false));
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb}, ${f.a})`;
+      if (genshin) {
+        // Four-pointed twinkling star
+        const s = f.r * 2.4;
+        ctx.moveTo(f.x, f.y - s);
+        ctx.quadraticCurveTo(f.x, f.y, f.x + s, f.y);
+        ctx.quadraticCurveTo(f.x, f.y, f.x, f.y + s);
+        ctx.quadraticCurveTo(f.x, f.y, f.x - s, f.y);
+        ctx.quadraticCurveTo(f.x, f.y, f.x, f.y - s);
+        ctx.fillStyle = `rgba(${f.el}, ${f.a * (0.7 + 0.3 * Math.sin(t / 600 + f.phase))})`;
+      } else {
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${f.a})`;
+      }
       ctx.fill();
     }
     raf = requestAnimationFrame(frame);

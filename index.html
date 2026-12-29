@@ -12,7 +12,7 @@
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = t;
       document.querySelector('meta[name=theme-color]').content =
-        t === 'dark' ? '#070f1f' : t === 'victorian' ? '#efe4cc' : '#eaf4fd';
+        t === 'dark' ? '#070f1f' : t === 'victorian' ? '#efe4cc' : t === 'genshin' ? '#171c33' : '#eaf4fd';
     })();
   </script>
   <link rel="manifest" href="manifest.json">
@@ -146,6 +146,7 @@
       <div class="toolbar">
         <input id="gSearch" type="search" placeholder="Oyun ara…" autocomplete="off" aria-label="Oyun ara">
         <select id="gSort" aria-label="Oyunları sırala">
+          <option value="picks">Öne çıkanlar</option>
           <option value="priceDesc">Fiyat: yüksekten düşüğe</option>
           <option value="priceAsc">Fiyat: düşükten yükseğe</option>
           <option value="updated">Son güncellenen</option>
