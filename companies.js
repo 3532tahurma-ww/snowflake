@@ -206,6 +206,7 @@ const COMPANY_DATA = {
     "non-stop": "carmen",
     "gracie-ascendancy": "sewilea",
     "wacriguna": "sewilea",
+    "glory-lavender-brew": "sewilea",
     "corvane": "bihune",
     "corvane-2": "bihune",
     "corvane-turkiye-roads": "bihune",

@@ -1033,6 +1033,30 @@ const APPS = [
     colors: ['#1b1a26', '#c9a66b']
   },
   {
+    id: 'glory-lavender-brew',
+    name: 'Glory Lavender Brew',
+    url: `${CANVO}/glory-lavender-brew/`,
+    tagline: 'Lavantanı yetiştir, çayını demle, kasabayı tanı.',
+    description: 'Sıcacık bir 3D kafe oyunu. Bitkilerini tarlada yetiştir, çaylarını demle, kafeni kendin döşe ve kasabalılarla dost ol. Bilgisayarda ve telefonda oynanır, ilk açılıştan sonra internetsiz de çalışır.',
+    category: 'Sewilea Studio Games',
+    tags: ['Kafe', '3D', 'Çiftlik'],
+    icon: `${CANVO}/glory-lavender-brew/icons/icon-512.png`,
+    shots: ['shots/glory-lavender-brew-cover.jpg', 'shots/glory-lavender-brew-2.jpg', 'shots/glory-lavender-brew.jpg', 'shots/glory-lavender-brew-3.jpg'],
+    price: 11.99,
+    about: [
+      'Mor çatılı boş bir dükkân, biraz tohum ve 100 altınla başlarsın. Dört masa, bir çay ocağı ve bir kasa koyduğunda kapılar açılır; ilk mobilyalar hediye.',
+      'Lavanta, papatya, ıhlamur ve adaçayını meydanın batısındaki tarlada yetiştirir, siparişi alıp çayı demler ve masaya götürürsün. Buğdayı değirmende öğütüp kurabiye, kek ve çörek yapabilir, fazlasını fiyatları sürekli değişen pazarda satabilirsin. Sıkışırsan banka kredi de verir.',
+      'Kasabada terziden balıkçıya sekiz kişi yaşar. Hepsinin kendi huyu ve sohbeti vardır; konuştukça ve çaylarını getirdikçe sana ısınırlar. Mevsim ve yağmur hem tarlayı hem de soğuk çay isteyenlerin sayısını değiştirir.',
+      'Unity projesinin tarayıcı için yeniden yapımıdır.'
+    ],
+    features: ['8 bitki çayı ve 4 tatlı', 'Masadan şömineye 19 eşyayla kafe döşeme, iki kez büyütme', 'Pazar, değirmen, banka ve görevler', 'Sohbet edip dost olabileceğin 8 kasabalı', '4 mevsim, yağmur ve gece gündüz'],
+    controls: [['Yürü / koş', 'WASD veya oklar / Shift'], ['Etrafa bak', 'Fare, tekerlekle yakınlaştır'], ['Etkileşim', 'E'], ['Kafeyi döşe / eşyayı döndür', 'B / R'], ['Günlük / bitki defteri', 'J / H'], ['Sesi kapat', 'M'], ['Telefon', 'Soldaki çubuk, ekranı sürükle ve düğmeye dokun']],
+    lang: 'İngilizce',
+    offline: true,
+    emoji: '🪻',
+    colors: ['#4a3466', '#b48be0']
+  },
+  {
     id: 'corvane',
     name: 'Corvane',
     url: `${CANVO}/corvane/`,
