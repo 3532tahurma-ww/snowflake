@@ -7,6 +7,14 @@
 //     body: 'Emily\'nin üçüncü iş günü oynanabilir.', items: ['Yeni mini oyun', 'Kayıt hatası düzeltildi'] }
 const NEWS = [
   {
+    date: '2026-12-31',
+    app: 'leiden',
+    type: 'Güncelleme',
+    title: 'Leiden yenilendi: yeni ikon, yeni görünüm',
+    body: 'Planların, paran, notların ve yeteneklerin tek uygulamada. Leiden artık ana sayfanın en başında.',
+    items: ['Yeni ikon ve kapak', 'Mor beyaz yeni tema']
+  },
+  {
     date: '2026-12-30',
     app: 'minerva',
     type: 'Yenilik',

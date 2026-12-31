@@ -22,7 +22,7 @@ const CATEGORIES = [
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
-  { name: 'Edina', emoji: '🏛️', colors: ['#1d1458', '#c9a66b'], desc: 'Edina evreninin rehberi, ansiklopedisi ve akademileri: haritalar, makaleler, gazeteler ve kayıt defterleri.' },
+  { name: 'Edina', emoji: '🏛️', colors: ['#1d1458', '#c9a66b'], desc: 'Edina evreninin akademileri ve atölyeleri: makaleler, gazeteler, kayıt defterleri ve bayrak tasarımı.' },
   { name: 'Müzik', emoji: '🎵', colors: ['#7c3aed', '#f472b6'], desc: 'Şarkılarını dinle, çalma listeleri oluştur ya da tarayıcıda kendi müziğini üret.' },
   { name: 'Sağlık', emoji: '🌿', colors: ['#15803d', '#84cc16'], desc: 'Öğün, kalori, su ve ilaç takibiyle günlük sağlık alışkanlıklarını düzenle.' },
   { name: 'Yaratıcı', emoji: '🎨', colors: ['#be185d', '#f59e0b'], desc: 'Fotoğraf galerileri, sahne tasarımı, piksel karakterler ve portföyler.' },
@@ -108,10 +108,10 @@ const MADAM = {
 const GAME_PICKS = ['fairy-passions', 'corvane-turkiye-roads', 'wynox', 'starnova'];
 
 // Home page carousel, in this order (18+ apps only show up when unlocked)
-const FEATURED = ['minerva', 'fairy-passions', 'wynox', 'starnova', 'chloe', 'carmen', 'puki-art', 'gracie', 'pacifica-studio', 'sanem-studio'];
+const FEATURED = ['leiden', 'minerva', 'fairy-passions', 'wynox', 'starnova', 'chloe', 'carmen', 'puki-art', 'gracie', 'pacifica-studio', 'sanem-studio'];
 
 // Home page: covers in the introduction (the first one is large), then one promo panel per page (colors: background [from, to])
-const INTRO_SHOTS = ['madam', 'wynox', 'mona-academy'];
+const INTRO_SHOTS = ['leiden', 'madam', 'wynox'];
 const PROMOS = [
   { view: 'minerva', feature: 'minerva', colors: ['#27335f', '#10162b'], title: 'Oynamakla kalma, kendi oyununu yap.', text: 'Minerva\'da kodunu yaz, karakterini çiz, bölümünü kur ve çalıştır. İlk satırını yazacaklar için dersler de içinde.', cta: 'Minerva\'yı tanı' },
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
@@ -690,14 +690,17 @@ const APPS = [
     id: 'leiden',
     name: 'Leiden',
     url: `${BASE}/leiden/`,
-    tagline: 'Edina evreninin rehberi.',
-    description: 'La Merite, Thistle, Nivose, Parlamento ve Edina siyaseti, Edina haritası, akademi ve notlar: Edina dünyasını tek yerde düzenle ve keşfet.',
-    category: 'Edina',
-    tags: ['Dünya', 'Harita', 'Notlar'],
+    tagline: 'Planların, paran, notların: bütün düzenin tek yerde.',
+    description: 'Kişisel yönetim uygulaması. Nivose ile günlük planlarını ve aylık hedeflerini, Thistle ile varlıklarını, harcamalarını ve sabit giderlerini, La Merite ile emeğini ve birikimini takip et. Yeteneklerin, Edina haritan ve iç içe sayfalı notların da aynı yerde.',
+    category: 'Araçlar',
+    tags: ['Planlama', 'Bütçe', 'Notlar'],
     icon: `${BASE}/leiden/icons/icon-192.png`,
     shots: ['shots/leiden-cover.jpg', 'shots/leiden.jpg'],
-    emoji: '🗺️',
-    colors: ['#1d1458', '#6d5dfc']
+    emoji: '🗓️',
+    colors: ['#32104a', '#7a35b0'],
+    features: ['Günlük plan, aylık hedef ve önemli günler', 'Varlık, harcama ve sabit gider takibi', 'Haftalık emek ve sermaye özeti', 'Markdown destekli, iç içe sayfalı notlar', 'JSON yedek ve isteğe bağlı GitHub senkronu'],
+    lang: 'Türkçe',
+    offline: true
   },
   {
     id: 'cabinetdedina',
