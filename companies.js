@@ -159,6 +159,7 @@ const COMPANY_DATA = {
     "carmerine": "carmen",
     "amor-director": "amor",
     "carmen-3d-studio": "carmen",
+    "carmen-creator": "carmen",
     "yumis": "tarik",
     "aleina": "puki",
     "puki-art": "puki",

@@ -83,6 +83,8 @@ const NIGHT = {
     story: 'Duyular, temeller ve sağlık üzerine açık, sade anlatımlar. Keşfet\'te gez, bir seansa katıl, işine yarayanı favorilerine ekle. Bilgilerin cihazında kalır, kimseye hesap vermezsin.' },
   'carmen-3d-studio': { mood: 'Atölye', tease: 'Hayalindeki yetişkin karakteri kıvrım kıvrım yont, giydir ve sana doğru yürüt.',
     story: 'Ona bir isim, bir yaş ve bir hikâye ver, sonra ışığın altında yürüyüşünü izle. Kararsız kaldığında "Rastgele" seni hiç düşünmediğin biriyle tanıştırır. Beğendiğin anın resmini al, karakterini GLB olarak indir ya da dosyada sakla.' },
+  'carmen-creator': { mood: 'Atölye', tease: 'Saçından bakışına, elbisesinden huyuna kadar sen seç. Onu anlatan cümleler kendiliğinden gelsin.',
+    story: 'Bir isim ver, görünüşünü ve kıyafetini seç, bir poz ya da olay ekle; kısa tanıtımı Türkçe ve İngilizce yazılsın. Kararsızsan "Tamamen rastgele" seni yeni biriyle tanıştırır. Bütün karakterler yetişkin ve kurgusal; hepsi yalnızca senin tarayıcında durur.' },
   'lara-gallery': { mood: 'Atölye', tease: 'Yalnızca sana ait bir albüm. Kapısı kapalı, ışığı sıcak.',
     story: 'Fotoğraflarını albümlere, temalara ve etiketlere ayır; favorilerini hep elinin altında tut. "Keşfet" onları karışık sırayla önüne getirir, unuttuğun bir an yeniden ısınır.' },
   'lara-gallery-2': { mood: 'Atölye', tease: 'Aynı mahremiyet, bu kez sakura pembesi. Anıların burada uyur.',
@@ -343,6 +345,21 @@ const APPS = [
     shots: ['shots/carmen-3d-studio-cover.jpg', 'shots/carmen-3d-studio-2.jpg', 'shots/carmen-3d-studio-3.jpg', 'shots/carmen-3d-studio.jpg'],
     emoji: '🗿',
     colors: ['#1c161b', '#a65ebb'],
+    adult: true
+  },
+  {
+    id: 'carmen-creator',
+    name: 'Carmen Creator',
+    url: `${BASE}/carmen-creator/`,
+    tagline: 'Karakter oluştur, kısa tanıtımını yaz.',
+    description: 'Kişilik, görünüş, stil ve kıyafet seçerek karakter oluştur; kısa tanıtımı seçimlerinden Türkçe ve İngilizce olarak kendiliğinden yazılsın. Hazır stillerle ya da tamamen rastgele karakter üret, poz ve olay ekle, metni düzenleyip kopyala. Karakterler tarayıcında saklanır, yedeğini indirip geri yükleyebilirsin. Yalnızca yetişkinler için; tüm karakterler kurgusal ve en az 18 yaşındadır.',
+    category: 'Yaratıcı',
+    tags: ['Karakter', 'Tanıtım', '18+'],
+    icon: `${BASE}/carmen-creator/icons/icon-512.png`,
+    shots: ['shots/carmen-creator-cover.jpg', 'shots/carmen-creator.jpg', 'shots/carmen-creator-2.jpg'],
+    emoji: '🪄',
+    colors: ['#4e2370', '#a65ebb'],
+    lang: 'Türkçe',
     adult: true
   },
   {
