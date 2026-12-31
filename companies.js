@@ -166,6 +166,7 @@ const COMPANY_DATA = {
     "gracie-designer": "gracie",
     "gracie-creator": "gracie",
     "sanem-studio": "edina",
+    "sanem-cover-maker": "edina",
     "amor-searcher": "amor",
     "chat-simulator": "tarik",
     "tarikhurmaportfolio": "tarik",

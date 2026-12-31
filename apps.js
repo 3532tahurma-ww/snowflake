@@ -432,6 +432,21 @@ const APPS = [
     colors: ['#00aff0', '#6366f1']
   },
   {
+    id: 'sanem-cover-maker',
+    name: 'Sanem Cover Maker',
+    url: `${BASE}/sanem-cover-maker/`,
+    tagline: 'Uygulamaların için kapak resmi tasarla.',
+    description: 'Uygulaman için tarayıcıda 1600×1000 kapak hazırla. Bir tema seç, başlığını ve sloganını yaz, ekran görüntülerini telefon, tarayıcı penceresi ya da polaroid düzenine yerleştir. Bitince PNG veya JPG olarak indir. Projelerin tarayıcında saklanır, JSON dosyasıyla başka cihaza taşıyabilirsin.',
+    category: 'Yaratıcı',
+    tags: ['Kapak', 'Tasarım', 'Görsel'],
+    icon: `${BASE}/sanem-cover-maker/icons/icon.svg`,
+    shots: ['shots/sanem-cover-maker-cover.jpg', 'shots/sanem-cover-maker.jpg', 'shots/sanem-cover-maker-2.jpg'],
+    emoji: '🖼️',
+    colors: ['#151a38', '#e0489b'],
+    features: ['15 hazır tema, 16 yazı tipi', '9 görsel düzeni: telefon, tarayıcı, polaroid, kolaj ve dahası', 'Gölge, neon ve 3D blok başlık efektleri', 'Kar, bokeh ve gül yaprağı gibi arka plan süsleri', 'PNG, JPG ve JSON çıktısı'],
+    lang: 'Türkçe'
+  },
+  {
     id: 'sanem-studio',
     name: 'Sanem Studio',
     url: `${CANVO}/sanem-studio/`,
