@@ -94,11 +94,11 @@
 
   <main>
     <section id="home">
-      <div class="launcher" role="group" aria-label="Uygulamalar">
-        <div class="launcher-pages" id="launcherPages"></div>
-        <div class="launcher-dots" id="launcherDots" aria-hidden="true"></div>
-        <div class="launcher-dock" id="launcherDock"></div>
-      </div>
+      <button class="launcher-open" id="launcherOpen">
+        <span class="launcher-peek" id="launcherPeek"></span>
+        <strong>Tüm uygulamalar</strong>
+        <span aria-hidden="true">›</span>
+      </button>
 
       <div class="intro">
         <div class="intro-text">
@@ -469,6 +469,13 @@
     <button class="lb-nav next" id="lbNext" aria-label="Sonraki">›</button>
     <button class="close" id="lbClose" aria-label="Kapat">✕</button>
   </dialog>
+
+  <div class="launcher" id="launcher" role="dialog" aria-label="Tüm uygulamalar" hidden>
+    <button class="launcher-close" id="launcherClose" aria-label="Kapat">✕</button>
+    <div class="launcher-pages" id="launcherPages"></div>
+    <div class="launcher-dots" id="launcherDots" aria-hidden="true"></div>
+    <div class="launcher-dock" id="launcherDock"></div>
+  </div>
 
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-pill" id="vPill">

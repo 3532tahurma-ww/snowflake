@@ -192,9 +192,12 @@ function badgesHtml(app) {
   return `<div class="badges">${b ? `<span class="badge ${b.cls}">${b.text}</span>` : ''}${app.adult ? '<span class="badge adult">18+</span>' : ''}</div>`;
 }
 
+// The viewer or the mobile launcher covers the whole page, so nothing behind it needs to move
+const covered = () => document.body.matches('.viewing, .launching');
+
 /* ---------- In-app viewer ---------- */
 const viewer = $('#viewer');
-const frame = $('#vFrame');
+let frame = $('#vFrame');
 const FRAME_TIMEOUT = 12000;
 let frameTimer;
 
@@ -210,19 +213,20 @@ function loadFrame(url) {
   clearTimeout(frameTimer);
   $('#vError').hidden = true;
   $('#vLoading').hidden = false;
-  if (url.includes('#') && frame.src === url) {
-    // The same address with a hash would only scroll: empty the frame first to really reload it
-    frame.src = 'about:blank';
-    setTimeout(() => { if (!viewer.hidden) frame.src = url; }, 50);
-  } else frame.src = url;
+  // A new frame for every load: a reused one adds its own entries to the browser history and holds on to the old app's memory
+  const next = frame.cloneNode(false);
+  next.src = url;
+  next.onload = () => {
+    if (frame !== next || !navigator.onLine) return;
+    clearTimeout(frameTimer);
+    $('#vLoading').hidden = $('#vError').hidden = true;
+  };
+  frame.remove();
+  frame = next;
+  $('.viewer-stage').prepend(frame);
   if (!navigator.onLine) return showFrameError('Çevrimdışısın. Bağlantın gelince tekrar dene.');
   frameTimer = setTimeout(() => showFrameError('Uygulama yanıt vermiyor ya da içeride açılmayı engelliyor olabilir. Yeni sekmede açmayı dene.'), FRAME_TIMEOUT);
 }
-frame.addEventListener('load', () => {
-  if (frame.src === 'about:blank' || !navigator.onLine) return;
-  clearTimeout(frameTimer);
-  $('#vLoading').hidden = $('#vError').hidden = true;
-});
 
 let viewing;
 // url: a page inside the app, when a link leads deeper than its start page
@@ -248,15 +252,16 @@ function closeViewer() {
   viewer.hidden = true;
   document.body.classList.remove('viewing');
   clearTimeout(frameTimer);
-  frame.src = 'about:blank';
+  frame.remove();
 }
+// Not history.back(): pages visited inside the app are in the history too, so it could stay in the app
 function leaveViewer() {
-  if (history.state?.viewer) history.back();
-  else { closeViewer(); history.replaceState(null, '', './'); }
+  closeViewer();
+  history.replaceState($('#launcher').hidden ? null : { launcher: true }, '', './');
 }
 $('#vBack').onclick = leaveViewer;
 $('#vReload').onclick = $('#vRetry').onclick = () => loadFrame($('#vTab').href);
-$('#vTab').onclick = $('#vErrorTab').onclick = () => closeViewer();
+$('#vTab').onclick = $('#vErrorTab').onclick = () => setTimeout(leaveViewer);
 $('#vSwitch').onclick = () => openPalette();
 $('#vFav').onclick = () => viewing && toggleFav(viewing.id);
 $('#vInfo').onclick = () => { const app = viewing; leaveViewer(); showDetail(app); };
@@ -329,6 +334,7 @@ pillBtn.addEventListener('click', e => { if (e.detail === 0) toggleMenu(); }); /
 addEventListener('popstate', e => {
   if (e.state?.viewer && byId(e.state.viewer)) openApp(byId(e.state.viewer));
   else if (!viewer.hidden) closeViewer();
+  else hideLauncher();
 });
 
 /* ---------- Hero carousel ---------- */
@@ -364,7 +370,7 @@ function renderHero() {
 }
 function restartHero() {
   clearInterval(heroTimer);
-  heroTimer = setInterval(() => { heroIndex = (heroIndex + 1) % featured.length; renderHero(); }, 6000);
+  heroTimer = setInterval(() => { if (document.hidden || covered()) return; heroIndex = (heroIndex + 1) % featured.length; renderHero(); }, 6000);
 }
 
 /* ---------- New & updated row ---------- */
@@ -963,7 +969,7 @@ function renderIntro() {
   };
 }
 
-// Mobile only (see .launcher): a phone home screen. Icons open the app right away; games come last
+// Full-screen phone home screen, opened from the button on the mobile home page. Icons open the app right away; games come last
 const LAUNCHER_PAGE = 20;
 function launcherEl(app) {
   const b = document.createElement('button');
@@ -995,6 +1001,19 @@ function renderLauncher() {
   strip.onscroll = paintDots;
   paintDots();
 }
+function openLauncher() {
+  $('#launcher').hidden = false;
+  document.body.classList.add('launching');
+  if (!$('#launcherPages').children.length) renderLauncher();
+  history.pushState({ launcher: true }, '');
+}
+function hideLauncher() {
+  $('#launcher').hidden = true;
+  document.body.classList.remove('launching');
+}
+$('#launcherPeek').append(...featured.slice(0, 4).map(app => iconEl(app, 'tiny')));
+$('#launcherOpen').onclick = openLauncher;
+$('#launcherClose').onclick = () => { hideLauncher(); history.replaceState(null, ''); };
 
 // Each panel sells one page: a slogan, one featured app and a row of the others
 function promoEl(p) {
@@ -1461,7 +1480,9 @@ $('#sForm').onsubmit = async e => {
   let w, h, flakes = [], raf;
 
   function resize() {
-    const dpr = devicePixelRatio || 1;
+    // Phones resize the page whenever the address bar slides away: keep the snow as it is
+    if (w === innerWidth && Math.abs(innerHeight - h) < 160) return;
+    const dpr = innerWidth <= 720 ? 1 : devicePixelRatio || 1;
     w = innerWidth; h = innerHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1505,7 +1526,7 @@ $('#sForm').onsubmit = async e => {
     }
     raf = requestAnimationFrame(frame);
   }
-  const running = () => !document.hidden && document.body.classList.contains('viewing') === false;
+  const running = () => !document.hidden && !covered();
   addEventListener('resize', resize);
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', sync);
@@ -1533,7 +1554,6 @@ restartHero();
 renderFresh();
 renderNews();
 renderCatTiles();
-renderLauncher();
 renderIntro();
 renderPromos();
 renderCompanies();

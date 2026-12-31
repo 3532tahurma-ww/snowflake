@@ -414,7 +414,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 }
 
 /* In-app viewer */
-body.viewing { overflow: hidden; }
+body:is(.viewing, .launching) { overflow: hidden; }
+body:is(.viewing, .launching) :is(main, .topbar, #snow), body.viewing .launcher { visibility: hidden; }
 .viewer { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--bg); }
 .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
@@ -622,25 +623,36 @@ footer { text-align: center; color: var(--muted); padding: 40px 0 30px; font-siz
 .detail-related { margin-top: 28px; }
 
 /* Home: introduction */
-.launcher { display: none; }
+.launcher-open { display: none; }
+.launcher {
+  position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; color: #fff;
+  padding: calc(8px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
+  background: radial-gradient(120% 60% at 15% 0%, #7dd3fc, transparent 70%), radial-gradient(110% 60% at 100% 45%, #a78bfa, transparent 70%), linear-gradient(180deg, #2563eb, #1e1b4b);
+}
+.launcher-close { flex: none; align-self: flex-end; width: 44px; height: 44px; margin: 0 14px 6px; border: 0; border-radius: 50%; background: #0003; color: inherit; font-size: 17px; cursor: pointer; }
+.launcher-pages { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.launcher-pages::-webkit-scrollbar { display: none; }
+.launcher-page { flex: 0 0 100%; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; padding: 4px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2.6vh, 28px) 8px; align-content: start; }
+.launcher-app { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 6px; }
+.launcher-app .icon { width: 62px; height: 62px; border-radius: 15px; font-size: 30px; }
+.launcher-app span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; line-height: 1.3; text-shadow: 0 1px 3px #0008; }
+.launcher-app:active .icon { filter: brightness(.7); }
+.launcher :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
+.launcher-dots { flex: none; display: flex; justify-content: center; gap: 8px; padding: 14px 0; }
+.launcher-dots i { width: 7px; height: 7px; border-radius: 50%; background: #fff6; }
+.launcher-dots i.on { background: #fff; }
+.launcher-dock { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 12px; padding: 13px 4px; border-radius: 28px; background: #ffffff38; }
+.launcher-dock span { display: none; }
 @media (max-width: 720px) {
-  .launcher {
-    display: block; margin: 12px 0 8px; padding: 22px 0 12px; border-radius: 36px; overflow: hidden; color: #fff; box-shadow: var(--shadow);
-    background: radial-gradient(120% 60% at 15% 0%, #7dd3fc, transparent 70%), radial-gradient(110% 60% at 100% 45%, #a78bfa, transparent 70%), linear-gradient(180deg, #2563eb, #1e1b4b);
+  .launcher-open {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 12px 0 4px; padding: 10px 16px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--card-hi); color: var(--text); font: inherit; font-size: 16px; text-align: left;
   }
-  .launcher-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .launcher-pages::-webkit-scrollbar { display: none; }
-  .launcher-page { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; padding: 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 8px; align-content: start; }
-  .launcher-app { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; justify-items: center; gap: 6px; }
-  .launcher-app .icon { width: 60px; height: 60px; border-radius: 14px; font-size: 30px; }
-  .launcher-app span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; text-shadow: 0 1px 3px #0008; }
-  .launcher-app:active .icon { filter: brightness(.7); }
-  .launcher-app:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
-  .launcher-dots { display: flex; justify-content: center; gap: 8px; padding: 18px 0 14px; }
-  .launcher-dots i { width: 7px; height: 7px; border-radius: 50%; background: #fff6; }
-  .launcher-dots i.on { background: #fff; }
-  .launcher-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 12px; padding: 13px 2px; border-radius: 28px; background: #ffffff38; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .launcher-dock span { display: none; }
+  .launcher-open strong { flex: 1; }
+  .launcher-peek { display: flex; gap: 4px; }
+  /* Blurring what is behind every card again on each snow frame is too heavy for phones */
+  .topbar { background: var(--bg); }
+  *, dialog::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 32px 0 48px; }
 .intro h1 { margin: 0 0 18px; font-size: clamp(38px, 6vw, 68px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
