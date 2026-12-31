@@ -439,6 +439,7 @@ function newsEl(p) {
       <h3>${escapeHtml(p.title)}</h3>
       <p>${escapeHtml(p.body || '')}</p>
       ${newsItemsHtml(p)}
+      ${p.page ? '<button class="btn ghost small-btn news-read">Devamını oku →</button>' : ''}
     </div>`;
   const icon = p.app ? iconEl(p.app, 'small') : Object.assign(new Image(), { src: 'icons/icon.svg', alt: '', className: 'news-logo' });
   el.querySelector('.news-meta').prepend(icon);
@@ -449,7 +450,7 @@ function newsEl(p) {
   }
   if (p.app) {
     el.classList.add('link');
-    el.onclick = () => showDetail(p.app);
+    el.onclick = () => (p.page ? showPost(p) : showDetail(p.app));
   }
   return el;
 }
@@ -470,6 +471,33 @@ function renderNews() {
 }
 $('#newsMore').onclick = () => { newsShown += NEWS_PAGE; renderNews(); };
 
+// A post with a page of its own (page in news.js)
+let postReturn = 'news';
+function showPost(p) {
+  const cur = VIEWS.find(v => v !== 'post' && !$(`#${v}`).hidden);
+  // Coming back from the app page this post opened: keep the earlier way back
+  if (cur && !(cur === 'detail' && detailReturn === 'post')) postReturn = cur;
+  $('#postMeta').innerHTML = `<strong>${escapeHtml(p.app ? p.app.name : 'Snowflake')}</strong><span class="tag cat">${escapeHtml(p.type)}</span><time class="muted small">${fmtDate(p.at)}</time>`;
+  if (p.app) $('#postMeta').prepend(iconEl(p.app, 'small'));
+  $('#postTitle').textContent = p.title;
+  $('#postText').innerHTML = p.page;
+  const img = p.img || p.app?.shots?.[0];
+  const pics = [...$('#postText').querySelectorAll('figure img')];
+  const all = [img, ...pics.map(i => i.getAttribute('src'))].filter(Boolean);
+  $('#postCover').hidden = !img;
+  $('#postCover').replaceChildren(...(img ? [Object.assign(new Image(), { src: img, alt: '' })] : []));
+  $('#postCover').onclick = () => openLightbox(all, 0);
+  pics.forEach((el, i) => el.onclick = () => openLightbox(all, i + all.length - pics.length));
+  $('#postActions').innerHTML = p.app ? `<button class="btn primary">${isGame(p.app) ? '▶ Oyna' : '▶ Aç'}</button><button class="btn ghost">Detaylar</button>` : '';
+  if (p.app) {
+    const [open, info] = $('#postActions').children;
+    open.onclick = () => openApp(p.app);
+    info.onclick = () => (postReturn === 'detail' ? goView('detail') : showDetail(p.app));
+  }
+  goView('post');
+}
+$('#postBack').onclick = () => goView(postReturn);
+
 // The app's own posts on its page
 function paintAppNews(app) {
   const list = newsPosts().filter(p => p.app === app);
@@ -479,7 +507,10 @@ function paintAppNews(app) {
       <div class="news-meta"><time class="muted small">${fmtDate(p.at)}</time><span class="tag cat">${escapeHtml(p.type)}</span></div>
       <h5>${escapeHtml(p.title)}</h5>
       ${p.auto ? '' : `<p>${escapeHtml(p.body || '')}</p>${newsItemsHtml(p)}`}
+      ${p.page ? '<button class="btn ghost small-btn news-read">Devamını oku →</button>' : ''}
     </article>`).join('');
+  const pages = list.filter(p => p.page);
+  $('#dNews').querySelectorAll('.news-read').forEach((b, i) => b.onclick = () => showPost(pages[i]));
 }
 
 /* ---------- Categories ---------- */const catOf = name => CATEGORIES.find(c => c.name === name) || { name, emoji: '📦', desc: '', colors: ['#0284c7', '#6366f1'] };
@@ -1252,9 +1283,9 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'news', 'companies', 'company', 'games', 'madam', 'night', 'minerva', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'night', 'minerva', 'category', 'library', 'detail'];
 function showView(view) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === (view === 'post' ? 'news' : view)));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
   // The night palette also covers a detail page opened from the night view
   document.body.classList.toggle('night', view === 'night' || (view === 'detail' && detailReturn === 'night'));
