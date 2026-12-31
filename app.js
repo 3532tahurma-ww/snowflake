@@ -963,6 +963,39 @@ function renderIntro() {
   };
 }
 
+// Mobile only (see .launcher): a phone home screen. Icons open the app right away; games come last
+const LAUNCHER_PAGE = 20;
+function launcherEl(app) {
+  const b = document.createElement('button');
+  b.className = 'launcher-app';
+  b.setAttribute('aria-label', app.name);
+  b.append(iconEl(app), Object.assign(document.createElement('span'), { textContent: app.name }));
+  b.onclick = () => openApp(app);
+  return b;
+}
+function renderLauncher() {
+  const dock = featured.slice(1, 5);
+  const rest = APPS.filter(a => a !== featured[0] && !dock.includes(a));
+  const list = [featured[0], ...rest.filter(a => !isGame(a)), ...rest.filter(isGame)];
+  const pages = [];
+  for (let i = 0; i < list.length; i += LAUNCHER_PAGE) {
+    const page = document.createElement('div');
+    page.className = 'launcher-page';
+    page.append(...list.slice(i, i + LAUNCHER_PAGE).map(launcherEl));
+    pages.push(page);
+  }
+  const strip = $('#launcherPages');
+  strip.replaceChildren(...pages);
+  $('#launcherDock').replaceChildren(...dock.map(launcherEl));
+  $('#launcherDots').replaceChildren(...pages.map(() => document.createElement('i')));
+  const paintDots = () => {
+    const current = Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+    [...$('#launcherDots').children].forEach((dot, i) => dot.classList.toggle('on', i === current));
+  };
+  strip.onscroll = paintDots;
+  paintDots();
+}
+
 // Each panel sells one page: a slogan, one featured app and a row of the others
 function promoEl(p) {
   const app = byId(p.feature) || p.apps[0];
@@ -1500,6 +1533,7 @@ restartHero();
 renderFresh();
 renderNews();
 renderCatTiles();
+renderLauncher();
 renderIntro();
 renderPromos();
 renderCompanies();
