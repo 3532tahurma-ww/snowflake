@@ -396,6 +396,7 @@
           <p class="mv-lead">Leau, hiç üretilmemiş bir oyun konsolu: küçük bir ekranı, 16 rengi ve altı tuşu var. Kodunu yaz, karakterini çiz, müziğini yap; oyunun yanı başında çalışsın. Bitince arkadaşına bir bağlantı gönder.</p>
           <div class="actions">
             <button class="btn primary" data-lw>Leau'yu aç</button>
+            <button class="btn ghost" data-goto="arcade">10 örnek oyunu oyna</button>
             <button class="btn ghost" id="lwDetail">Uygulama detayları</button>
           </div>
         </div>
@@ -472,6 +473,48 @@
         <h2>Elin klavyedeyken</h2>
         <dl class="mv-keys" id="lwKeys"></dl>
       </section>
+    </section>
+
+    <section id="arcade" hidden>
+      <button class="btn ghost" data-goto="leau">← Leau</button>
+      <header class="arc-head">
+        <h1>Leau Oyun Salonu</h1>
+        <p class="mv-lead">On küçük oyun, hepsi 128 × 128 piksel. Birini seç, hemen burada oyna; beğendiğinin kodunu açıp kendi oyununa çevir.</p>
+      </header>
+
+      <div class="arc-play" id="arcPlay">
+        <div class="arc-console">
+          <div class="arc-screen">
+            <canvas id="arcCanvas" width="128" height="128" tabindex="0" aria-label="Oyun ekranı"></canvas>
+            <button class="arc-poster" id="arcPoster"><img alt="" width="128" height="128"><span>▶ Oyna</span></button>
+          </div>
+          <p class="arc-status" id="arcStatus" role="status"></p>
+          <div class="arc-pad" id="arcPad">
+            <div class="arc-dpad">
+              <button data-btn="2" aria-label="Yukarı">▲</button>
+              <button data-btn="0" aria-label="Sol">◀</button>
+              <button data-btn="1" aria-label="Sağ">▶</button>
+              <button data-btn="3" aria-label="Aşağı">▼</button>
+            </div>
+            <div class="arc-ab"><button data-btn="5">X</button><button data-btn="4">Z</button></div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <p class="arc-genre" id="arcGenre"></p>
+          <h2 id="arcName"></h2>
+          <p class="mv-lead" id="arcText"></p>
+          <dl class="arc-controls" id="arcControls"></dl>
+          <div class="actions">
+            <button class="btn primary" id="arcStart">Oyna</button>
+            <button class="btn ghost" id="arcStop" hidden>Durdur</button>
+            <button class="btn ghost" id="arcEdit">Kodunu Leau'da aç</button>
+          </div>
+          <p class="muted small" id="arcLearn"></p>
+        </div>
+      </div>
+
+      <h2 class="arc-title">Kartuşlar</h2>
+      <div class="arc-grid" id="arcGrid"></div>
     </section>
 
     <section id="category" class="cat-panel" hidden>

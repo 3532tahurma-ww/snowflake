@@ -946,6 +946,59 @@ body.leau .btn.primary { background: #3fa7f0; color: #0b0b12; box-shadow: none; 
   .mv-code { padding: 16px; font-size: 12.5px; }
 }
 
+/* Leau Arcade: a console and its cartridges, in Leau's colors */
+.arc-head { padding: 36px 0 8px; }
+.arc-head h1 { margin: 0 0 14px; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.025em; }
+.arc-play { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 48px; align-items: center; scroll-margin: 90px 0 20px; }
+.arc-console { padding: 24px; border: 1px solid var(--line); border-radius: 22px 22px 60px 22px; background: var(--card-hi); box-shadow: var(--shadow); }
+.arc-screen { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #0b0b12; }
+.arc-screen canvas, .arc-poster, .arc-poster img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.arc-screen canvas { outline: none; }
+.arc-screen:focus-within { box-shadow: 0 0 0 3px var(--accent); }
+.arc-poster { padding: 0; border: 0; background: none; cursor: pointer; }
+.arc-poster[hidden] { display: none; }
+.arc-poster img { filter: brightness(.5); }
+.arc-poster span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 26px; border-radius: 8px; background: var(--accent); color: #0b0b12; font: 700 20px var(--mv-serif); white-space: nowrap; }
+.arc-poster:hover img { filter: brightness(.75); }
+.arc-status { min-height: 1.4em; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.arc-pad { display: none; justify-content: space-between; align-items: center; padding-top: 12px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.arc-pad button { border: 1px solid var(--line); border-radius: 10px; background: #0b0b12; color: var(--text); font: 700 18px var(--mv-serif); touch-action: none; }
+.arc-pad button.down { background: var(--accent); color: #0b0b12; }
+.arc-dpad { display: grid; grid-template: repeat(3, 52px) / repeat(3, 52px); }
+.arc-dpad [data-btn="2"] { grid-area: 1 / 2; }
+.arc-dpad [data-btn="0"] { grid-area: 2 / 1; }
+.arc-dpad [data-btn="1"] { grid-area: 2 / 3; }
+.arc-dpad [data-btn="3"] { grid-area: 3 / 2; }
+.arc-ab { display: flex; gap: 14px; }
+.arc-ab button { width: 62px; height: 62px; border-radius: 50%; }
+.arc-genre { margin: 0 0 6px; color: var(--accent); font: 15px var(--mv-serif); }
+.arc-info h2 { margin: 0 0 14px; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.02em; }
+.arc-controls { margin: 0 0 26px; }
+.arc-controls div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.arc-controls dd { margin: 0; color: var(--muted); }
+.arc-controls kbd { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); font: 13px var(--mv-serif); }
+#arcade .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#arcLearn { margin: 18px 0 0; }
+.arc-title { margin: 72px 0 18px; font-size: 26px; }
+.arc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-bottom: 60px; }
+.arc-card { display: grid; gap: 2px; padding: 10px 10px 14px; border: 0; border-top: 10px solid var(--cart); border-radius: 10px; background: #1f2a4a; color: #f4f1e8; font: inherit; text-align: left; cursor: pointer; }
+.arc-card img { display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 4px; image-rendering: pixelated; }
+.arc-card span { font-size: 14px; color: #a8acb8; }
+.arc-card:hover, .arc-card[aria-pressed="true"] { background: #2a3352; }
+.arc-card[aria-pressed="true"] { outline: 2px solid #3fa7f0; }
+#arcade button:focus-visible, .arc-card:focus-visible { outline: 2px solid #3fa7f0; outline-offset: 3px; }
+@media (pointer: coarse) {
+  .arc-pad { display: flex; }
+}
+@media (max-width: 960px) {
+  .arc-play { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .arc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .arc-console { padding: 12px 12px 18px; }
+  .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
 /* Viewer loading / error */
 .viewer-stage { position: relative; flex: 1; display: flex; }
 .viewer-state {

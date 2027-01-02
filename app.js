@@ -231,6 +231,7 @@ function loadFrame(url) {
 let viewing;
 // url: a page inside the app, when a link leads deeper than its start page
 function openApp(app, url = app.url) {
+  stopArcade();
   viewing = app;
   markOpened(app);
   $('#vTitle').replaceChildren(iconEl(app, 'tiny'), Object.assign(document.createElement('span'), { textContent: app.name }));
@@ -1063,6 +1064,102 @@ function renderLeau() {
   });
 }
 
+/* ---------- Leau Arcade (LEAU_GAMES in leau.js) ---------- */
+const arcadeShot = game => `shots/leau-oyun-${game.id}.png`;
+function arcadeCardEl(game) {
+  const b = document.createElement('button');
+  b.className = 'arc-card';
+  b.dataset.game = game.id;
+  b.style.setProperty('--cart', LEAU.palette[game.color]);
+  b.innerHTML = `
+    <img src="${arcadeShot(game)}" width="128" height="128" loading="lazy" alt="">
+    <strong>${escapeHtml(game.name)}</strong>
+    <span>${escapeHtml(game.genre)}</span>`;
+  b.onclick = () => {
+    if ($('#arcade').hidden) goView('arcade');
+    playArcade(game);
+    $('#arcPlay').scrollIntoView({ block: 'nearest' });
+  };
+  return b;
+}
+
+// Leau's engine, loaded from Leau itself on the first game
+let arcadeRuntime, arcadeGame, arcadeRun = 0;
+const arcadeCart = async game => {
+  const res = await fetch(`${byId('leau').url}carts/${game.id}.leau`);
+  if (!res.ok) throw new Error(res.status);
+  return res.text();
+};
+async function loadArcadeRuntime() {
+  const base = byId('leau').url;
+  const [{ default: createLeau }, { createRuntime }] = await Promise.all([import(`${base}leau.js`), import(`${base}runtime.js`)]);
+  const canvas = $('#arcCanvas');
+  const runtime = createRuntime({
+    M: await createLeau(), canvas, workletUrl: `${base}audio-worklet.js`,
+    acceptKeys: () => document.activeElement === canvas,
+    onError: () => { stopArcade(); $('#arcStatus').textContent = 'Oyun bir hatayla durdu. Yeniden başlatmayı dene.'; }
+  });
+  runtime.bindTouch($('#arcPad'));
+  return runtime;
+}
+function selectArcade(game) {
+  arcadeGame = game;
+  $('#arcPoster img').src = arcadeShot(game);
+  $('#arcPoster').setAttribute('aria-label', `${game.name} oyna`);
+  $('#arcGenre').textContent = game.genre;
+  $('#arcName').textContent = game.name;
+  $('#arcText').textContent = game.text;
+  $('#arcControls').innerHTML = game.controls.map(([key, text]) => `<div><dt><kbd>${escapeHtml(key)}</kbd></dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+  $('#arcLearn').textContent = `Kodunda ne var: ${game.learn}.`;
+  document.querySelectorAll('#arcGrid .arc-card').forEach(c => c.setAttribute('aria-pressed', c.dataset.game === game.id));
+}
+function paintArcade(playing) {
+  $('#arcade').classList.toggle('playing', playing);
+  $('#arcPoster').hidden = playing;
+  $('#arcStop').hidden = !playing;
+  $('#arcStart').textContent = playing ? 'Baştan başlat' : 'Oyna';
+}
+async function playArcade(game) {
+  stopArcade();
+  selectArcade(game);
+  const run = arcadeRun;
+  $('#arcStatus').textContent = 'Oyun yükleniyor…';
+  try {
+    arcadeRuntime ??= loadArcadeRuntime().catch(err => { arcadeRuntime = null; throw err; });
+    const [runtime, cart] = await Promise.all([arcadeRuntime, arcadeCart(game)]);
+    if (run !== arcadeRun) return; // stopped, or another game picked meanwhile
+    $('#arcStatus').textContent = '';
+    if (!runtime.run(cart)) return;
+    paintArcade(true);
+    $('#arcCanvas').focus({ preventScroll: true });
+    runtime.startAudio().catch(() => {}); // plays silently where audio is blocked
+  } catch {
+    if (run === arcadeRun) $('#arcStatus').textContent = 'Oyun yüklenemedi. Bağlantını kontrol edip yeniden dene.';
+  }
+}
+function stopArcade() {
+  arcadeRun++;
+  $('#arcStatus').textContent = '';
+  paintArcade(false);
+  arcadeRuntime?.then(r => { if ($('#arcPoster').hidden === false) r.stop(); }, () => {});
+}
+function renderArcade() {
+  $('#arcGrid').replaceChildren(...LEAU_GAMES.map(arcadeCardEl));
+  selectArcade(LEAU_GAMES[0]);
+  $('#arcPoster').onclick = $('#arcStart').onclick = () => playArcade(arcadeGame);
+  $('#arcStop').onclick = stopArcade;
+  $('#arcCanvas').onkeydown = e => { if (e.key === 'Escape') { stopArcade(); $('#arcStart').focus(); } };
+  $('#arcCanvas').onblur = () => { if (!$('#arcPoster').hidden) return; $('#arcStatus').textContent = 'Klavye için ekrana tıkla.'; };
+  $('#arcCanvas').onfocus = () => { $('#arcStatus').textContent = ''; };
+  $('#arcEdit').onclick = async () => {
+    try {
+      openApp(byId('leau'), `${byId('leau').url}#cart=${await leauShare(await arcadeCart(arcadeGame))}`);
+    } catch {
+      $('#arcStatus').textContent = 'Kod yüklenemedi. Bağlantını kontrol edip yeniden dene.';
+    }
+  };
+}
+
 /* ---------- Home: intro and promo panels ---------- */
 function renderIntro() {
   $('#introApps').textContent = APPS.length - games.length;
@@ -1158,13 +1255,13 @@ function promoEl(p) {
 function renderPromos() {
   const apps = {
     minerva: [byId('minerva')].filter(Boolean),
-    leau: [byId('leau')].filter(Boolean),
+    leau: byId('leau') ? [byId('leau'), ...LEAU_GAMES] : [],
     games: [...games].sort(GAME_SORTERS.picks),
     madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
     academies: academyApps(),
     night: adultOn ? nightApps() : []
   };
-  const card = { games: gameCardEl, madam: shelfCardEl, academies: shelfCardEl, night: nightCardEl };
+  const card = { leau: arcadeCardEl, games: gameCardEl, madam: shelfCardEl, academies: shelfCardEl, night: nightCardEl };
   $('#promos').replaceChildren(...PROMOS.filter(p => apps[p.view].length).map(p => promoEl({ ...p, apps: apps[p.view], card: card[p.view] })));
 }
 
@@ -1367,14 +1464,15 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'academies', 'night', 'minerva', 'leau', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'academies', 'night', 'minerva', 'leau', 'arcade', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === (view === 'post' ? 'news' : view)));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
   // The night palette also covers a detail page opened from the night view
   document.body.classList.toggle('night', view === 'night' || (view === 'detail' && detailReturn === 'night'));
   document.body.classList.toggle('minerva', view === 'minerva');
-  document.body.classList.toggle('leau', view === 'leau');
+  document.body.classList.toggle('leau', view === 'leau' || view === 'arcade');
+  if (view !== 'arcade') stopArcade();
   // On phones the tab row scrolls sideways: keep the active tab visible
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
@@ -1681,6 +1779,7 @@ renderMadam();
 renderAcademies();
 renderMinerva();
 renderLeau();
+renderArcade();
 if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;
 

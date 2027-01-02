@@ -135,7 +135,7 @@ const FEATURED = ['leiden', 'minerva', 'fairy-passions', 'wynox', 'starnova', 'c
 const INTRO_SHOTS = ['leiden', 'madam', 'wynox'];
 const PROMOS = [
   { view: 'minerva', feature: 'minerva', colors: ['#27335f', '#10162b'], title: 'Oynamakla kalma, kendi oyununu yap.', text: 'Minerva\'da kodunu yaz, karakterini çiz, bölümünü kur ve çalıştır. İlk satırını yazacaklar için dersler de içinde.', cta: 'Minerva\'yı tanı' },
-  { view: 'leau', feature: 'leau', colors: ['#1f2a4a', '#0b0b12'], title: '128 piksele bir oyun sığdır.', text: 'Leau küçücük bir oyun konsolu: 16 renk, altı tuş ve Lua. Kodunu yaz, karakterini çiz, müziğini yap, bağlantısını gönder.', cta: 'Leau\'yu tanı' },
+  { view: 'leau', feature: 'leau', colors: ['#1f2a4a', '#0b0b12'], title: '128 piksele bir oyun sığdır.', text: 'Leau küçücük bir oyun konsolu: 16 renk, altı tuş ve Lua. Kodunu yaz, karakterini çiz, müziğini yap; ya da on örnek oyundan birini hemen oyna.', cta: 'Leau\'yu tanı' },
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
   { view: 'academies', feature: 'lumiera-akademia', colors: ['#121c36', '#7b1e2e'], title: 'Merak ettiğin soruya bir akademi ayır.', text: 'Felsefe, matematik, tarih ve İslami ilimler. Dört akademide derslerle ilerle, makaleden makaleye geç.', cta: 'Akademileri gez' },
@@ -1595,7 +1595,7 @@ const APPS = [
     shots: ['shots/leau-cover.jpg', 'shots/leau.jpg', 'shots/leau-sprites.jpg', 'shots/leau-map.jpg', 'shots/leau-sfx.jpg', 'shots/leau-music.jpg', 'shots/leau-telefon.jpg', 'shots/leau-ornek.jpg', 'shots/leau-hata.jpg'],
     emoji: '👾',
     colors: ['#1f2a4a', '#3fa7f0'],
-    features: ['128 × 128 ekran, 16 renk, 60 kare', '256 sprite ve 128 × 64 karelik harita', 'Sprite ve harita editörü', 'Ses efekti ve 4 kanallı müzik editörü', 'Renklendirmeli Lua editörü ve tıklanan hata mesajları', 'Oyunun tamamını taşıyan paylaşım bağlantısı', 'Dokunmatik tuşlu tek dosya HTML çıktısı'],
+    features: ['128 × 128 ekran, 16 renk, 60 kare', 'Kodu açık 10 örnek oyun', '256 sprite ve 128 × 64 karelik harita', 'Sprite ve harita editörü', 'Ses efekti ve 4 kanallı müzik editörü', 'Renklendirmeli Lua editörü ve tıklanan hata mesajları', 'Oyunun tamamını taşıyan paylaşım bağlantısı', 'Dokunmatik tuşlu tek dosya HTML çıktısı'],
     lang: 'İngilizce',
     offline: true
   }

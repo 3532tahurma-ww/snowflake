@@ -45,3 +45,38 @@ end`,
     ['Ctrl + Z', 'Geri al'], ['Boşluk', 'Ses sekmelerinde çal, durdur'], ['Alt + tık', 'Tıkladığın rengi ya da karoyu seç'], ['← → ↑ ↓', 'Oyunda yön'], ['Z / C', 'Oyunda A tuşu'], ['X / V', 'Oyunda B tuşu']
   ]
 };
+
+// Leau Arcade page: Leau's own example games, played with Leau's own engine.
+// id: the cart in Leau's carts folder, shots/leau-oyun-<id>.png is a frame from the game. learn: what its code is worth opening for
+const LEAU_GAMES = [
+  { id: 'star-drift', name: 'Star Drift', genre: 'Nişancı', color: 12, tagline: 'Dalga dalga gelen düşmanları vur.',
+    text: 'Yıldızların arasında yukarıdan gelen düşmanları vur. Her dalgada biraz daha hızlanırlar; mor olanlar sana ateş eder. Üç canın var.',
+    controls: [['← → ↑ ↓', 'Uç'], ['Z', 'Basılı tut, ateş et']], learn: 'Mermi, düşman ve patlama listeleri' },
+  { id: 'brickfall', name: 'Brickfall', genre: 'Tuğla kırma', color: 9, tagline: 'Topu düşürmeden bütün tuğlaları kır.',
+    text: 'Topun çubuğun neresine çarptığı, hangi açıyla sekeceğini belirler. Kenarla vurursan ulaşamadığın köşelere gönderirsin. Her bölümde top hızlanır.',
+    controls: [['← →', 'Çubuğu kaydır'], ['Z', 'Topu at']], learn: 'Sekme açısı ve çarpışma' },
+  { id: 'glow-worm', name: 'Glow Worm', genre: 'Solucan', color: 11, tagline: 'Kıvılcımları ye, kendini ısırma.',
+    text: 'Yediğin her kıvılcımla uzarsın, yedikçe de hızlanırsın. Duvara ya da kendi kuyruğuna çarpınca biter.',
+    controls: [['← → ↑ ↓', 'Yön ver'], ['Z', 'Başla']], learn: 'Izgara üzerinde hareket' },
+  { id: 'lumen', name: 'Lumen', genre: 'Bulmaca', color: 10, tagline: 'Bütün ışıkları söndür.',
+    text: 'Bir kareye bastığında komşuları da değişir: yanan söner, sönen yanar. Acele yok, süre de yok. Her bölümün mutlaka bir çözümü var.',
+    controls: [['← → ↑ ↓', 'Kare seç'], ['Z', 'Işığı çevir'], ['X', 'Bölümü baştan al']], learn: 'Çözümü garanti bulmaca üretmek' },
+  { id: 'tiny-quest', name: 'Tiny Quest', genre: 'Macera', color: 3, tagline: 'Üç anahtarı bul, kapıyı aç, sandığa ulaş.',
+    text: 'Ormanda ve göllerin arasında üç anahtar saklı. Hepsini bulunca taş duvarların kapısı açılır. Balçıklara dokunma, üç kalbin var.',
+    controls: [['← → ↑ ↓', 'Yürü'], ['Z', 'Bitince yeniden başla']], learn: 'Sprite, harita ve kamera' },
+  { id: 'puck-duel', name: 'Puck Duel', genre: 'Hava hokeyi', color: 8, tagline: 'Bilgisayara karşı beş gole kadar.',
+    text: 'Alttaki kırmızı raket senin. Diske hareket hâlindeyken vurursan daha hızlı gider. Goller arttıkça bilgisayar da hızlanır; beşe ilk ulaşan kazanır.',
+    controls: [['← → ↑ ↓', 'Raketi oynat'], ['Z', 'Yeni maç']], learn: 'Basit bir rakip yapay zekâsı' },
+  { id: 'beat-lanes', name: 'Beat Lanes', genre: 'Ritim', color: 14, tagline: 'Notalar çizgiye gelince doğru oka bas.',
+    text: 'Notalar müzikle birlikte düşer. Dairenin tam içindeyken bas; on vuruşta bir puan çarpanın artar, kaçırınca sıfırlanır. Sesi açmayı unutma.',
+    controls: [['← ↓ ↑ →', 'Dört şerit'], ['Z', 'Başla']], learn: 'Müzikle eş zamanlı oyun' },
+  { id: 'night-road', name: 'Night Road', genre: '3D yarış', color: 2, tagline: 'Gece yolunda üç tur, zamana karşı.',
+    text: 'Mor tepelerin altında üç tur at. Virajlar seni dışarı savurur, yoldan çıkarsan yavaşlarsın, öndeki araca çarparsan hızın düşer.',
+    controls: [['↑ / Z', 'Gaz'], ['↓ / X', 'Fren'], ['← →', 'Direksiyon']], learn: 'Satır satır çizilen sahte 3D yol' },
+  { id: 'deep-maze', name: 'Deep Maze', genre: '3D labirent', color: 13, tagline: 'Labirentin içinden yeşil kapıyı bul.',
+    text: 'Duvarların arasında birinci şahıs gözünden yürürsün. Kaybolunca haritaya bak. Her kapının ardında yeni bir labirent var.',
+    controls: [['↑ ↓', 'Yürü'], ['← →', 'Dön'], ['X', 'Harita'], ['Z', 'Sonraki labirent']], learn: 'Işın göndererek 3D duvar çizmek' },
+  { id: 'vector-run', name: 'Vector Run', genre: '3D uçuş', color: 1, tagline: 'Altın halkalardan geç, bloklardan kaç.',
+    text: 'Çizgilerden kurulu bir dünyada hızlanarak uçarsın. Halkalar puan verir; küplere ve piramitlere üç kez çarpınca kalkanın biter.',
+    controls: [['← → ↑ ↓', 'Uç'], ['Z', 'Başla']], learn: 'Tel kafes 3D modeller' }
+];

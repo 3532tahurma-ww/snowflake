@@ -10,6 +10,15 @@ const NEWS = [
   {
     date: '2027-01-02',
     app: 'leau',
+    type: 'Yenilik',
+    title: 'Leau Oyun Salonu açıldı: on küçük oyun',
+    body: 'Uzay nişancısından ritim oyununa, sahte 3D yarıştan labirente on oyun Snowflake\'in içinde oynanıyor. Ana sayfadaki Leau panelinden bir kartuş seçmen yeter.',
+    items: ['Klavye, kumanda ya da dokunmatik tuşlar', 'Her oyunun kodu tek tıkla Leau\'da açılıyor'],
+    img: 'shots/leau-salon.jpg'
+  },
+  {
+    date: '2027-01-02',
+    app: 'leau',
     type: 'Güncelleme',
     title: 'Leau artık çiziyor, çalıyor ve paylaşıyor',
     body: 'Küçük konsola sprite, harita, ses efekti ve müzik editörleri geldi. Oyununu tek bir bağlantıyla gönderebilir ya da telefonda da oynanan bir HTML dosyası olarak indirebilirsin.',
