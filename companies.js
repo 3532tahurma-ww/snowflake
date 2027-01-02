@@ -204,6 +204,7 @@ const COMPANY_DATA = {
     "nihongo": "madam",
     "chinese": "madam",
     "hypatia-academy": "madam",
+    "lumiera-akademia": "madam",
     "medina-academy": "madam",
     "non-stop": "carmen",
     "gracie-ascendancy": "sewilea",

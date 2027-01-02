@@ -997,6 +997,22 @@ const APPS = [
     colors: ['#7b1e2e', '#ffffff']
   },
   {
+    id: 'lumiera-akademia',
+    name: 'Lumiera Akademia',
+    url: `${CANVO}/lumiera-akademia/`,
+    tagline: 'Gölgelerden ışığa, adım adım felsefe.',
+    description: 'Felsefeyi Antik Yunan\'dan Orta Çağ ve İslam felsefesine uzanan derslerle öğren. Her dersin sonunda kısa bir test var. Merak ettiğin filozofu ya da kavramı birbirine bağlı ansiklopedide aç, Düşünce Laboratuvarı\'nda Sokrates\'le tartış ve akıl yürütmeni sına.',
+    category: 'Eğitim',
+    tags: ['Felsefe', 'Ansiklopedi', 'Düşünce deneyi'],
+    icon: `${CANVO}/lumiera-akademia/icons/icon-512.png`,
+    shots: ['shots/lumiera-akademia-cover.jpg', 'shots/lumiera-akademia.jpg', 'shots/lumiera-akademia-2.jpg'],
+    emoji: '🏛️',
+    colors: ['#121c36', '#c9a24a'],
+    features: ['İki dönemde 14 ders ve ders sonu testleri', '100 maddelik, birbirine bağlı ansiklopedi', '9 düşünce deneyi ve Sokratik diyalog', 'Felsefi pusula, kıyas atölyesi ve doğruluk tablosu', 'Safsata avı', 'Kronoloji ve kişisel kitaplık'],
+    lang: 'Türkçe',
+    offline: true
+  },
+  {
     id: 'medina-academy',
     name: 'Medina Academy',
     url: `${CANVO}/medina-academy/`,
