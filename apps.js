@@ -18,7 +18,7 @@ const CATEGORIES = [
   { name: 'Sewilea Studio Games', games: true, emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
   { name: 'Bihune Games', games: true, emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
   { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
-  { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba ve kendi makineni kurduğun bir tasarım alanı. Çevrimdışı da çalışır.' },
+  { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba, kendi makineni kurduğun bir tasarım alanı ve düzene soktuğun bir atölye. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
   { name: 'Sosyal', emoji: '💬', colors: ['#2563eb', '#d946ef'], desc: 'Tanışma, sohbet ve eşleşme uygulamaları; akışı keşfet, yeni insanlarla tanış.' },
@@ -1423,6 +1423,29 @@ const APPS = [
     offline: true,
     emoji: '⚙️',
     colors: ['#a8823a', '#ef7f36']
+  },
+  {
+    id: 'chaos-to-order',
+    name: 'Chaos To Order',
+    url: `${CANVO}/chaostoorder/`,
+    tagline: 'Büyüdükçe dağılan atölyeni düzene sok.',
+    description: 'Tarayıcıda oynanan birinci şahıs atölye oyunu. Siparişleri hazırla, malzemeleri raflara yerleştir, kazandığın altınla atölyeni büyüt. Klavye ve fareyle oynanır, çevrimdışı da çalışır. WebGL2 gerektirir.',
+    category: 'Ashley Games',
+    tags: ['Atölye', 'Düzen', 'Fizik'],
+    icon: `${CANVO}/chaostoorder/assets/icon-512.png`,
+    shots: ['shots/chaos-to-order-cover.jpg', 'shots/chaos-to-order.jpg', 'shots/chaos-to-order-2.jpg', 'shots/chaos-to-order-3.jpg'],
+    price: 6.99,
+    about: [
+      'Çiçekli bir caddede küçük bir atölyen var. Siparişteki malzemeleri tezgâha koy, çıkan ürünü kapıdaki paspasa bırak ve altınını al. Gelen teklifleri kabul etmek ya da geri çevirmek sana kalmış, ama aynı anda en fazla üç sipariş açık olabilir.',
+      'Kapıdan sürekli yeni malzeme gelir ve yerde kalan her eşya kaosu artırır. Kaos yükseldikçe ayağın takılır, sipariş süresi de daha hızlı akar. Rafları etiketleyip her malzemeyi doğru bölmeye koyarsan tezgâh daha hızlı çalışır, sen de daha çok kazanırsın.',
+      'Altınla yeni malzemeler, dolaplar ve dikiş makinesi, çömlek fırını gibi aletler alırsın. Arka odayı açabilir, duvarları boyayabilir ve atölyene ad verebilirsin. Oyun kendiliğinden kaydedilir.'
+    ],
+    features: ['Fizikle taşınan ve fırlatılan eşyalar', 'Acil, normal ve bekleyebilen siparişler', '12 malzeme ve 4 alet', 'Etiketli, renk kodlu raflar', 'Arka oda, boya ve dekor', 'Otomatik kayıt'],
+    controls: [['Yürü / koş', 'WASD / Shift'], ['Zıpla', 'Boşluk'], ['Etrafa bak', 'Fare'], ['Al / bırak', 'E'], ['Fırlat / nazikçe bırak', 'Sol tık / sağ tık'], ['Slot seç', '1–4 veya tekerlek'], ['Teklifi kabul et / geri çevir', 'Y / N'], ['Dükkân', 'B'], ['Rafı etiketle / mobilyayı taşı', 'T / F'], ['Malzeme çağır', 'G'], ['Müzik / mola', 'M / Esc']],
+    lang: 'Türkçe',
+    offline: true,
+    emoji: '🧰',
+    colors: ['#a8623a', '#ef7f36']
   },
   {
     id: 'lara-stories',

@@ -223,6 +223,7 @@ const COMPANY_DATA = {
     "chloe-world-tour": "puki",
     "bubbly-days": "ashley",
     "brianna": "ashley",
+    "chaos-to-order": "ashley",
     "lara-stories": "amor",
     "lara-stalker": "amor",
     "emilys-subjects": "amor",
