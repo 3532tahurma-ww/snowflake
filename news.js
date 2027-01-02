@@ -8,6 +8,14 @@
 //     body: 'Emily\'nin üçüncü iş günü oynanabilir.', items: ['Yeni mini oyun', 'Kayıt hatası düzeltildi'] }
 const NEWS = [
   {
+    date: '2027-01-02',
+    app: 'leau',
+    type: 'Yenilik',
+    title: 'Leau geldi: 128 piksellik oyun konsolu',
+    body: 'Lua ile küçük oyunlar yazıp yanında hemen oynadığın fantezi konsol, kendi tanıtım sayfasıyla Snowflake\'te.',
+    items: ['Kopyalayıp çalıştırabileceğin bir örnek oyun', 'Komutlar, renkler ve kısayollar tek sayfada']
+  },
+  {
     date: '2026-12-31',
     app: 'corvane-turkiye-roads',
     type: 'Güncelleme',

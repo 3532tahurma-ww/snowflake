@@ -962,6 +962,17 @@ function initNight() {
   renderNight();
 }
 
+// Chips that scroll to the sections of an introduction page
+function paintJump(box, page) {
+  box.replaceChildren(...[...page.querySelectorAll('.mv-block')].map(sec => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = sec.dataset.title;
+    b.onclick = () => sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return b;
+  }));
+}
+
 /* ---------- Minerva (minerva.js) ---------- */
 function renderMinerva() {
   const app = byId('minerva');
@@ -1005,18 +1016,40 @@ function renderMinerva() {
   $('#mvCode').textContent = MINERVA.code;
   $('#mvKeys').innerHTML = MINERVA.keys.map(([key, text]) => `<div><dt><kbd>${escapeHtml(key)}</kbd></dt><dd>${escapeHtml(text)}</dd></div>`).join('');
 
-  $('#mvJump').replaceChildren(...[...page.querySelectorAll('.mv-block')].map(sec => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.textContent = sec.dataset.title;
-    b.onclick = () => sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    return b;
-  }));
+  paintJump($('#mvJump'), page);
   $('#mvDetail').onclick = () => showDetail(app);
   page.addEventListener('click', e => {
     const link = e.target.closest('[data-mv]');
     const shot = e.target.closest('[data-shot]');
     if (link) enter(link.dataset.mv);
+    else if (shot) openLightbox([shot.dataset.shot], 0);
+  });
+}
+
+/* ---------- Leau (leau.js) ---------- */
+function renderLeau() {
+  const app = byId('leau');
+  const page = $('#leau');
+  const pairs = list => list.map(([name, text]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+  // Dark numbers on the light colors, light ones on the rest
+  $('#lwPalette').innerHTML = LEAU.palette.map((c, i) => `<li style="background:${c};color:${[6, 7, 9, 10, 11, 12, 13, 14, 15].includes(i) ? '#0b0b12' : '#f4f1e8'}">${i}</li>`).join('');
+  $('#lwCode').textContent = LEAU.code;
+  $('#lwApi').innerHTML = LEAU.api.map(g => `<div><h3>${escapeHtml(g.name)}</h3><dl class="lw-api">${pairs(g.items)}</dl></div>`).join('');
+  $('#lwKeys').innerHTML = LEAU.keys.map(([key, text]) => `<div><dt><kbd>${escapeHtml(key)}</kbd></dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+  paintJump($('#lwJump'), page);
+  $('#lwDetail').onclick = () => showDetail(app);
+  $('#lwCopy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(LEAU.code);
+      $('#lwCopy').textContent = 'Kopyalandı';
+    } catch {
+      $('#lwCopy').textContent = 'Kopyalanamadı, kodu elle seç';
+    }
+    setTimeout(() => { $('#lwCopy').textContent = 'Kodu kopyala'; }, 2000);
+  };
+  page.addEventListener('click', e => {
+    const shot = e.target.closest('[data-shot]');
+    if (e.target.closest('[data-lw]')) openApp(app);
     else if (shot) openLightbox([shot.dataset.shot], 0);
   });
 }
@@ -1116,6 +1149,7 @@ function promoEl(p) {
 function renderPromos() {
   const apps = {
     minerva: [byId('minerva')].filter(Boolean),
+    leau: [byId('leau')].filter(Boolean),
     games: [...games].sort(GAME_SORTERS.picks),
     madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
     academies: academyApps(),
@@ -1324,13 +1358,14 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'academies', 'night', 'minerva', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'academies', 'night', 'minerva', 'leau', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === (view === 'post' ? 'news' : view)));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
   // The night palette also covers a detail page opened from the night view
   document.body.classList.toggle('night', view === 'night' || (view === 'detail' && detailReturn === 'night'));
   document.body.classList.toggle('minerva', view === 'minerva');
+  document.body.classList.toggle('leau', view === 'leau');
   // On phones the tab row scrolls sideways: keep the active tab visible
   const tab = $('.tab.active'), row = $('.tabs');
   if (tab) row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
@@ -1636,6 +1671,7 @@ renderGames();
 renderMadam();
 renderAcademies();
 renderMinerva();
+renderLeau();
 if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;
 

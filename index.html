@@ -387,6 +387,86 @@
       </div>
     </section>
 
+    <section id="leau" hidden>
+      <button class="btn ghost" data-goto="home">← Ana Sayfa</button>
+      <header class="mv-hero">
+        <div>
+          <p class="mv-name"><img src="https://3532tahurma-ww.github.io/leau/icon.svg" alt="" width="52" height="52">Leau</p>
+          <h1>128 piksele bir oyun sığdır.</h1>
+          <p class="mv-lead">Leau, hiç üretilmemiş bir oyun konsolu: küçük bir ekranı, 16 rengi ve altı tuşu var. Solda Lua ile kodunu yazarsın, sağda oyunun hemen çalışır. Sınırlar küçük olduğu için bitirmesi de kolay.</p>
+          <div class="actions">
+            <button class="btn primary" data-lw>Leau'yu aç</button>
+            <button class="btn ghost" id="lwDetail">Uygulama detayları</button>
+          </div>
+        </div>
+        <button class="mv-shot" data-shot="shots/leau.jpg"><img src="shots/leau.jpg" width="1440" height="900" alt="Leau: solda Lua kodu, sağda altın toplama oyunu"></button>
+      </header>
+      <nav class="chips mv-jump" id="lwJump" aria-label="Bölümler"></nav>
+
+      <section class="mv-block" data-title="Konsol">
+        <h2>Bütün makine bu kadar</h2>
+        <dl class="mv-facts">
+          <div><dt>Ekran</dt><dd>128 × 128 piksel, saniyede 60 kare.</dd></div>
+          <div><dt>Sprite</dt><dd>8 × 8 piksellik 256 küçük resim.</dd></div>
+          <div><dt>Harita</dt><dd>128 × 64 karelik tek bir dünya.</dd></div>
+          <div><dt>Tuşlar</dt><dd>Dört yön, A ve B. Klavye ya da oyun kumandası.</dd></div>
+          <div><dt>Dil</dt><dd>Lua 5.4: öğrenmesi kolay, oyunlarda çok kullanılan bir dil.</dd></div>
+          <div><dt>Kartuş</dt><dd>Kod, sprite ve harita tek bir .leau metin dosyasında.</dd></div>
+        </dl>
+        <h3 class="lw-sub">16 renk, fazlası yok</h3>
+        <ol class="lw-palette" id="lwPalette" start="0"></ol>
+      </section>
+
+      <section class="mv-block" data-title="İlk oyunun">
+        <h2>Kopyala, çalıştır, değiştir</h2>
+        <div class="mv-split code">
+          <pre class="mv-code" tabindex="0" aria-label="Örnek Leau kodu"><code id="lwCode"></code></pre>
+          <div>
+            <img class="lw-screen" src="shots/leau-ekran.png" width="128" height="128" loading="lazy" alt="Kodun ekranı: beyaz topun çevresinde dönen sekiz renkli top">
+            <p class="mv-lead">Beyaz top ok tuşlarıyla gezer, sekiz renkli top da çevresinde döner. Kodu Leau'ya yapıştır, Ctrl + Enter'a bas, sonra sayılarla oyna.</p>
+            <div class="actions">
+              <button class="btn primary" id="lwCopy">Kodu kopyala</button>
+              <button class="btn ghost" data-lw>Leau'yu aç</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mv-block" data-title="Editör">
+        <h2>Hata yaptığında yerini gösterir</h2>
+        <div class="mv-split">
+          <button class="mv-shot" data-shot="shots/leau-hata.jpg"><img src="shots/leau-hata.jpg" width="1440" height="900" loading="lazy" alt="Leau hata mesajı: üçüncü satırda yanlış yazılmış bir komut"></button>
+          <ul class="features">
+            <li>Hata mesajında satır numarası yazar; tıklayınca o satıra gidersin</li>
+            <li>Lua kodu renklendirilir, satırlar numaralıdır</li>
+            <li>Yazdığın kod tarayıcında kendiliğinden saklanır</li>
+            <li>Sonsuz döngüye giren oyun sekmeyi kilitlemez, durdurulur</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mv-block" data-title="Komutlar">
+        <h2>Ezberlenecek kadar az komut</h2>
+        <p class="mv-lead">En çok kullanacakların burada. Lua'nın kendi tablo ve metin işlevleri de çalışır.</p>
+        <div class="mv-lists four" id="lwApi"></div>
+      </section>
+
+      <section class="mv-block" data-title="Bilmen gerekenler">
+        <h2>Henüz yolun başında</h2>
+        <dl class="mv-facts two">
+          <div><dt>Ses ve çizim editörü yok</dt><dd>Sprite ve haritayı .leau dosyasının içinde metin olarak ya da koddan sset ve mset ile hazırlarsın.</dd></div>
+          <div><dt>Klavye ister</dt><dd>Telefonda açılır ama ekranda oyun tuşu yok; klavye ya da kumanda bağlaman gerekir.</dd></div>
+          <div><dt>Arayüzü İngilizce</dt><dd>Düğmeler ve hata mesajları İngilizce: Run çalıştırır, Stop durdurur, Save indirir.</dd></div>
+          <div><dt>Tek oyun saklar</dt><dd>Tarayıcıda yalnızca son kartuş durur. Yenisine geçmeden önce Save ile indir, Open ile geri aç.</dd></div>
+        </dl>
+      </section>
+
+      <section class="mv-block" data-title="Kısayollar">
+        <h2>Elin klavyedeyken</h2>
+        <dl class="mv-keys" id="lwKeys"></dl>
+      </section>
+    </section>
+
     <section id="category" class="cat-panel" hidden>
       <div class="cat-hero">
         <button class="btn ghost cat-back" id="catBack">← Geri</button>
@@ -555,6 +635,7 @@
   <script src="companies.js"></script>
   <script src="news.js"></script>
   <script src="minerva.js"></script>
+  <script src="leau.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

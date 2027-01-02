@@ -135,6 +135,7 @@ const FEATURED = ['leiden', 'minerva', 'fairy-passions', 'wynox', 'starnova', 'c
 const INTRO_SHOTS = ['leiden', 'madam', 'wynox'];
 const PROMOS = [
   { view: 'minerva', feature: 'minerva', colors: ['#27335f', '#10162b'], title: 'Oynamakla kalma, kendi oyununu yap.', text: 'Minerva\'da kodunu yaz, karakterini çiz, bölümünü kur ve çalıştır. İlk satırını yazacaklar için dersler de içinde.', cta: 'Minerva\'yı tanı' },
+  { view: 'leau', feature: 'leau', colors: ['#1f2a4a', '#0b0b12'], title: '128 piksele bir oyun sığdır.', text: 'Leau küçücük bir oyun konsolu: 16 renk, altı tuş ve Lua. Kodunu yaz, yanında hemen oyna.', cta: 'Leau\'yu tanı' },
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
   { view: 'academies', feature: 'lumiera-akademia', colors: ['#121c36', '#7b1e2e'], title: 'Merak ettiğin soruya bir akademi ayır.', text: 'Felsefe, matematik, tarih ve İslami ilimler. Dört akademide derslerle ilerle, makaleden makaleye geç.', cta: 'Akademileri gez' },
@@ -1579,6 +1580,23 @@ const APPS = [
     colors: ['#27335f', '#d69c35'],
     features: ['Dört proje türü, 15 hazır şablon', 'Canlı önizleme ve Türkçe hata ipuçları', '30 arayüz parçalı tasarım editörü', 'Sprite, harita, ses ve 3D sahne editörleri', 'Kodeks: 20 oynanabilir mekanik örneği', 'Kodunu denetleyen 20 ders', 'GitHub Pages ve itch.io için ZIP çıktısı'],
     lang: 'Türkçe',
+    offline: true
+  },
+  {
+    id: 'leau',
+    name: 'Leau',
+    url: `${BASE}/leau/`,
+    page: 'leau',
+    tagline: 'Küçük oyunlar için 128 piksellik fantezi konsol.',
+    description: 'Tarayıcıda çalışan küçük bir fantezi konsol. 128 × 128 piksel ekran, 16 renk ve altı tuşla Lua dilinde oyun yazar, yanında hemen oynarsın. Oyunun tek bir .leau dosyası olarak iner. Klavye ya da oyun kumandası gerekir.',
+    category: 'Yaratıcı',
+    tags: ['Oyun yapımı', 'Lua', 'Piksel', 'Kod editörü'],
+    icon: `${BASE}/leau/icon.svg`,
+    shots: ['shots/leau-cover.jpg', 'shots/leau.jpg', 'shots/leau-ornek.jpg', 'shots/leau-hata.jpg'],
+    emoji: '👾',
+    colors: ['#1f2a4a', '#3fa7f0'],
+    features: ['128 × 128 ekran, 16 renk, 60 kare', '256 sprite ve 128 × 64 karelik harita', 'Renklendirmeli Lua editörü', 'Tıklayınca satıra götüren hata mesajları', 'Klavye ve oyun kumandası desteği', 'Tek dosyalık .leau kartuşları'],
+    lang: 'İngilizce',
     offline: true
   }
 

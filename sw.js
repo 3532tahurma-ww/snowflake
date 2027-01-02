@@ -1,4 +1,4 @@
-const CACHE = 'snowflake-v67';
+const CACHE = 'snowflake-v68';
 const SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   './companies.js',
   './news.js',
   './minerva.js',
+  './leau.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
