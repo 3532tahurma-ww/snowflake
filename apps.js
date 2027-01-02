@@ -17,7 +17,7 @@ const CATEGORIES = [
   { name: 'Oyun', emoji: '🎮', colors: ['#c2410c', '#ec4899'], desc: 'Rahatlatıcı mini oyunlar, hafıza ve refleks antrenmanı, ortaçağ mektuplaşması ve rol yapma.' },
   { name: 'Sewilea Studio Games', games: true, emoji: '🕹️', colors: ['#24502c', '#f26a21'], desc: 'Sewilea Studio\'nun tarayıcıda oynanan oyunları: piksel çiftlikler, madenler, kafe işletmesi ve bilim deneyleri. Çoğu çevrimdışı da çalışır.' },
   { name: 'Bihune Games', games: true, emoji: '🧚', colors: ['#0c2a2c', '#7c3aed'], desc: 'Bihune Games\'in tarayıcıda oynanan retro 3D oyunları: kaçış sürüşü, ofis hikâyesi, eski eşya onarımı, Smyrna sokakları ve peri büyülü açık dünya macerası. Çevrimdışı da çalışır.' },
-  { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa ve piksel sanatlı dünya turu. Çevrimdışı da çalışır.' },
+  { name: 'Puki Games', games: true, emoji: '🏮', colors: ['#15121f', '#f472b6'], desc: 'Puki Games\'in tarayıcıda oynanan oyunları: sisli denizde hayatta kalma, blok dünyasında inşa, piksel sanatlı dünya turu ve gotik bir kütüphanede gizem. Çevrimdışı da çalışır.' },
   { name: 'Ashley Games', games: true, emoji: '🫧', colors: ['#8a6a24', '#e6c883'], desc: 'Ashley Games\'in tarayıcıda oynanan oyunları: fizikle oynadığın, kapısını penceresini açıp içinde dolaştığın sıcacık bir kasaba, kendi makineni kurduğun bir tasarım alanı ve düzene soktuğun bir atölye. Çevrimdışı da çalışır.' },
   { name: 'Lara Application', emoji: '🌸', colors: ['#14121c', '#c2410c'], desc: 'Lara uygulamaları: fotoğraf galerisi, hikâye yazma, sosyal medya hesaplarını düzenleme ve daha fazlası.' },
   { name: 'Hikâye', emoji: '📖', colors: ['#6d28d9', '#ec4899'], desc: 'Karakterlerini oluştur, hikâyeni onların mesajlaşmasıyla yaz ya da başkalarının hikâyelerini oku.' },
@@ -1375,6 +1375,29 @@ const APPS = [
     controls: [['Gez, seç', 'Fare, oklar veya Tab'], ['Onayla', 'Enter'], ['Geri', 'Esc'], ['Telefon', 'Yatay tut, dokun']],
     emoji: '✉️',
     colors: ['#2b1b3d', '#f472b6'],
+    lang: 'Türkçe, İngilizce, Fransızca',
+    offline: true
+  },
+  {
+    id: 'dark-library',
+    name: 'Dark Library',
+    url: `${CANVO}/darklibrary/`,
+    tagline: 'Mum ışığında oku, kayıp bekçinin izini sür.',
+    description: 'Gotik bir kütüphanede geçen piksel sanatlı gizem oyunu. Kayıp bekçinin notlarını bul, kitapları okuyup bulmacaları çöz. Şimdilik demo: ilk iki bölüm oynanıyor. Yatay ekranda oynanır, çevrimdışı da çalışır.',
+    category: 'Puki Games',
+    tags: ['Gizem', 'Bulmaca', 'Piksel'],
+    icon: `${CANVO}/darklibrary/assets/icon-512.png`,
+    shots: ['shots/dark-library-cover.jpg', 'shots/dark-library.jpg', 'shots/dark-library-2.jpg', 'shots/dark-library-3.jpg'],
+    price: 4.99,
+    about: [
+      'Bekçi Elias haftalardır kayıp. Kapı arkandan kapandı; kütüphanede senden ve elindeki mumdan başka kimse yok. Masasında parlayan ilk nottan başlayıp izini sürersin.',
+      'İpuçları rafların arasında: simya, gökyüzü, felsefe ve büyü kitaplarını oku, altı çizili satırları günlüğüne yaz ve notlarla eşleştir. Öğrendiklerinle simya masasını, gök küresini ve laboratuvardaki düzenekleri çalıştırırsın.',
+      'Demo, kütüphane salonunu ve Simya Laboratuvarı\'nı içeriyor. Yasak Bölüm yakında açılacak.'
+    ],
+    features: ['Okunabilen 19 kitap ve 6 gizemli not', 'Simya masası, gök küresi, atanor, imbik ve saat bulmacaları', 'Alıntıları notlarla eşleştirdiğin günlük', 'Fare, klavye veya dokunmatik ekranla oynanır'],
+    controls: [['Yürü', 'Yere tıkla veya ← →'], ['İncele', 'Nesneye tıkla'], ['Seç', 'Tab'], ['Onayla', 'Enter veya Boşluk'], ['Geri', 'Esc'], ['Telefon', 'Yatay tut, dokun']],
+    emoji: '🕯️',
+    colors: ['#0d0a12', '#a51c30'],
     lang: 'Türkçe, İngilizce, Fransızca',
     offline: true
   },

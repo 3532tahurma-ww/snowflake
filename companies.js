@@ -221,6 +221,7 @@ const COMPANY_DATA = {
     "last-lantern": "puki",
     "wynox": "puki",
     "chloe-world-tour": "puki",
+    "dark-library": "puki",
     "bubbly-days": "ashley",
     "brianna": "ashley",
     "chaos-to-order": "ashley",
