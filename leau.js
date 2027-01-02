@@ -21,14 +21,27 @@ function _draw()
   circfill(x, y, 5, 7)
   print("merhaba leau", 2, 2, 7)
 end`,
+  editors: [
+    { name: 'Kod', shot: 'shots/leau-hata.jpg', text: 'Lua yazdığın yer. Bir şey ters giderse hatanın hangi satırda olduğunu söyler.',
+      points: ['Hata mesajına tıkla, o satıra git', 'Renklendirilmiş kod ve satır numaraları', 'Sonsuz döngüye giren oyun sekmeyi kilitlemez, durdurulur'] },
+    { name: 'Sprite', shot: 'shots/leau-sprites.jpg', text: 'Karakterlerini ve karolarını piksel piksel çiz.',
+      points: ['Kalem ve doldurma', '8 × 8 ya da 16 × 16 çalışma alanı', 'Yatay ve dikey çevirme, geri alma'] },
+    { name: 'Harita', shot: 'shots/leau-map.jpg', text: 'Çizdiğin karolarla bölümünü kur. Mavi çizgiler oyunda bir ekrana ne kadar sığdığını gösterir.',
+      points: ['Sol tıkla koy, sağ tıkla sil', 'Üç yakınlaştırma düzeyi', 'Oyunda tek komutla ekrana gelir: map'] },
+    { name: 'Ses efekti', shot: 'shots/leau-sfx.jpg', text: 'Zıplama, altın, patlama: notaları sütun sütun çizerek kendi sesini yap.',
+      points: ['Altı dalga türü: üçgen, kare, pulse, testere, sinüs, gürültü', 'Kaydırma, titreşim, düşüş ve belirip sönme', 'Her efektte 32 nota, hız ve döngü ayarı'] },
+    { name: 'Müzik', shot: 'shots/leau-music.jpg', text: 'Ses efektlerini dört kanalda üst üste koy, desenleri arka arkaya diz; müziğin hazır.',
+      points: ['64 desen', 'Döngü başı, başa dönüş ve bitiş işaretleri', 'Oyunda tek komutla başlar: music'] }
+  ],
   api: [
     { name: 'Akış', items: [['_init()', 'Başlangıçta bir kez'], ['_update()', 'Her karede hareket ve kurallar'], ['_draw()', 'Her karede çizim']] },
     { name: 'Çizim', items: [['cls', 'Ekranı temizle'], ['pset, pget', 'Piksel yaz, oku'], ['line, rect, circ', 'Çizgi, dikdörtgen, çember'], ['rectfill, circfill', 'İçi dolu şekiller'], ['print', 'Ekrana yazı'], ['camera, pal, palt', 'Kamera, renk değiştirme, saydamlık']] },
     { name: 'Sprite ve harita', items: [['spr', 'Sprite çiz, istersen çevir'], ['sget, sset', 'Sprite pikselini oku, yaz'], ['map', 'Haritayı ekrana bas'], ['mget, mset', 'Harita karesini oku, yaz']] },
+    { name: 'Ses', items: [['sfx', 'Efekt çal'], ['music', 'Müziği başlat, -1 ile durdur']] },
     { name: 'Tuş ve matematik', items: [['btn, btnp', 'Tuş basılı mı, yeni mi basıldı'], ['rnd, srand', 'Rastgele sayı'], ['mid, min, max', 'Değeri sınırla'], ['sin, cos', '1 = tam tur'], ['t()', 'Geçen saniye']] }
   ],
   keys: [
     ['Ctrl + Enter', 'Çalıştır'], ['Esc', 'Durdur, koda dön'], ['Ctrl + S', '.leau dosyası olarak indir'], ['Ctrl + /', 'Seçili satırları yorum yap'],
-    ['Tab', 'Girinti ekle'], ['Shift + Tab', 'Girintiyi azalt'], ['← → ↑ ↓', 'Oyunda yön'], ['Z / C', 'Oyunda A tuşu'], ['X / V', 'Oyunda B tuşu']
+    ['Ctrl + Z', 'Geri al'], ['Boşluk', 'Ses sekmelerinde çal, durdur'], ['Alt + tık', 'Tıkladığın rengi ya da karoyu seç'], ['← → ↑ ↓', 'Oyunda yön'], ['Z / C', 'Oyunda A tuşu'], ['X / V', 'Oyunda B tuşu']
   ]
 };

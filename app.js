@@ -973,36 +973,37 @@ function paintJump(box, page) {
   }));
 }
 
+// Chips that switch what the stage below them shows
+function tabs(app, box, stage, list, extra) {
+  const buttons = list.map(item => {
+    const b = document.createElement('button');
+    b.textContent = item.name;
+    b.onclick = () => show(item);
+    return b;
+  });
+  function show(item) {
+    buttons.forEach((b, i) => {
+      b.className = list[i] === item ? 'chip on' : 'chip';
+      b.setAttribute('aria-pressed', list[i] === item);
+    });
+    stage.innerHTML = `
+      <button class="mv-shot" data-shot="${item.shot}"><img src="${item.shot}" width="1440" height="900" loading="lazy" alt="${escapeHtml(app.name)}, ${escapeHtml(item.name)}"></button>
+      <div><p class="mv-lead">${escapeHtml(item.text)}</p>${extra(item)}</div>`;
+  }
+  box.replaceChildren(...buttons);
+  show(list[0]);
+}
+
 /* ---------- Minerva (minerva.js) ---------- */
 function renderMinerva() {
   const app = byId('minerva');
   const page = $('#minerva');
   const enter = go => openApp(app, app.url + go);
 
-  // Chips that switch what the stage below them shows
-  function tabs(box, stage, list, extra) {
-    const buttons = list.map(item => {
-      const b = document.createElement('button');
-      b.textContent = item.name;
-      b.onclick = () => show(item);
-      return b;
-    });
-    function show(item) {
-      buttons.forEach((b, i) => {
-        b.className = list[i] === item ? 'chip on' : 'chip';
-        b.setAttribute('aria-pressed', list[i] === item);
-      });
-      stage.innerHTML = `
-        <button class="mv-shot" data-shot="${item.shot}"><img src="${item.shot}" width="1440" height="900" loading="lazy" alt="Minerva, ${escapeHtml(item.name)}"></button>
-        <div><p class="mv-lead">${escapeHtml(item.text)}</p>${extra(item)}</div>`;
-    }
-    box.replaceChildren(...buttons);
-    show(list[0]);
-  }
-  tabs($('#mvKindTabs'), $('#mvKind'), MINERVA.kinds, k => `
+  tabs(app, $('#mvKindTabs'), $('#mvKind'), MINERVA.kinds, k => `
     <dl class="mv-templates">${k.templates.map(([name, text]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(text)}</dd></div>`).join('')}</dl>
     <button class="btn ghost" data-mv="${k.go}">Bu türde proje aç</button>`);
-  tabs($('#mvEditorTabs'), $('#mvEditor'), MINERVA.editors, e => `
+  tabs(app, $('#mvEditorTabs'), $('#mvEditor'), MINERVA.editors, e => `
     <ul class="features">${e.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
 
   const linkList = (title, text, base, items) => `
@@ -1027,6 +1028,11 @@ function renderMinerva() {
 }
 
 /* ---------- Leau (leau.js) ---------- */
+// The code part of Leau's share links (encodeShare in its publish.js): deflate-raw, base64url
+async function leauShare(cart) {
+  const packed = await new Response(new Blob([cart]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+  return btoa(String.fromCharCode(...new Uint8Array(packed))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
 function renderLeau() {
   const app = byId('leau');
   const page = $('#leau');
@@ -1036,7 +1042,10 @@ function renderLeau() {
   $('#lwCode').textContent = LEAU.code;
   $('#lwApi').innerHTML = LEAU.api.map(g => `<div><h3>${escapeHtml(g.name)}</h3><dl class="lw-api">${pairs(g.items)}</dl></div>`).join('');
   $('#lwKeys').innerHTML = LEAU.keys.map(([key, text]) => `<div><dt><kbd>${escapeHtml(key)}</kbd></dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+  tabs(app, $('#lwEditorTabs'), $('#lwEditor'), LEAU.editors, e => `
+    <ul class="features">${e.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
   paintJump($('#lwJump'), page);
+  $('#lwTry').onclick = async () => openApp(app, `${app.url}#cart=${await leauShare(`[code]\n${LEAU.code}\n`)}`);
   $('#lwDetail').onclick = () => showDetail(app);
   $('#lwCopy').onclick = async () => {
     try {

@@ -393,7 +393,7 @@
         <div>
           <p class="mv-name"><img src="https://3532tahurma-ww.github.io/leau/icon.svg" alt="" width="52" height="52">Leau</p>
           <h1>128 piksele bir oyun sığdır.</h1>
-          <p class="mv-lead">Leau, hiç üretilmemiş bir oyun konsolu: küçük bir ekranı, 16 rengi ve altı tuşu var. Solda Lua ile kodunu yazarsın, sağda oyunun hemen çalışır. Sınırlar küçük olduğu için bitirmesi de kolay.</p>
+          <p class="mv-lead">Leau, hiç üretilmemiş bir oyun konsolu: küçük bir ekranı, 16 rengi ve altı tuşu var. Kodunu yaz, karakterini çiz, müziğini yap; oyunun yanı başında çalışsın. Bitince arkadaşına bir bağlantı gönder.</p>
           <div class="actions">
             <button class="btn primary" data-lw>Leau'yu aç</button>
             <button class="btn ghost" id="lwDetail">Uygulama detayları</button>
@@ -409,55 +409,62 @@
           <div><dt>Ekran</dt><dd>128 × 128 piksel, saniyede 60 kare.</dd></div>
           <div><dt>Sprite</dt><dd>8 × 8 piksellik 256 küçük resim.</dd></div>
           <div><dt>Harita</dt><dd>128 × 64 karelik tek bir dünya.</dd></div>
-          <div><dt>Tuşlar</dt><dd>Dört yön, A ve B. Klavye ya da oyun kumandası.</dd></div>
+          <div><dt>Tuşlar</dt><dd>Dört yön, A ve B. Klavye, kumanda ya da dokunmatik.</dd></div>
           <div><dt>Dil</dt><dd>Lua 5.4: öğrenmesi kolay, oyunlarda çok kullanılan bir dil.</dd></div>
-          <div><dt>Kartuş</dt><dd>Kod, sprite ve harita tek bir .leau metin dosyasında.</dd></div>
+          <div><dt>Ses</dt><dd>4 kanal, 64 ses efekti ve 64 müzik deseni.</dd></div>
         </dl>
         <h3 class="lw-sub">16 renk, fazlası yok</h3>
         <ol class="lw-palette" id="lwPalette" start="0"></ol>
       </section>
 
       <section class="mv-block" data-title="İlk oyunun">
-        <h2>Kopyala, çalıştır, değiştir</h2>
+        <h2>Çalıştır, değiştir, yeniden çalıştır</h2>
         <div class="mv-split code">
           <pre class="mv-code" tabindex="0" aria-label="Örnek Leau kodu"><code id="lwCode"></code></pre>
           <div>
             <img class="lw-screen" src="shots/leau-ekran.png" width="128" height="128" loading="lazy" alt="Kodun ekranı: beyaz topun çevresinde dönen sekiz renkli top">
-            <p class="mv-lead">Beyaz top ok tuşlarıyla gezer, sekiz renkli top da çevresinde döner. Kodu Leau'ya yapıştır, Ctrl + Enter'a bas, sonra sayılarla oyna.</p>
+            <p class="mv-lead">Beyaz top ok tuşlarıyla gezer, sekiz renkli top da çevresinde döner. Düğmeye bas, kod Leau'da açılıp çalışsın; sonra sayılarla oyna.</p>
             <div class="actions">
-              <button class="btn primary" id="lwCopy">Kodu kopyala</button>
-              <button class="btn ghost" data-lw>Leau'yu aç</button>
+              <button class="btn primary" id="lwTry">Leau'da çalıştır</button>
+              <button class="btn ghost" id="lwCopy">Kodu kopyala</button>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="mv-block" data-title="Editör">
-        <h2>Hata yaptığında yerini gösterir</h2>
-        <div class="mv-split">
-          <button class="mv-shot" data-shot="shots/leau-hata.jpg"><img src="shots/leau-hata.jpg" width="1440" height="900" loading="lazy" alt="Leau hata mesajı: üçüncü satırda yanlış yazılmış bir komut"></button>
-          <ul class="features">
-            <li>Hata mesajında satır numarası yazar; tıklayınca o satıra gidersin</li>
-            <li>Lua kodu renklendirilir, satırlar numaralıdır</li>
-            <li>Yazdığın kod tarayıcında kendiliğinden saklanır</li>
-            <li>Sonsuz döngüye giren oyun sekmeyi kilitlemez, durdurulur</li>
-          </ul>
+      <section class="mv-block" data-title="Editörler">
+        <h2>Kod, çizim ve müzik aynı pencerede</h2>
+        <p class="mv-lead">Beş sekme var, oyun da hep yanında durur. Çizim ve haritadaki değişiklikler bir sonraki çalıştırmada, sesler hemen duyulur.</p>
+        <div class="chips" id="lwEditorTabs"></div>
+        <div class="mv-stage" id="lwEditor" aria-live="polite"></div>
+      </section>
+
+      <section class="mv-block" data-title="Paylaşma">
+        <h2>Oyunun cebe girer</h2>
+        <div class="lw-share">
+          <button class="mv-shot" data-shot="shots/leau-telefon.jpg"><img src="shots/leau-telefon.jpg" width="780" height="1560" loading="lazy" alt="Dışa aktarılmış oyun telefonda: üstte oyun, altta yön tuşları ile A ve B düğmeleri"></button>
+          <dl class="mv-facts two">
+            <div><dt>Share: bağlantı</dt><dd>Oyunun tamamı bağlantının içine sığar ve panoya kopyalanır. Açan kişi oyunu oynar, kodunu da görür.</dd></div>
+            <div><dt>Export: tek HTML dosyası</dt><dd>Editörsüz, yalnızca oyun. İnternetsiz açılır; telefonda yön tuşları, A ve B ekranda belirir.</dd></div>
+            <div><dt>Save: kartuş</dt><dd>Kod, çizim, harita ve sesler tek bir .leau dosyasında iner. Open ile kaldığın yerden devam edersin.</dd></div>
+            <div><dt>Uygulama olarak kur</dt><dd>Leau'yu tarayıcıdan cihazına kurabilirsin, çevrimdışı da çalışır.</dd></div>
+          </dl>
         </div>
       </section>
 
       <section class="mv-block" data-title="Komutlar">
         <h2>Ezberlenecek kadar az komut</h2>
         <p class="mv-lead">En çok kullanacakların burada. Lua'nın kendi tablo ve metin işlevleri de çalışır.</p>
-        <div class="mv-lists four" id="lwApi"></div>
+        <div class="mv-lists five" id="lwApi"></div>
       </section>
 
       <section class="mv-block" data-title="Bilmen gerekenler">
-        <h2>Henüz yolun başında</h2>
+        <h2>Başlamadan önce</h2>
         <dl class="mv-facts two">
-          <div><dt>Ses ve çizim editörü yok</dt><dd>Sprite ve haritayı .leau dosyasının içinde metin olarak ya da koddan sset ve mset ile hazırlarsın.</dd></div>
-          <div><dt>Klavye ister</dt><dd>Telefonda açılır ama ekranda oyun tuşu yok; klavye ya da kumanda bağlaman gerekir.</dd></div>
-          <div><dt>Arayüzü İngilizce</dt><dd>Düğmeler ve hata mesajları İngilizce: Run çalıştırır, Stop durdurur, Save indirir.</dd></div>
-          <div><dt>Tek oyun saklar</dt><dd>Tarayıcıda yalnızca son kartuş durur. Yenisine geçmeden önce Save ile indir, Open ile geri aç.</dd></div>
+          <div><dt>Yapmak için bilgisayar</dt><dd>Editör klavye ve fareye göre hazırlanmış. Ekrandaki oyun tuşları yalnızca dışa aktardığın oyunda var.</dd></div>
+          <div><dt>Ses için bir dokunuş</dt><dd>Tarayıcılar sesi ilk tıklamadan ya da tuştan sonra açar. Müzik duymuyorsan ekrana bir kez tıkla.</dd></div>
+          <div><dt>Arayüzü İngilizce</dt><dd>Düğmeler ve hata mesajları İngilizce: Run çalıştırır, Stop durdurur, New sıfırdan başlatır.</dd></div>
+          <div><dt>Tek oyun saklar</dt><dd>Tarayıcıda yalnızca son kartuş durur. Yenisine ya da paylaşılan bir oyuna geçmeden önce Save ile indir.</dd></div>
         </dl>
       </section>
 

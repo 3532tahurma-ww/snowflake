@@ -10,6 +10,15 @@ const NEWS = [
   {
     date: '2027-01-02',
     app: 'leau',
+    type: 'Güncelleme',
+    title: 'Leau artık çiziyor, çalıyor ve paylaşıyor',
+    body: 'Küçük konsola sprite, harita, ses efekti ve müzik editörleri geldi. Oyununu tek bir bağlantıyla gönderebilir ya da telefonda da oynanan bir HTML dosyası olarak indirebilirsin.',
+    items: ['Dört yeni editör sekmesi', '4 kanallı ses ve müzik', 'Oyunun tamamını taşıyan bağlantılar', 'Dokunmatik tuşlu HTML çıktısı'],
+    img: 'shots/leau-sprites.jpg'
+  },
+  {
+    date: '2027-01-02',
+    app: 'leau',
     type: 'Yenilik',
     title: 'Leau geldi: 128 piksellik oyun konsolu',
     body: 'Lua ile küçük oyunlar yazıp yanında hemen oynadığın fantezi konsol, kendi tanıtım sayfasıyla Snowflake\'te.',

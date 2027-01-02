@@ -908,7 +908,6 @@ body.minerva .btn.primary { background: #e3b452; color: #1c1504; box-shadow: non
 .mv-keys dd { margin: 0; }
 .mv-keys kbd { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); color: var(--text); font: 13px ui-monospace, Consolas, Menlo, monospace; }
 .mv-end { padding: 44px 0 20px; border-top: 1px solid var(--line); }
-.mv-lists.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #dPage { grid-column: 1 / -1; }
 
 /* Leau: shares Minerva's layout, in the console's own night blue */
@@ -925,14 +924,17 @@ body.leau .btn.primary { background: #3fa7f0; color: #0b0b12; box-shadow: none; 
 .lw-palette { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
 .lw-palette li { display: grid; place-items: end center; aspect-ratio: 1; padding-bottom: 6px; font: 12px var(--mv-serif); }
 .lw-screen { display: block; width: min(100%, 384px); height: auto; aspect-ratio: 1; margin-bottom: 22px; image-rendering: pixelated; border: 2px solid var(--line); }
+.lw-share { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 20px; }
 .lw-api div { padding: 8px 0; border-top: 1px solid var(--line); }
 .lw-api { margin: 0; }
 .lw-api dt { font: 14px var(--mv-serif); color: var(--accent); }
 .lw-api dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 @media (max-width: 960px) {
   .mv-hero, .mv-stage, .mv-split, .mv-split.code { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .mv-lists.five, .mv-lists.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mv-lists.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lw-palette { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .lw-share { grid-template-columns: minmax(0, 1fr); }
+  .lw-share .mv-shot { max-width: 240px; }
   .mv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
