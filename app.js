@@ -827,6 +827,46 @@ function renderMadam() {
   }));
 }
 
+/* ---------- Academies ---------- */
+const academyApps = () => ACADEMIES.items.map(a => byId(a.id)).filter(Boolean);
+
+function academyEl(item) {
+  const app = byId(item.id);
+  const el = document.createElement('article');
+  el.className = 'academy';
+  el.innerHTML = `
+    <div class="academy-cover"></div>
+    <div>
+      <h2>${escapeHtml(app.name)}</h2>
+      <p class="academy-ask">${escapeHtml(item.ask)}</p>
+      <p>${escapeHtml(item.text)}</p>
+      <ul>${item.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      <div class="actions"><button class="btn primary">Akademiye gir</button><button class="btn ghost">Detaylar</button></div>
+    </div>`;
+  const cover = el.querySelector('.academy-cover');
+  fillBanner(cover, app);
+  cover.append(favEl(app));
+  cover.onclick = () => showDetail(app);
+  el.querySelector('.btn.primary').onclick = () => openApp(app);
+  el.querySelector('.btn.ghost').onclick = () => showDetail(app);
+  return el;
+}
+
+function renderAcademies() {
+  const items = ACADEMIES.items.filter(a => byId(a.id));
+  const els = items.map(academyEl);
+  $('#academies').style.cssText = catStyle(ACADEMIES);
+  $('#aCount').textContent = items.length;
+  $('#aList').replaceChildren(...els);
+  $('#aJump').replaceChildren(...items.map((item, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = item.subject;
+    b.onclick = () => els[i].scrollIntoView({ behavior: 'smooth' });
+    return b;
+  }));
+}
+
 /* ---------- Snowflake Gece (18+) ---------- */
 // Covers stay veiled until hovered, or until the veil is lifted for all of them
 const VEIL_KEY = 'snowflake.unveiled';
@@ -1078,9 +1118,10 @@ function renderPromos() {
     minerva: [byId('minerva')].filter(Boolean),
     games: [...games].sort(GAME_SORTERS.picks),
     madam: MADAM.sections.flatMap(s => s.ids).map(byId).filter(Boolean),
+    academies: academyApps(),
     night: adultOn ? nightApps() : []
   };
-  const card = { games: gameCardEl, madam: shelfCardEl, night: nightCardEl };
+  const card = { games: gameCardEl, madam: shelfCardEl, academies: shelfCardEl, night: nightCardEl };
   $('#promos').replaceChildren(...PROMOS.filter(p => apps[p.view].length).map(p => promoEl({ ...p, apps: apps[p.view], card: card[p.view] })));
 }
 
@@ -1283,7 +1324,7 @@ lightbox.addEventListener('keydown', e => {
 });
 
 /* ---------- Tabs ---------- */
-const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'night', 'minerva', 'category', 'library', 'detail'];
+const VIEWS = ['home', 'store', 'news', 'post', 'companies', 'company', 'games', 'madam', 'academies', 'night', 'minerva', 'category', 'library', 'detail'];
 function showView(view) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === (view === 'post' ? 'news' : view)));
   VIEWS.forEach(v => { $(`#${v}`).hidden = v !== view; });
@@ -1593,6 +1634,7 @@ renderGrid();
 renderSpotlight();
 renderGames();
 renderMadam();
+renderAcademies();
 renderMinerva();
 if (adultOn) initNight();
 $('#gamesCount').textContent = games.length;

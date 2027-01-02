@@ -109,6 +109,25 @@ const MADAM = {
 // Games shown first in the game store and on the home page, in this order; the first one gets the large panel
 const GAME_PICKS = ['fairy-passions', 'corvane-turkiye-roads', 'wynox', 'starnova'];
 
+// Academies page: one large introduction per academy, in this order
+const ACADEMIES = {
+  colors: ['#7b1e2e', '#121c36'],
+  items: [
+    { id: 'lumiera-akademia', subject: 'Felsefe', ask: 'Tahtaları tek tek değişen gemi, hâlâ aynı gemi mi?',
+      text: 'Thales\'ten başla, Orta Çağ ve İslam felsefesine kadar ders ders ilerle. Laboratuvarda önce kendi cevabını ver, sonra filozofların ne dediğini oku.',
+      points: ['14 ders, her birinin sonunda test', '100 maddelik ansiklopedi', 'Düşünce deneyleri, kıyas atölyesi, safsata avı'] },
+    { id: 'hypatia-academy', subject: 'Matematik', ask: 'Bir kuralı ezberlemeden önce neden doğru olduğunu görsen?',
+      text: 'Her konu sezgiyle başlar, etkileşimli bir laboratuvarla derinleşir ve kısa bir sınavla biter. Sayı Teorisi ve Cebir açık; Geometri, Kombinatorik ve Analiz yolda.',
+      points: ['Bölünebilmeden modüler aritmetiğe Sayı Teorisi', 'Denklemler, eşitsizlikler ve polinomlarla Cebir', 'XP ve ilerleme takibi'] },
+    { id: 'mona-academy', subject: 'Tarih', ask: '1789\'da açtığın bir makale seni nereye götürür?',
+      text: 'Bir kişiden bir olaya, bir olaydan bir kavrama geçerek okuduğun Türkçe bir ansiklopedi. Fransız İhtilali ve Rus Devrimi baştan sona içinde.',
+      points: ['Birbirine bağlı 152 makale', '168 kayıtlı kronoloji', 'Konu portalları, A–Z dizin ve kitaplık'] },
+    { id: 'medina-academy', subject: 'İslami ilimler', ask: 'Elif\'ten başlayıp bir sûreyi kendin okumaya ne dersin?',
+      text: 'Harfleri ve tecvidi öğren, Kur\'an-ı Kerîm\'i mealiyle oku, sonra akaid, fıkıh, tefsir, hadis ve siyer derslerine geç.',
+      points: ['114 sûre, sekiz meal ve tilavet', 'Elifbâ ve tecvid dersleri', 'Günün âyeti ve ayraçlar'] }
+  ]
+};
+
 // Home page carousel, in this order (18+ apps only show up when unlocked)
 const FEATURED = ['leiden', 'minerva', 'fairy-passions', 'wynox', 'starnova', 'chloe', 'carmen', 'puki-art', 'gracie', 'pacifica-studio', 'sanem-studio'];
 
@@ -118,6 +137,7 @@ const PROMOS = [
   { view: 'minerva', feature: 'minerva', colors: ['#27335f', '#10162b'], title: 'Oynamakla kalma, kendi oyununu yap.', text: 'Minerva\'da kodunu yaz, karakterini çiz, bölümünü kur ve çalıştır. İlk satırını yazacaklar için dersler de içinde.', cta: 'Minerva\'yı tanı' },
   { view: 'games', feature: 'fairy-passions', colors: ['#0c2a2c', '#24502c'], title: 'Bir sekme aç, bambaşka bir dünyaya gir.', text: 'Paris\'te kaçış sürüşü, sisli denizde bir fener, kendi kafen ya da kendi krallığın. Dört stüdyonun oyunları tek mağazada.', cta: 'Oyun mağazasına gir' },
   { view: 'madam', feature: 'mymini', colors: ['#0369a1', '#312e81'], title: 'Zor sandığın her şeyin basit bir anlatımı var.', text: 'Matematikten devre tasarımına, Fransızcadan Japoncaya. Madam ile bir konu seç, kendi hızında öğren.', cta: 'Madam\'la öğren' },
+  { view: 'academies', feature: 'lumiera-akademia', colors: ['#121c36', '#7b1e2e'], title: 'Merak ettiğin soruya bir akademi ayır.', text: 'Felsefe, matematik, tarih ve İslami ilimler. Dört akademide derslerle ilerle, makaleden makaleye geç.', cta: 'Akademileri gez' },
   { view: 'night', feature: 'carmen-3d-studio', colors: ['#16080d', '#5c1730'], title: 'Işığı kıs. Gece başlıyor.', text: 'Fısıltılar, flörtler ve kimseye anlatmayacağın hikâyeler. Yalnızca yetişkinlere.', cta: 'Snowflake Gece\'ye gir' }
 ];
 

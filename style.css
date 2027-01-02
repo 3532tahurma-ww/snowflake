@@ -262,7 +262,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 /* With a mouse the star shows up on hover; favorites and touch screens always show it */
 @media (hover: hover) {
   .star:not(.inline):not(.on) { opacity: 0; transition: transform .15s, opacity .2s; }
-  :is(.card, .game-card, .night-card, .night-feature):hover .star:not(.inline), .star:not(.inline):focus-visible:focus { opacity: 1; }
+  :is(.card, .game-card, .night-card, .night-feature, .academy):hover .star:not(.inline), .star:not(.inline):focus-visible:focus { opacity: 1; }
 }
 .star.inline { position: static; background: var(--tag); color: var(--muted); flex: none; }
 .star.inline.on { color: #eab308; }
@@ -762,6 +762,24 @@ footer { text-align: center; color: var(--muted); padding: 40px 0 30px; font-siz
   .spot-art { min-height: 0; aspect-ratio: 16 / 10; }
   .spot-info { padding: 20px; }
   .controls dl { grid-template-columns: minmax(90px, 38%) 1fr; }
+}
+
+/* Academies */
+.academy-jump { margin-bottom: 36px; }
+.academy-list { display: grid; gap: 64px; margin-bottom: 48px; }
+.academy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center; scroll-margin-top: 90px; }
+.academy:nth-child(even) .academy-cover { order: 1; }
+.academy-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer; }
+.academy h2 { margin: 0 0 10px; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; }
+.academy p { margin: 0 0 16px; max-width: 56ch; line-height: 1.65; }
+.academy .academy-ask { font-size: 19px; line-height: 1.4; color: var(--accent); text-wrap: balance; }
+.academy ul { margin: 0 0 22px; padding-left: 20px; line-height: 1.75; color: var(--muted); }
+.academy .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 720px) {
+  .academy-list { gap: 48px; }
+  .academy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .academy:nth-child(even) .academy-cover { order: 0; }
+  .academy h2 { font-size: 27px; }
 }
 
 /* Snowflake Gece (18+): candlelit wine palette, whatever the theme */
